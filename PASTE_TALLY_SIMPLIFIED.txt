@@ -1,0 +1,356 @@
+You are building Bol. Stop thinking of Tally as a partner or a sink. Junia Trading Corporation does not use Tally. The founder's father has the same life as thousands of Indian traders: the sale happens in the mouth, the book is a second unpaid job, night cash never matches the paper, udhaar lives in memory, and Tally or Vyapar only starts after someone already typed a form.
+
+We are making our own Tally. Very simplified. Still a real book. One shop, one sqlite, one pad. Any Indian dukaan (name, city, state, GSTIN, bill prefix) can overwrite the Junia seed. Default seed stays Junia so existing tests stay green.
+
+Read CLAUDE.md, README.md, app/, web/counter.html, tests/, RESEARCH.md first. Layer 1 (hear → draft → HAAN stamp → PDF + khata line) already works. app/daybook.py already exists. Do not rebuild Layer 1. Do not run uvicorn. Do not write a new plan file. Do not ask permission. Implement. pytest -q after each letter.
+
+============================================================
+WHY THIS EXISTS (do not lose this)
+============================================================
+A Delhi (or Ludhiana, or Surat) trading counter does not "create a Sales voucher". A man says:
+
+  "Ramesh ko 40 bag 380 pe udhaar"
+  "Ramesh ne 5000 diye cash"
+  "kal wala vapas, 2 bag"
+  "50 hazaar bank mein dale"
+  "mill se 100 bag 350 pe"
+
+That IS the voucher. Bol hears it, shows a 3-second draft, the owner says HAAN, it becomes a number that a CA can live with. If Bol asks the owner to pick Voucher Type from a dropdown the way Tally does, you have failed. If a draft stamps itself, you have failed.
+
+============================================================
+WHAT TALLY IS vs WHAT WE ARE
+============================================================
+TallyPrime is a full accounting OS: companies, groups, ledgers, 20 voucher types, inventory batches, godowns, GST returns, payroll, auditors. A father does not want that. He wants the 8 things he already does with a bahi and a calculator.
+
+Bol is those 8 things, as speech, with a human stamp.
+
+We copy Tally's IDEAS (a sale, a return, money in, money out, cash vs bank, who owes whom, night close). We do not copy Tally's SCREENS, XML, or company tree.
+
+============================================================
+SOVEREIGN AI — our ear, our munim, not a rented brain
+============================================================
+Wispr Flow became a company because the ear was theirs. Bol does the same for the Indian counter. We will have our own models. We do not have trained weights on disk today. Be honest in code and in README. Do not pretend OpenRouter Ox Alpha is "ours". That is rent. Sarvam is rent. ChatGPT is rent.
+
+Names:
+  Bol-kaan   = our speech-to-text (the ear). Hinglish / Hindi / English, shop noise, Delhi and then all-India mouths.
+  Bol-munim  = our extractor (utterance → sauda JSON). Never money. Never the ledger.
+
+What is sovereign TODAY (already true, keep it):
+  app/rule_parser.py is v0 of Bol-munim. Deterministic. Offline. No key. This is not a toy. This is the product until the weights beat it.
+  Browser Web Speech (hi-IN / en-IN) is v0 of the ear. Local to the OS. Not our weights yet. Default on.
+
+What is rent (scaffolding only, default OFF):
+  EXTRACTOR_LLM=openrouter|openai
+  STT_DRIVER=sarvam
+  These fill GAPS when rules ask questions. They may see: the utterance + catalog aliases. They may never see: khata, balances, GSTIN lists, party phones, invoice PDFs, day-close cash. If a rented call fails, the rule draft stands. The pad never shows a cloud stack trace.
+
+What we build NOW so the model can become ours (do this as letter O, do not block the books):
+
+1) The stack, always:
+     audio
+       → STT driver: browser | local (Bol-kaan) | sarvam
+       → text
+       → rule_parser FIRST
+       → if questions remain: EXTRACTOR driver none | local (Bol-munim) | openai | openrouter
+       → our matcher
+       → our gst.py (integer paise)
+       → draft
+       → HAAN
+       → books + gold
+
+2) Gold. This is the moat. Every HAAN writes one gold row. Voided drafts never write gold.
+   New table `gold_pairs` (new migration only):
+     id, ts, kind, raw_text, sauda_json, extractor, shop_state_code, audio_file (nullable)
+   No balance fields. No khata. No GSTIN dump.
+   GET /api/gold/export  (local only, no auth product) writes data/gold/gold.jsonl
+   scripts/export_gold.py does the same from CLI.
+   README says: these lines train Bol-munim. Do not upload them to a vendor.
+
+3) Local drivers, real interface, missing weights = silent none.
+   settings:
+     extractor_llm: none | local | openai | openrouter   (default none)
+     stt_driver:    browser | local | sarvam             (default browser)
+     local_llm_path: str = "models/bol-munim.gguf"
+     local_stt_path: str = "models/bol-kaan"
+   app/extractors/local_llm.py
+   app/extractors/local_stt.py
+   If the file/dir is missing, available() is False, extract/stt fall back. pytest and the pad stay green with empty .env and empty models/.
+   Do not add llama-cpp / torch to requirements.txt unless the file is actually on disk and a test uses it. Prefer a thin interface that shells out or loads later. A 20-line driver that says "weights absent" is correct. A fake neural net is a lie. Do not commit a random GGUF.
+
+4) models/ folder:
+   models/README.md — honest card:
+     Bol-kaan: fine-tune Indic ASR (ai4bharat / IndicConformer class) on hold-to-speak WAV + the transcript the owner accepted.
+     Bol-munim: small local model (GGUF / LoRA on a Hindi-capable 3B–8B) trained on gold_pairs. Output = sauda JSON only. Same schema as the rule parser.
+     How to drop weights in. How the shop runs with no GPU (rules + browser).
+   models/.gitkeep
+   models/ is gitignored for weight binaries (*.gguf, checkpoints). The README is not.
+
+5) Audio keep (optional, local):
+   When STT is local or sarvam, if we have bytes, store under data/audio/{utterance_id}.wav and point gold_pairs.audio_file there. Never upload. .gitignore data/audio.
+
+6) What we will NOT do in this build:
+   - Do not train a model in this repo this week. No Colab script that pretends we shipped intelligence.
+   - Do not set OpenRouter as default and call it sovereign.
+   - Do not send gold.jsonl to any HTTP API.
+   - Do not block letters A–N on GPU, CUDA, or a downloaded weight.
+   - Do not put "powered by GPT" on the pad.
+
+7) Pad honesty:
+   Small line on the pad, Hindi+English, from GET /api/ear
+     { "rules": true, "stt": "browser|local|sarvam", "extractor": "none|local|openai|openrouter", "gold_pairs": N }
+   If extractor is local and weights missing, show rules only, not an error.
+
+8) Tests:
+   tests/test_sovereign_ear.py
+   - empty .env: hear() uses rules, no HTTP
+   - gold_pairs row appears only after stamp, not after hear, not after void
+   - export jsonl has raw_text + sauda, has no khata_balance key
+   - EXTRACTOR_LLM=local with missing file behaves as none
+   - STT_DRIVER=local with missing path: GET /api/stt-mode returns browser or local-missing that the counter treats as browser
+
+This is how a father in Delhi and a shop in Surat both make the model better without giving a US API their bahi.
+
+============================================================
+TALLY FEATURE MAP — build the simple version, refuse the rest
+============================================================
+For every Tally noun below: the left is what Tally calls it. The middle is what Bol calls it. The right is the rule.
+
+1) Company
+   Tally: Create Company, FY, books from, GST details, multiple companies.
+   Bol: one row, table `shop` (id CHECK = 1). legal_name, city, gstin, phone, state_code, invoice_prefix, fy_start_month.
+   Build: GET/PUT /api/shop. Room दुकान. First boot seeds Junia / Delhi / 07 / JUNIA.
+   Refuse: second company, FY change wizard, data backup product, multi-user login.
+
+2) Ledger groups (Capital, Current Assets, Sundry Debtors…)
+   Tally: 20+ groups, user-made subgroups.
+   Bol: we do not show groups. Internally, a party is a person. Cash, Bank, Sales, Purchase, GST are implied by the instrument kind. The owner never opens a "Create Ledger" tree.
+   Refuse: ledger groups UI.
+
+3) Ledgers
+   Tally: one ledger per party, plus Cash, Bank, Sales, GST.
+   Bol: `parties` is the only named ledger the owner sees. Cash and Bank are pay_mode. GST amounts live on the instrument (cgst/sgst/igst paise), not as ledgers the owner types.
+   Build: Kitab room already planned: add/list parties and SKUs by speech or form.
+   Refuse: opening a "CGST 9%" ledger by hand.
+
+4) Sales voucher
+   Tally: Sales, inventory allocations, tax class, bill-wise.
+   Bol: already exists. kind=sale. Spoken. HAAN. PDF. Khata debit.
+   Keep it. Polish only if tests need it.
+
+5) Credit note (sales return)
+   Tally: Credit Note against a bill.
+   Bol: already exists. kind=return ("vapas", "lautaya"). Khata credit. Number still consumed.
+   Keep it. Do not require "against invoice number" in v1. FIFO against oldest udhaar is enough later when we have receipts.
+
+6) Receipt voucher  ★ THE FATHER FEATURE YOU ARE MISSING
+   Tally: Receipt. Party pays us. Allocated bill-wise.
+   Bol: kind=receipt. Speech like:
+        "Ramesh ne 5000 diye"
+        "Gupta ji se 10 hazaar aaye UPI"
+        "Sharma ne 2000 nakad"
+   This is NOT a sale. No items. No GST on the receipt (money against old udhaar).
+   HAAN writes: instrument kind=receipt, pay_mode cash|bank, amount_paise, khata CREDIT (party owes less).
+   Allocation: FIFO against oldest unpaid sale instruments for that party. Do not ask the father which bill. Store allocations in a new table `settlements` (receipt_id, sale_instrument_id, amount_paise).
+   If they pay more than they owe, keep the extra as party credit (negative owe). Do not invent a sale.
+   PDF: a simple "PAVTI / RECEIPT" A4, not a tax invoice. Different title.
+   Tests: stamp an udhaar sale, stamp a receipt, khata drops by the receipt, aging buckets shrink from the oldest bill first.
+
+7) Payment voucher  ★ we paid them, or we paid a kharcha
+   Tally: Payment. We pay a creditor or an expense.
+   Bol: kind=payment. Speech like:
+        "Ramesh ko 3000 diye"           (we paid a party)
+        "transport ko 800 cash"         (expense: create a party named transport if missing, after HAAN on "+ naya")
+        "bijli 1500"                    (same)
+   No GST invention on a payment. Khata DEBIT if it is a party we owed (kitna dena goes down). If the party had no credit balance, it becomes we-paid-advance (party khata goes more we-are-owed? Wait. Be precise:
+
+   Khata sign convention (do not break existing):
+   parties.khata_balance +ve = THEY OWE US (lena).
+   Sale debit increases lena. Return credit decreases lena. Receipt credit decreases lena.
+   Purchase (below) credit increases DENA i.e. decreases khata_balance (more negative = we owe them).
+   Payment to a supplier debit increases khata_balance (we owe them less).
+   Write this in a comment in stamping.py and never flip it.
+
+8) Purchase voucher
+   Tally: Purchase + inventory in.
+   Bol: kind=purchase. Speech like:
+        "mill se 100 bag 350 pe udhaar"
+        "warehouse 50 peti 200 cash"
+   Items matter. GST computed the same Python way (shop state vs supplier state).
+   PDF: "PURCHASE BILL / KHAREED" recorded for OUR book. We are not issuing their tax invoice. We are recording what we bought. Print the spoken line. Do not pretend this is their GST invoice.
+   Khata: we owe the supplier (balance goes more negative).
+   Stock: qty on sku goes UP (simple integer/float qty column). Sale already should decrease it. If sku has no qty column, add it in a NEW migration: skus.qty REAL NOT NULL DEFAULT 0. last_rate updates on purchase and on sale.
+   Refuse: landed cost, multi-godown, batch, expiry.
+
+9) Debit note (purchase return)
+   Tally: Debit Note.
+   Bol: kind=purchase_return. Speech: "mill ko 10 bag vapas".
+   Stock down. Khata toward us (we owe less). Same HAAN ritual.
+   Can ship in the same letter as purchase. If time is tight, purchase first, purchase_return immediately after, do not skip.
+
+10) Contra
+    Tally: Contra. Cash ↔ Bank.
+    Bol: kind=contra. Speech: "50000 bank mein dale" / "20000 bank se nikaale".
+    No party required. No GST. No PDF tax invoice. A one-line "NAGAD-BANK" slip is enough, or no PDF.
+    Day close / dibiya: cash down when cash goes to bank. Bank bucket up. Reverse for withdrawal.
+    Tests: contra cash→bank, dibiya book cash falls, bank_paise rises, khata untouched.
+
+11) Journal
+    Tally: Journal, opening, adjustments.
+    Bol: REFUSE. A father does not journal. A CA can do that in their own software. Do not add kind=journal.
+
+12) Inventory / stock item
+    Tally: stock item, unit, HSN, GST, opening, godown, batch.
+    Bol: skus: name, unit, hsn, gst_rate, last_rate, qty, aliases.
+    Kitab room + "+ naya banao" on unknown item.
+    Stock moves only from stamped purchase / purchase_return / sale / return. Drafts never move stock.
+    Refuse: multiple godowns, serial numbers, BOM, manufacturing.
+
+13) Bill-wise outstanding
+    Tally: each invoice remains open until allocated.
+    Bol: settlements table + FIFO. Owner never picks bill numbers unless we add it later.
+    Aging buckets on remaining open udhaar sales: 0-7, 8-30, 31-60, 60+. Returns and receipts eat oldest first.
+
+14) Day book
+    Tally: Day Book of all vouchers.
+    Bol: GET /api/bills?date=  lists ALL kinds that day (sale, return, receipt, payment, purchase, purchase_return, contra), not only sales. Columns: number, kind (Hindi+English), party, pay_mode, amount, PDF if any.
+
+15) Cash book / Bank book
+    Tally: two books.
+    Bol: dibiya is the cash book for tonight. Bank is a running number on the same page: today's bank receipts + contras in − payments by bank − contras out. No separate bank-reconciliation product. No statement import.
+
+16) Night close / cashier
+    Tally: no good equivalent. This is OUR organ.
+    Bol: dibiya already started in daybook.py. Counted cash vs book cash. Difference written. Never netted. One close per date, idempotent. Shortage is a fact, not a silent fix.
+
+17) Outstanding / receivables / payables
+    Tally: outstandings report.
+    Bol: Khata room. Two lists:
+        LENA — parties with khata_balance > 0
+        DENA — parties with khata_balance < 0
+    Click a party: ledger lines with invoice/pavti numbers + aging chips.
+
+18) Trial balance, P&L, Balance sheet
+    Tally: the CA pack.
+    Bol: REFUSE as screens. A month GST register (below) is the only "for CA" artifact. Do not draw a balance sheet. You will get it wrong and a CA will not trust it.
+
+19) GST returns (GSTR-1, 3B)
+    Tally: export / file.
+    Bol: GET /api/gst-register?month=YYYY-MM
+    A table: every SALE and SALE RETURN that month: number, date, party, GSTIN, HSN, taxable, cgst, sgst, igst, grand. CSV download + a print-friendly HTML in a room "GST / CA".
+    This is for the munim to WhatsApp the CA. It is not filing. No GST portal, no OTP, no JSON of GSTR-1.
+
+20) Invoice print
+    Tally: print / email.
+    Bol: already PDF. Add Rule 46 signature block + place of supply if not done. Receipts get PAVTI. Purchases get KHAREED note (our record). Contra: optional slip.
+
+21) Invoice numbering
+    Tally: voucher numbering per type.
+    Bol: one sequence per FY for tax invoices (sale + sale return): {prefix}-{year}-{seq:05d}, void-proof, ≤16 chars.
+    Receipts: {prefix}-P-{year}-{seq:05d} or a second sequence `receipt_seq` so tax invoice numbers stay a clean GST series.
+    Purchases: {prefix}-K-{year}-{seq} (khareed). Contra: {prefix}-C-{year}-{seq}.
+    Prefix from shop.invoice_prefix, not hardcoded JUNIA. Keep Junia as default.
+
+22) Multi-currency, interest, cost centre, payroll, auditor, TallyVault, TDS, TCS
+    REFUSE all of it.
+
+23) Tally XML HTTP localhost:9000
+    Demoted. Do not build app/tally.py unless A–H and the new voucher kinds are green. If a file already exists, do not put a Tally button on the pad.
+
+============================================================
+THE ONLY LOOP (every new kind uses this)
+============================================================
+1. Owner speaks or types.
+2. rule_parser.py first. New words you MUST hear:
+   diye / diya / aaye / aaya / mila / jama / jamaa          → receipt
+   diye (with "ko" and no items) / bhugtan / paid            → payment (disambiguate: items present = sale; "ne … diye" = receipt; "ko … diye" without items = payment)
+   khareeda / manga / mill se / warehouse se / purchase      → purchase
+   vapas + mill/warehouse/supplier                           → purchase_return
+   bank mein dale / deposit / bank se nikaale / withdraw     → contra
+   Existing sale/return words stay.
+3. If rules are not confident, optional LLM plug fills GAPS only. It never computes money. It never sees the ledger.
+4. Draft on the pad. Hindi+English. Questions if party/amount/kind missing.
+5. HAAN stamps in ONE db.tx(): number, instrument, khata (if party), stock (if items), settlements (if receipt), event. PDF if that kind needs paper.
+6. NAHI voids only an open draft.
+
+Money is integer paise in app/gst.py. Empty .env still boots and stamps.
+
+============================================================
+HINGLISH UTTERANCES YOU MUST PARSE AND TEST
+============================================================
+Sale (already):     "Ramesh ko 40 bag 380 pe udhaar"
+Return (already):   "Ramesh ka 2 bag vapas"
+Receipt:            "Ramesh ne 5000 diye"
+                    "Gupta se 10 hazaar aaye UPI"
+Payment:            "transport ko 800 diye cash"
+Purchase:           "mill se 100 bag 350 pe udhaar"
+Purchase return:    "mill ko 10 bag vapas"
+Contra:             "pachas hazaar bank mein dale"
+                    "bees hazaar bank se nikaale"
+
+If a sentence is ambiguous, ASK. Do not guess a sale when it is a receipt. A wrong stamp is worse than a question.
+
+============================================================
+SCHEMA (new migration only, never edit old SQL)
+============================================================
+Widen instruments.kind CHECK to:
+  sale | return | receipt | payment | purchase | purchase_return | contra
+
+Widen events.kind CHECK the same way you already do (copy-drop-rename), add:
+  day_closed, party_created, sku_created, shop_updated
+  (and the stamp kinds as now)
+
+New tables:
+  shop (id INTEGER PRIMARY KEY CHECK (id=1), legal_name, city, gstin, phone, state_code, invoice_prefix, fy_start_month)
+  settlements (id, receipt_id → instruments, sale_instrument_id → instruments, amount_paise)
+  maybe seq tables: receipt_seq, purchase_seq, contra_seq  OR one seq per kind+fy
+
+skus: ADD qty REAL NOT NULL DEFAULT 0 (new migration).
+
+============================================================
+UI (still one html file)
+============================================================
+Nav: बोली Pad | खाता Khata | बिल Bills | दिब्बीया Dibiya | किताब Kitab | दुकान Shop | GST/CA
+
+Pad stays first. Hold-to-speak, type, big draft, HAAN / NAHI. The draft must show KIND in Hindi (बिक्री / वापस / पावती / भुगतान / खरीद / खरीद-वापस / नकद-बैंक) so the father sees what he is about to stamp.
+
+Rooms as already planned, plus:
+- Khata split LENA / DENA
+- Bills show all kinds
+- Dibiya book cash includes cash sales, cash receipts, cash payments, contra, cash purchases (signed correctly)
+- Shop form: naam, shehar, rajya dropdown (state codes 01–38), GSTIN, phone, bill prefix
+- GST/CA: month picker, table, CSV
+
+No Tally button. No English-only SaaS chrome.
+
+============================================================
+BUILD ORDER (pytest -q after each, then next)
+============================================================
+If A-E of the previous plan are unfinished, finish those first for SALE/RETURN/dibiya/khata/kitab/rooms, then do the new kinds.
+
+Then:
+H. shop table + /api/shop + Dukaan room + invoice prefix from shop (not hardcoded JUNIA). tests/test_shop_setup.py
+I. rule_parser learns receipt / payment / purchase / contra / purchase_return. tests/test_parse_money_moves.py with the Hinglish lines above.
+J. stamp those kinds (stamping.py + pdf titles + khata signs + stock qty). tests/test_receipt_fifo.py, test_purchase_stock.py, test_contra_dibiya.py
+K. settlements FIFO + aging uses open amounts not raw bill totals. Extend test_khata_aging.py
+L. GST register + CSV. tests/test_gst_register.py
+M. Counter rooms wired. README rewritten in father language: this is the book, Tally is not required, empty .env works, the ear is ours.
+N. Sovereign AI plumbing: gold_pairs, /api/ear, /api/gold/export, local drivers that no-op without weights, models/README.md, tests/test_sovereign_ear.py
+O. pytest -q all green. Print SHIP_NOTE.
+
+Do not start Tally XML. Do not add journal. Do not add login. Do not add a second shop row. Do not download a GGUF. Do not train.
+
+============================================================
+RELIGION (write this into CLAUDE.md)
+============================================================
+- One Bol, one sqlite, one dukaan. Shop identity is data. Junia is the default seed, not the product limit.
+- We are a simplified Indian shop book, not a Tally clone and not a Tally add-on.
+- The voucher is a spoken sentence. HAAN is the only stamp. Silent auto-post is a bug.
+- Sovereign ear: rules first, then our models Bol-kaan and Bol-munim. Rented APIs default off. Empty .env and missing weights must still stamp.
+- Gold is only HAAN pairs. Never send the ledger to a model.
+- Money in Python paise.
+- Khata +ve = they owe us. Receipts and returns reduce that. Purchases make it more negative (we owe).
+- Night cash is counted, never netted.
+- GST register is for the CA. We do not file.
+- No tenants, no plans, no Attainly, no Tally button, no "powered by GPT" on the pad.
+
+Start now. If daybook.py is mid-flight, finish A, then H, then I. When green, SHIP_NOTE.

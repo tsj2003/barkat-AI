@@ -1,0 +1,22 @@
+Add this to the current job. Do not write a new plan. Do not run uvicorn.
+
+We will have our own sovereign models. Be honest: weights are not on disk today. Do not call OpenRouter / Ox Alpha / Sarvam / ChatGPT "ours". Those are rent, default OFF.
+
+Names:
+  Bol-kaan  = our STT
+  Bol-munim = our extractor (text → sauda JSON). Never money. Never ledger.
+
+v0 sovereign already exists: app/rule_parser.py + browser Web Speech. Keep that as default.
+
+Build letter N (after the books letters, do not block stamps on GPU):
+- gold_pairs table: write ONLY on HAAN (raw_text + sauda_json). Never on void. Never store khata.
+- GET /api/gold/export → data/gold/gold.jsonl
+- EXTRACTOR_LLM += local, STT_DRIVER += local
+- LOCAL_LLM_PATH=models/bol-munim.gguf  LOCAL_STT_PATH=models/bol-kaan
+- Missing files = behave as none/browser. Never crash. No new pip deps unless weights exist.
+- models/README.md (how we will train later). Ignore weight binaries.
+- GET /api/ear { rules, stt, extractor, gold_pairs }
+- tests/test_sovereign_ear.py as specified in PASTE_TALLY_SIMPLIFIED.txt
+- Pad: no "powered by GPT"
+
+Update CLAUDE.md if you have not. Then continue the books. pytest -q. SHIP_NOTE when green.

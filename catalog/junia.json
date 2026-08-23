@@ -1,0 +1,51 @@
+{
+  "legal_name": "Junia Trading Corporation",
+  "city": "Delhi",
+  "state_code": "07",
+  "default_gst_rate": 18,
+  "parties": [
+    {
+      "id": "ramesh-hardware",
+      "name": "Ramesh Hardware",
+      "aliases": ["ramesh", "ramesh ji", "ramesh hardware"],
+      "place": "Delhi",
+      "gstin": ""
+    },
+    {
+      "id": "gupta-traders",
+      "name": "Gupta Traders",
+      "aliases": ["gupta", "gupta ji", "gupta traders"],
+      "place": "Delhi",
+      "gstin": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "sku-bag",
+      "name": "Bag",
+      "unit": "bag",
+      "aliases": ["bag", "bags", "bori", "boriyan"],
+      "hsn": "",
+      "gst_rate": 18,
+      "last_rate": 380
+    },
+    {
+      "id": "sku-box",
+      "name": "Box",
+      "unit": "box",
+      "aliases": ["box", "boxes", "carton", "cartoon"],
+      "hsn": "",
+      "gst_rate": 18,
+      "last_rate": null
+    },
+    {
+      "id": "sku-pcs",
+      "name": "Piece",
+      "unit": "pcs",
+      "aliases": ["pcs", "piece", "pieces", "nos"],
+      "hsn": "",
+      "gst_rate": 18,
+      "last_rate": null
+    }
+  ]
+}

@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bol · Junia</title>
+<style>
+  :root{
+    --paper:#f6f0df; --paper2:#efe6cf; --ink:#1d1a15; --faint:#7a7264;
+    --red:#a92a1f; --redink:#8f231a; --amber-bg:#f5e5b5; --amber-bd:#b5892a;
+    --rule:rgba(169,42,31,.30);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif; font-size:17px;
+  }
+  /* the pad's red margin rule */
+  body::before{
+    content:""; position:fixed; top:0; bottom:0; left:58px;
+    width:1px; background:var(--rule); box-shadow:4px 0 0 var(--rule);
+    pointer-events:none;
+  }
+  main{max-width:900px; margin:0 auto; padding:20px 24px 40px 92px}
+
+  header{
+    display:flex; justify-content:space-between; align-items:baseline;
+    max-width:900px; margin:0 auto; padding:18px 24px 10px 92px;
+  }
+  .brand{font-size:30px; font-weight:bold; letter-spacing:.04em}
+  .brand .sub{font-size:14px; color:var(--faint); letter-spacing:0; font-weight:normal}
+  .head-right{font-size:14px; color:var(--faint)}
+  select{font:inherit; background:transparent; border:1px solid var(--faint); color:inherit}
+
+  .paper{
+    background:var(--paper);
+    background-image:repeating-linear-gradient(
+      transparent 0 27px, rgba(29,26,21,.045) 28px);
+    border:1px solid #cfc4a8; box-shadow:2px 3px 0 rgba(29,26,21,.08);
+    padding:18px 22px; margin-bottom:22px;
+  }
+  .hidden{display:none !important}
+
+  /* ---- input ---- */
+  .inputcard{display:flex; gap:20px; align-items:center}
+  .holdbtn{
+    flex:0 0 130px; height:130px; border-radius:50%;
+    border:4px double var(--red); color:var(--red);
+    background:transparent; font:inherit; font-weight:bold; font-size:19px;
+    cursor:pointer; user-select:none; touch-action:none;
+  }
+  .holdbtn small{display:block; font-size:11px; font-weight:normal; color:var(--faint)}
+  .holdbtn.rec{background:var(--red); color:var(--paper); animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.75}}
+  textarea{
+    flex:1; width:100%; min-height:96px; resize:vertical;
+    font:inherit; font-size:20px; background:transparent; color:var(--ink);
+    border:none; border-bottom:1px solid #cfc4a8; outline:none; padding:6px 2px;
+  }
+  .ghost{
+    font:inherit; font-size:16px; background:transparent; cursor:pointer;
+    border:1px solid var(--ink); padding:8px 18px; margin-top:6px;
+  }
+  #hearing{min-height:20px; color:var(--faint); font-style:italic; font-size:15px}
+
+  /* ---- draft ---- */
+  .draft-head{
+    font-size:13px; letter-spacing:.12em; color:var(--faint);
+    border-bottom:1px solid #cfc4a8; padding-bottom:8px; margin-bottom:14px;
+  }
+  .tag{float:right; font-style:italic; letter-spacing:0}
+  .row{display:flex; align-items:baseline; gap:14px; padding:7px 0; flex-wrap:wrap}
+  .lbl{flex:0 0 110px; color:var(--faint); font-size:15px}
+  .val{font-size:24px}
+  .val.big{font-size:30px; font-weight:bold}
+  .pencil{border:none; background:none; cursor:pointer; color:var(--faint); font-size:16px}
+  .pencil:hover{color:var(--ink)}
+
+  table.lines{width:100%; border-collapse:collapse; margin:6px 0}
+  table.lines th{
+    text-align:left; font-size:12px; letter-spacing:.1em; color:var(--faint);
+    border-bottom:1px solid #cfc4a8; padding:4px 8px; font-weight:normal;
+  }
+  table.lines td{padding:8px; font-size:19px; border-bottom:1px dotted #d8cdb0}
+  table.lines .num{text-align:right; white-space:nowrap}
+  table.lines input{
+    width:90px; font:inherit; font-size:19px; background:rgba(255,255,255,.45);
+    border:1px solid #d8cdb0; padding:2px 6px; text-align:right; color:var(--ink);
+  }
+  table.lines .itemname{font-weight:bold}
+
+  .chips{display:inline-flex; gap:8px}
+  .chip{
+    font:inherit; font-size:15px; padding:5px 14px; cursor:pointer;
+    border:1px solid var(--faint); background:transparent; color:var(--ink);
+  }
+  .chip.on{border-color:var(--red); color:var(--red); font-weight:bold;
+           box-shadow:inset 0 0 0 1px var(--red)}
+
+  .totals{justify-content:flex-end; font-size:16px; color:var(--faint); gap:26px}
+  .kul{font-size:38px; font-weight:bold; color:var(--ink)}
+  .kul small{font-size:16px; color:var(--faint); font-weight:normal}
+
+  ul.questions{list-style:none; padding:0; margin:12px 0}
+  ul.questions li{
+    background:var(--amber-bg); border-left:4px solid var(--amber-bd);
+    padding:9px 12px; margin:6px 0; font-size:17px;
+  }
+  .candidates button{
+    font:inherit; font-size:17px; margin:3px 6px 3px 0; padding:5px 14px;
+    cursor:pointer; border:1px solid var(--ink); background:transparent;
+  }
+  .party-edit{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+  .party-edit input{font:inherit; font-size:22px; background:transparent;
+    border:none; border-bottom:1px solid var(--ink); outline:none; color:var(--ink)}
+
+  .actions{display:flex; gap:26px; margin-top:18px; align-items:center}
+  .stampbtn{
+    font:inherit; font-size:26px; font-weight:bold; letter-spacing:.06em;
+    color:var(--red); background:transparent; cursor:pointer;
+    border:4px double var(--red); padding:18px 44px;
+    transform:rotate(-1deg); transition:transform .05s;
+  }
+  .stampbtn:not(:disabled):active{transform:rotate(-3deg) scale(.95);
+    box-shadow:inset 0 0 18px rgba(169,42,31,.25)}
+  .stampbtn:disabled{opacity:.35; cursor:not-allowed}
+  .voidbtn{
+    font:inherit; font-size:17px; color:var(--faint); background:transparent;
+    border:1px solid var(--faint); padding:12px 26px; cursor:pointer;
+  }
+  .voidbtn:hover{color:var(--red); border-color:var(--red)}
+
+  /* ---- done ---- */
+  .done{position:relative; padding-left:150px}
+  .seal{
+    position:absolute; left:22px; top:50%; transform:translateY(-50%) rotate(-12deg);
+    border:5px double var(--red); color:var(--red); border-radius:8px;
+    padding:10px 16px; font-weight:bold; font-size:22px; letter-spacing:.1em;
+    opacity:.85;
+  }
+  .number{font-family:'Courier New',ui-monospace,monospace; font-size:32px;
+          font-weight:bold; letter-spacing:.03em}
+  .khatatext{font-size:22px; margin:10px 0 16px}
+  .done a{color:var(--red); font-size:18px}
+  .done .ghost{margin-left:18px}
+
+  /* ---- today strip ---- */
+  footer{max-width:900px; margin:0 auto; padding:6px 24px 40px 92px;
+         color:var(--faint); font-size:14px}
+  .buckets{display:flex; gap:22px; margin-bottom:8px; flex-wrap:wrap}
+  .bucket b{color:var(--ink); font-size:19px}
+  footer table{width:100%; border-collapse:collapse}
+  footer td,footer th{padding:3px 8px; border-bottom:1px dotted #d8cdb0; text-align:left}
+  footer td.num{text-align:right; font-family:'Courier New',monospace}
+
+  /* ---- rooms ---- */
+  .nav{display:flex; gap:4px; flex-wrap:wrap; max-width:900px; margin:0 auto;
+       padding:0 24px 12px 92px}
+  .nav button{
+    font:inherit; font-size:15px; cursor:pointer; background:transparent;
+    border:none; border-bottom:2px solid transparent; color:var(--faint);
+    padding:6px 14px;
+  }
+  .nav button.on{color:var(--red); border-bottom-color:var(--red); font-weight:bold}
+  .roomhead{font-size:13px; letter-spacing:.12em; color:var(--faint);
+    border-bottom:1px solid #cfc4a8; padding-bottom:8px; margin-bottom:14px}
+  .aging{display:inline-flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px}
+  .aging span{border:1px dotted var(--faint); padding:3px 10px; font-size:14px}
+  .aging b{font-size:16px}
+  .formrow{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0}
+  .formrow input{
+    font:inherit; font-size:17px; background:rgba(255,255,255,.45);
+    border:1px solid #d8cdb0; padding:5px 8px; color:var(--ink)}
+  .errline{color:var(--redink); font-style:italic; font-size:15px; min-height:18px}
+  .mkbtn{font:inherit; font-size:13px; padding:1px 8px; cursor:pointer;
+    border:1px solid var(--faint); background:transparent; color:var(--faint);
+    vertical-align:middle; margin-left:8px}
+  .mkbtn:hover{color:var(--red); border-color:var(--red)}
+
+  @media (max-width:700px){
+    body::before{display:none} main,header,footer{padding-left:24px}
+    .inputcard{flex-direction:column} .done{padding-left:24px} .seal{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">BOL <span class="sub">· Junia Trading Corporation · Delhi</span></div>
+  <div class="head-right">
+    mic
+    <select id="lang"><option value="hi-IN">हिन्दी</option><option value="en-IN">English</option></select>
+    · <span id="datebox"></span>
+  </div>
+</header>
+
+<nav class="nav" id="nav">
+  <button data-room="pad" class="on">बोली Pad</button>
+  <button data-room="khata">खाता Khata</button>
+  <button data-room="bills">बिल Bills</button>
+  <button data-room="dibiya">दिब्बीया Dibiya</button>
+  <button data-room="kitab">किताब Kitab</button>
+  <button data-room="shop">दुकान Shop</button>
+  <button data-room="gst">GST / CA</button>
+</nav>
+
+<main>
+  <div id="room-pad">
+  <section class="paper inputcard">
+    <button id="hold" class="holdbtn">बोलिए<small>dabae rakhein</small></button>
+    <div style="flex:1">
+      <form id="typeform">
+        <textarea id="text" placeholder="Ramesh ko 40 bag 380 pe udhaar"></textarea><br>
+        <button class="ghost" type="submit">suno ➜ draft</button>
+        <span id="hearing"></span>
+      </form>
+    </div>
+  </section>
+
+  <section id="draft" class="paper hidden">
+    <div class="draft-head">DRAFT — ABHI YE BILL NAHI HAI <span class="tag" id="extractor"></span></div>
+    <div class="row">
+      <span class="lbl">किस्म</span>
+      <span class="val" id="kindlabel"></span>
+    </div>
+    <div class="row">
+      <span class="lbl">पार्टी</span>
+      <span class="val big" id="partyname"></span>
+      <button class="pencil" id="partypencil" title="badlo">✎</button>
+      <span class="party-edit hidden" id="partyedit">
+        <input id="partyinput" size="18" placeholder="naam likho">
+        <span id="picksuggest"></span>
+        <button class="ghost" id="newparty">+ naya banao</button>
+        <button class="ghost" id="partycancel">cancel</button>
+      </span>
+    </div>
+    <div class="row hidden" id="amountbox">
+      <span class="lbl">रकम ₹</span>
+      <input id="amountin" type="number" step="0.01" min="0" size="9"
+             style="font:inherit;font-size:24px;background:rgba(255,255,255,.45);border:1px solid #d8cdb0;padding:4px 8px;color:var(--ink)">
+      <span style="color:var(--faint)">galti ho to yahan theek karo</span>
+    </div>
+    <table class="lines"><thead><tr>
+      <th>SAMAN</th><th class="num">QTY</th><th class="num">BHAV ₹</th><th class="num">RAKAM ₹</th>
+    </tr></thead><tbody id="linebody"></tbody></table>
+    <div class="row">
+      <span class="lbl">भुगतान</span>
+      <span class="chips" id="paychips">
+        <button class="chip" data-pay="cash">CASH</button>
+        <button class="chip" data-pay="udhaar">UDHAAR</button>
+        <button class="chip" data-pay="bank">BANK</button>
+      </span>
+      <span style="color:var(--faint)" id="whenbox"></span>
+    </div>
+    <div class="row totals">
+      <span id="w-taxable">taxable ₹<span id="taxable"></span></span>
+      <span id="w-gstsplit"><span id="gstsplit"></span></span>
+      <span id="w-roundoff">round ₹<span id="roundoff"></span></span>
+      <span class="kul"><small>KUL </small><span id="total"></span></span>
+    </div>
+    <ul class="questions" id="questions"></ul>
+    <div class="actions">
+      <button class="stampbtn" id="stamp">✔ HAAN · STAMP</button>
+      <button class="voidbtn" id="voidbtn">✘ NAHI</button>
+    </div>
+  </section>
+
+  <section id="done" class="paper done hidden">
+    <div class="seal">STAMPED</div>
+    <div class="number" id="invnum"></div>
+    <div class="khatatext" id="khatatext"></div>
+    <div>
+      <a id="pdflink" target="_blank">PDF kholo ↗</a>
+      <button class="ghost" id="nextbill">naya sauda</button>
+    </div>
+  </section>
+
+  <footer>
+  <div class="buckets">
+    <span>aaj ke bills: <b id="tcount">0</b></span>
+    <span>cash: <b id="tcash">₹0</b></span>
+    <span>udhaar: <b id="tudhaar">₹0</b></span>
+    <span>bank: <b id="tbank">₹0</b></span>
+    <span id="earline" style="font-style:italic"></span>
+  </div>
+  <table><tbody id="tbills"></tbody></table>
+  </footer>
+  </div><!-- /room-pad -->
+
+  <div id="room-khata" class="hidden">
+    <section class="paper">
+      <div class="roomhead">खाता KHATA — LENA (unse lena) · DENA (humne dena)</div>
+      <table class="lines"><thead><tr>
+        <th>PARTY</th><th>JAGAH</th><th class="num">LENA ₹</th><th class="num">DENA ₹</th>
+        <th class="num">LAST BILL</th>
+      </tr></thead><tbody id="khatalist"></tbody></table>
+      <div class="errline" id="khataerr"></div>
+    </section>
+    <section class="paper hidden" id="partydetail">
+      <div class="roomhead"><span id="pdname"></span> · खाता बही — har lena-dena</div>
+      <div class="aging" id="pdaging"></div>
+      <table class="lines"><thead><tr>
+        <th>TARIKH</th><th>BILL</th><th>KISM</th>
+        <th class="num">RAKAM</th><th class="num">BAKI</th>
+      </tr></thead><tbody id="pdledger"></tbody></table>
+      <button class="ghost" id="pdclose">band karo</button>
+    </section>
+  </div>
+
+  <div id="room-bills" class="hidden">
+    <section class="paper">
+      <div class="roomhead">बिल BILLS — din ka register (void ka number kabhi wapas nahi aata)</div>
+      <div class="formrow">
+        <label>तारीख</label><input type="date" id="billdate">
+        <button class="ghost" id="billgo">dikhao</button>
+        <span style="color:var(--faint)">cash <b id="bcash"></b> · udhaar <b id="budhaar"></b> · bank <b id="bbank"></b></span>
+      </div>
+      <table class="lines"><thead><tr>
+        <th>NUMBER</th><th>KISM</th><th>PARTY</th><th>MODE</th>
+        <th class="num">KUL ₹</th><th></th>
+      </tr></thead><tbody id="billlist"></tbody></table>
+      <div class="errline" id="billserr"></div>
+    </section>
+  </div>
+
+  <div id="room-dibiya" class="hidden">
+    <section class="paper">
+      <div class="roomhead">दिब्बीया DIBIYA — raat ka hisaab, ginti vs kitab</div>
+      <div class="row"><span class="lbl">book cash</span><span class="val big" id="dbook">₹0</span></div>
+      <div class="row">
+        <span class="lbl">bank aaj</span><span class="val" id="dbank"></span>
+        <span class="lbl" style="flex-basis:auto">udhaar aaj</span><span class="val" id="dudhaar"></span>
+      </div>
+      <div class="formrow">
+        <label>ginti hui cash ₹</label><input type="number" id="counted" step="0.01" min="0" size="9">
+        <input id="closenote" placeholder="note (optional)" size="18">
+        <button class="ghost" id="doclose">दिन बंद · close day</button>
+      </div>
+      <div id="dcloseresult"></div>
+      <div class="errline" id="dibiyaerr"></div>
+    </section>
+  </div>
+
+  <div id="room-shop" class="hidden">
+    <section class="paper">
+      <div class="roomhead">दुकान SHOP — ek Bol, ek sqlite, ek dukaan. Naam badlo, bill badla.</div>
+      <div class="formrow"><label>दुकान का नाम</label><input id="slegal" size="26"></div>
+      <div class="formrow"><label>शहर</label><input id="scity" size="14">
+        <label>राज्य (code)</label><select id="sstate"></select></div>
+      <div class="formrow"><label>GSTIN</label><input id="sgstin" size="16">
+        <label>फोन</label><input id="sphone" size="12"></div>
+      <div class="formrow"><label>बिल प्रीफिक्स</label><input id="sprefix" size="8" maxlength="8">
+        <button class="ghost" id="ssave">save karo</button>
+        <span id="smsg" style="color:var(--faint)"></span></div>
+      <div class="errline" id="shoperr"></div>
+    </section>
+  </div>
+
+  <div id="room-gst" class="hidden">
+    <section class="paper">
+      <div class="roomhead">GST / CA — mahine ka register (sale + wapas). Hum file nahi karte, CA ko WhatsApp karo.</div>
+      <div class="formrow">
+        <label>महीना</label><input type="month" id="gstmonth">
+        <button class="ghost" id="gstgo">dikhao</button>
+        <a id="gstcsv" href="#" download>CSV ↧</a>
+        <button class="ghost" onclick="window.print()">print ↗</button>
+      </div>
+      <table class="lines"><thead><tr>
+        <th>NUMBER</th><th>TARIKH</th><th>PARTY</th><th>KISM</th><th>HSN</th>
+        <th class="num">TAXABLE</th><th class="num">CGST</th><th class="num">SGST</th>
+        <th class="num">IGST</th><th class="num">KUL ₹</th>
+      </tr></thead>
+      <tbody id="gstlist"></tbody>
+      <tfoot><tr id="gsttotals" style="font-weight:bold"></tr></tfoot></table>
+      <div class="errline" id="gsterr"></div>
+    </section>
+  </div>
+
+  <div id="room-kitab" class="hidden">
+    <section class="paper">
+      <div class="roomhead">किताब KITAB — party</div>
+      <table class="lines"><thead><tr>
+        <th>PARTY</th><th>JAGAH</th><th class="num">KHATA ₹</th>
+      </tr></thead><tbody id="kitabparties"></tbody></table>
+      <div class="formrow">
+        <input id="newpname" placeholder="naya party naam">
+        <input id="newpplace" placeholder="jagah" size="12">
+        <button class="ghost" id="newpartybtn">+ naya party</button>
+        <span id="newpmsg" style="color:var(--faint)"></span>
+      </div>
+    </section>
+    <section class="paper">
+      <div class="roomhead">SAAMAN — stock items (aliases se bolte hain)</div>
+      <table class="lines"><thead><tr>
+        <th>ITEM</th><th>UNIT</th><th class="num">GST%</th>
+        <th class="num">LAST ₹</th><th class="num">STOCK</th><th>ALIASES</th>
+      </tr></thead><tbody id="kitabskus"></tbody></table>
+      <div class="formrow">
+        <input id="newsname" placeholder="naya saaman">
+        <input id="newsunit" placeholder="unit" size="7">
+        <input id="newsrate" type="number" placeholder="bhav?" size="7" step="0.01">
+        <button class="ghost" id="newskubtn">+ naya item</button>
+        <span id="newsmsg" style="color:var(--faint)"></span>
+      </div>
+      <div class="errline" id="kitaberr"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = p => {
+  const neg = p < 0 ? "-" : "", n = Math.abs(Math.round(p / 100));
+  let s = String(n), last3 = s.slice(-3), rest = s.slice(0, -3), parts = [];
+  while (rest.length > 2) { parts.unshift(rest.slice(-2)); rest = rest.slice(0, -2); }
+  if (rest) parts.unshift(rest);
+  return neg + "₹" + (parts.length ? parts.join(",") + "," : "") + last3;
+};
+async function api(path, body, method) {
+  const r = await fetch(path, {
+    method: method || (body ? "POST" : "GET"),
+    headers: body ? {"Content-Type": "application/json"} : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+  return r.json();
+}
+
+let draft = null, parties = [], sttMode = "browser";
+const KIND_LABEL = {
+  sale: "बिक्री Sale", return: "वापस Return", receipt: "पावती Receipt",
+  payment: "भुगतान Payment", purchase: "खरीद Purchase",
+  purchase_return: "खरीद-वापस Purchase Return", contra: "नकद-बैंक Contra",
+};
+const MONEY_KINDS = ["receipt", "payment", "contra"];
+
+/* ---------- draft rendering ---------- */
+function renderDraft(d) {
+  draft = d;
+  $("draft").classList.remove("hidden");
+  $("done").classList.add("hidden");
+  $("kindlabel").textContent = KIND_LABEL[d.kind] || d.kind;
+  $("extractor").textContent = d.extractor === "llm"
+    ? "(rules + plug ne suna)" : "(dukan ke apne kaan se suna)";
+  $("partyname").textContent = d.kind === "contra"
+    ? "(koi party nahi — sirf drawer)" :
+    d.party.name + (d.party.place ? " · " + d.party.place : "");
+  const isMoney = MONEY_KINDS.includes(d.kind);
+  $("amountbox").classList.toggle("hidden", !isMoney);
+  if (isMoney) $("amountin").value = (d.amount_paise / 100).toFixed(2);
+  ["w-taxable", "w-gstsplit", "w-roundoff"].forEach(id =>
+    $(id).classList.toggle("hidden", isMoney));
+  $("linebody").innerHTML = "";
+  d.lines.forEach((ln, i) => {
+    const tr = document.createElement("tr");
+    const nm = ln.sku.status === "unlisted" ? ln.raw_name + " (?)" : ln.sku.name;
+    const mk = ln.sku.status === "unlisted"
+      ? `<button class="mkbtn" data-mk="${i}">+ naya banao</button>` : "";
+    tr.innerHTML =
+      `<td class="itemname">${esc(nm)}${mk}</td>` +
+      `<td class="num"><input data-f="qty" value="${ln.qty}"></td>` +
+      `<td class="num"><input data-f="rate" value="${ln.rate ?? ""}" placeholder="?"></td>` +
+      `<td class="num">${fmt(ln.line_total_paise)}</td>`;
+    tr.querySelectorAll("input").forEach(inp =>
+      inp.addEventListener("change", () => lineEdit(i, inp.dataset.f, inp.value)));
+    tr.querySelectorAll("[data-mk]").forEach(b =>
+      b.onclick = () => patch({lines: [{index: +b.dataset.mk, make_item: true}]}));
+    $("linebody").appendChild(tr);
+  });
+  document.querySelectorAll("#paychips .chip").forEach(ch =>
+    ch.classList.toggle("on", ch.dataset.pay === d.pay_mode));
+  $("whenbox").textContent = d.promised_when ? `(${d.promised_when})` : "";
+  $("taxable").textContent = fmt(d.totals.taxable_paise).slice(1);
+  const t = d.totals;
+  $("gstsplit").textContent = t.cgst_paise || t.sgst_paise
+    ? `CGST ${fmt(t.cgst_paise)} + SGST ${fmt(t.sgmt_paise)}`
+    : `IGST ${fmt(t.igst_paise)}`;
+  $("roundoff").textContent = fmt(t.round_off_paise).slice(1);
+  $("total").textContent = fmt(t.grand_total_paise);
+  const q = $("questions"); q.innerHTML = "";
+  d.questions.forEach(text => { const li = document.createElement("li"); li.textContent = text; q.appendChild(li); });
+  // ambiguity candidates get one-tap resolution right under the question
+  if (d.party.status === "ambiguous") {
+    const box = document.createElement("li"), span = document.createElement("span");
+    box.textContent = "Kaunsa? "; span.className = "candidates";
+    d.party.candidates.forEach(c => {
+      const b = document.createElement("button"); b.textContent = c.name;
+      b.onclick = () => patch({party_pick_id: c.id});
+      span.appendChild(b);
+    });
+    box.appendChild(span); q.appendChild(box);
+  }
+  $("stamp").disabled = d.questions.length > 0;
+  closePartyEdit();
+}
+function esc(s){ const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; }
+
+async function patch(body) { renderDraft(await api(`/api/drafts/${draft.draft_id}/edit`, body)); }
+
+$("amountin").addEventListener("change", async () => {
+  const v = parseFloat($("amountin").value);
+  if (isNaN(v) || v <= 0 || !draft) return;
+  try { await patch({amount: v}); } catch (e) { alert(e.message); }
+});
+
+async function lineEdit(i, field, value) {
+  const body = {lines: [{index: i}]};
+  if (field === "qty") body.lines[0].qty = parseFloat(value) || 0;
+  else body.lines[0].rate = value === "" ? null : parseFloat(value);
+  if (field === "rate" && value === "") return renderDraft(await api(`/api/drafts/${draft.draft_id}/edit`, {}));
+  try { await patch(body); } catch (e) { alert(e.message); }
+}
+
+/* ---------- party edit ---------- */
+$("partypencil").onclick = () => {
+  $("partyedit").classList.remove("hidden");
+  $("partyinput").value = draft.party.status === "resolved" ? "" : (draft.party.raw || "");
+  suggest("");
+  $("partyinput").focus();
+};
+function closePartyEdit(){ $("partyedit").classList.add("hidden"); }
+$("partycancel").onclick = closePartyEdit;
+$("partyinput").oninput = e => suggest(e.target.value);
+function suggest(q) {
+  const box = $("picksuggest"); box.innerHTML = "";
+  const ql = q.toLowerCase();
+  parties.filter(p => p.name.toLowerCase().includes(ql)).slice(0, 5).forEach(p => {
+    const b = document.createElement("button"); b.className = "ghost";
+    b.style.padding = "3px 10px"; b.textContent = p.name;
+    b.onclick = () => patch({party_raw: $("partyinput").value || p.name, party_pick_id: p.id});
+    box.appendChild(b);
+  });
+}
+$("newparty").onclick = async () => {
+  const name = $("partyinput").value.trim();
+  if (!name) return alert("Naam likho pehle.");
+  try { await patch({party_raw: name, create_party: true}); } catch (e) { alert(e.message); }
+};
+
+/* ---------- pay / stamp / void ---------- */
+document.querySelectorAll("#paychips .chip").forEach(ch =>
+  ch.onclick = () => patch({pay_mode: ch.dataset.pay}));
+
+$("stamp").onclick = async () => {
+  if (!draft) return;
+  try {
+    const s = await api(`/api/drafts/${draft.draft_id}/stamp`, {});
+    $("invnum").textContent = s.number;
+    $("khatatext").textContent = s.khata ? s.khata.text : "";
+    $("pdflink").href = s.pdf_url;
+    $("draft").classList.add("hidden");
+    $("done").classList.remove("hidden");
+    refreshToday();
+  } catch (e) { alert(e.message); }
+};
+
+$("voidbtn").onclick = async () => {
+  if (!draft || !confirm("Ye sauda void karna hai?")) return;
+  try { await api(`/api/drafts/${draft.draft_id}/void`, {}); } catch (e) {}
+  draft = null; $("draft").classList.add("hidden"); $("text").value = "";
+};
+
+$("nextbill").onclick = () => {
+  draft = null;
+  $("done").classList.add("hidden"); $("text").value = ""; $("text").focus();
+};
+
+/* ---------- ear ---------- */
+$("typeform").onsubmit = async e => {
+  e.preventDefault();
+  const text = $("text").value.trim();
+  if (!text) return;
+  try { renderDraft(await api("/api/hear", {text})); }
+  catch (err) { alert(err.message); }
+};
+
+let rec = null, mediaStream = null, recorder = null, chunks = [];
+function holdStart() {
+  if (!rec && sttMode === "browser") return;
+  $("hold").classList.add("rec");
+  if (sttMode === "sarvam") startWav(); else startBrowser();
+}
+function holdEnd() {
+  $("hold").classList.remove("rec");
+  if (sttMode === "sarvam") stopWav(); else if (rec) rec.stop();
+}
+$("hold").addEventListener("pointerdown", e => { e.preventDefault(); holdStart(); });
+["pointerup","pointerleave","pointercancel"].forEach(ev =>
+  $("hold").addEventListener(ev, holdEnd));
+
+function startBrowser() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { $("hearing").textContent = "is browser me mic nahi hai — type karo"; return; }
+  rec = new SR(); rec.lang = $("lang").value; rec.interimResults = true;
+  rec.onresult = ev => {
+    let s = ""; for (const res of ev.results) s += res[0].transcript;
+    $("hearing").textContent = s;
+  };
+  rec.onerror = () => { $("hearing").textContent = "mic sharma gaya — type kar lo"; };
+  rec.onend = async () => {
+    const said = $("hearing").textContent.trim(); rec = null;
+    if (said) { $("text").value = said; $("typeform").requestSubmit(); }
+  };
+  rec.start();
+}
+
+/* optional Sarvam path: hold records 16k mono WAV, server forwards */
+let ac = null, node = null, buf = [];
+function startWav() {
+  navigator.mediaDevices.getUserMedia({audio:{channelCount:1}}).then(stream => {
+    mediaStream = stream; buf = [];
+    ac = new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
+    node = ac.createScriptProcessor(4096, 1, 1);
+    node.onaudioprocess = e => buf.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+    ac.createGain().connect(ac.destination);
+    node.connect(ac.destination); ac.createMediaStreamSource(stream).connect(node);
+  }).catch(() => { $("hearing").textContent = "mic nahi mila"; });
+}
+async function stopWav() {
+  try {
+    if (node) node.disconnect(); if (mediaStream) mediaStream.getTracks().forEach(t=>t.stop());
+    const len = buf.reduce((a,b)=>a+b.length,0), pcm = new Int16Array(len);
+    let o = 0; buf.forEach(b => { for (let i=0;i<b.length;i++){ const v=Math.max(-1,Math.min(1,b[i])); pcm[o++]=v<0?v*0x8000:v*0x7fff; }});
+    buf = [];
+    if (!len) return;
+    const wav = new ArrayBuffer(44 + pcm.length*2), dv = new DataView(wav);
+    const ws = (o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
+    ws(0,"RIFF"); dv.setUint32(4,36+pcm.length*2,true); ws(8,"WAVEfmt ");
+    dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,1,true);
+    dv.setUint32(24,16000,true); dv.setUint32(28,32000,true); dv.setUint16(32,2,true);
+    dv.setUint16(34,16,true); ws(36,"data"); dv.setUint32(40,pcm.length*2,true);
+    new Int16Array(wav,44).set(pcm);
+    const r = await fetch("/api/transcribe",{method:"POST",
+      headers:{"Content-Type":"audio/wav"}, body:new Blob([wav],{type:"audio/wav"})});
+    const j = await r.json();
+    if (j.text) { $("text").value = j.text; $("typeform").requestSubmit(); }
+    else $("hearing").textContent = j.detail || "sunai nahi diya";
+  } catch (e) { $("hearing").textContent = "sunai nahi diya"; }
+}
+
+/* ---------- today strip ---------- */
+async function refreshToday() {
+  try {
+    const t = await api("/api/today");
+    $("tcount").textContent = t.count;
+    $("tcash").textContent = fmt(t.cash_paise);
+    $("tudhaar").textContent = fmt(t.udhaar_paise);
+    $("tbank").textContent = fmt(t.bank_paise);
+    $("tbills").innerHTML = t.bills.map(b =>
+      `<tr><td>${b.number}</td><td>${esc(b.party)}${b.kind==="return"?" (wapas)":""}</td>` +
+      `<td>${b.pay_mode}</td><td class="num">${fmt(b.grand_total_paise)}</td></tr>`).join("");
+  } catch (e) {}
+}
+
+/* ---------- rooms ---------- */
+const ROOMS = ["pad", "khata", "bills", "dibiya", "kitab", "shop", "gst"];
+function showRoom(name) {
+  if (!ROOMS.includes(name)) name = "pad";
+  ROOMS.forEach(r => {
+    $("room-" + r).classList.toggle("hidden", r !== name);
+    document.querySelectorAll(`#nav button[data-room="${r}"]`)
+      .forEach(b => b.classList.toggle("on", r === name));
+  });
+  if (name === "khata") refreshKhata();
+  if (name === "bills") refreshBills();
+  if (name === "dibiya") refreshDibiya();
+  if (name === "kitab") refreshKitab();
+  if (name === "shop") loadShop();
+  if (name === "gst") refreshGst();
+}
+document.querySelectorAll("#nav button").forEach(b =>
+  b.onclick = () => { location.hash = b.dataset.room; });
+window.addEventListener("hashchange", () => showRoom(location.hash.slice(1)));
+
+async function refreshKhata() {
+  try {
+    const k = await api("/api/khata");
+    $("khataerr").textContent = "";
+    $("khatalist").innerHTML = k.parties.map(p =>
+      `<tr class="prow" data-id="${esc(p.party_id)}" style="cursor:pointer">` +
+      `<td>${esc(p.name)}</td><td>${esc(p.place)}</td>` +
+      `<td class="num">${p.balance_paise > 0 ? fmt(p.balance_paise) : ""}</td>` +
+      `<td class="num">${p.balance_paise < 0 ? fmt(-p.balance_paise) : ""}</td>` +
+      `<td class="num">${p.last_bill_number || ""}</td></tr>`).join("");
+    document.querySelectorAll("#khatalist tr").forEach(tr =>
+      tr.onclick = () => openParty(tr.dataset.id));
+  } catch (e) { $("khataerr").textContent = "server se baat nahi hui — type path chalta hai"; }
+}
+async function openParty(id) {
+  try {
+    const led = await api(`/api/khata/${id}`);
+    $("partydetail").classList.remove("hidden");
+    $("pdname").textContent = led.name + (led.place ? " · " + led.place : "");
+    $("pdaging").innerHTML =
+      `<span>udhaar baki:</span>` +
+      Object.entries(led.aging).map(([d, v]) =>
+        `<span>${d} din <b>${fmt(v)}</b></span>`).join("") +
+      `<span>kul <b>${fmt(led.outstanding_udhaar_paise)}</b></span>`;
+    $("pdledger").innerHTML = led.lines.map(ln =>
+      `<tr><td>${ln.dated}</td><td class="num">${ln.number}</td>` +
+      `<td>${KIND_LABEL[ln.kind] || ln.kind}${ln.entry_type === "credit" ? " (credit)" : ""}</td>` +
+      `<td class="num">${fmt(ln.amount_paise)}</td>` +
+      `<td class="num">${fmt(ln.balance_after_paise)}</td></tr>`).join("");
+    $("partydetail").scrollIntoView({behavior: "smooth"});
+  } catch (e) { $("khataerr").textContent = e.message; }
+}
+$("pdclose").onclick = () => $("partydetail").classList.add("hidden");
+
+async function refreshBills() {
+  try {
+    const q = $("billdate").value ? `?date=${$("billdate").value}` : "";
+    const t = await api("/api/bills" + q);
+    $("billserr").textContent = "";
+    $("bcash").textContent = fmt(t.cash_paise);
+    $("budhaar").textContent = fmt(t.udhaar_paise);
+    $("bbank").textContent = fmt(t.bank_paise);
+    $("billlist").innerHTML = t.bills.map(b =>
+      `<tr><td class="num">${b.number}</td><td>${KIND_LABEL[b.kind] || b.kind}</td>` +
+      `<td>${esc(b.party)}</td><td>${b.pay_mode}</td>` +
+      `<td class="num">${fmt(b.grand_total_paise)}</td>` +
+      `<td>${b.pdf_url ? `<a href="${b.pdf_url}" target="_blank">PDF ↗</a>` : ""}</td></tr>`).join("");
+  } catch (e) { $("billserr").textContent = "server se baat nahi hui"; }
+}
+$("billgo").onclick = refreshBills;
+
+async function refreshDibiya() {
+  try {
+    const t = await api("/api/dibiya");
+    $("dibiyaerr").textContent = "";
+    $("dbook").textContent = fmt(t.cash_paise);
+    $("dbank").textContent = fmt(t.bank_paise);
+    $("dudhaar").textContent = fmt(t.udhaar_paise);
+    const lc = t.last_close;
+    $("dcloseresult").innerHTML = lc
+      ? `<div class="row"><span class="lbl">${lc.dated} close</span><span>` +
+        `ginti ${fmt(lc.counted_cash_paise)} · kitab ${fmt(lc.cash_stamped_paise)} · ` +
+        `farak <b>${fmt(lc.difference_paise)}</b>` +
+        `${lc.note ? " · " + esc(lc.note) : ""}</span></div>`
+      : "";
+  } catch (e) { $("dibiyaerr").textContent = "server se baat nahi hui"; }
+}
+$("doclose").onclick = async () => {
+  const counted = parseFloat($("counted").value);
+  if (isNaN(counted)) return alert("Ginti likho pehle.");
+  try {
+    const out = await api("/api/dibiya/close",
+      {counted_rupees: counted, note: $("closenote").value});
+    $("dcloseresult").innerHTML =
+      `<div class="row"><span class="lbl">farak</span>` +
+      `<span class="val big"${out.difference_paise === 0 ? "" : ' style="color:var(--red)"'}>${fmt(out.difference_paise)}</span>` +
+      `${out.already_closed ? "<small> (aaj band ho chuka hai)</small>" : ""}</div>`;
+    refreshDibiya(); refreshToday();
+  } catch (e) { $("dibiyaerr").textContent = e.message; }
+};
+
+async function refreshKitab() {
+  try {
+    const ps = await api("/api/parties");
+    $("kitaberr").textContent = "";
+    $("kitabparties").innerHTML = ps.map(p =>
+      `<tr><td>${esc(p.name)}</td><td>${esc(p.place)}</td>` +
+      `<td class="num">${p.balance_paise ? fmt(p.balance_paise) : ""}</td></tr>`).join("");
+    const ss = await api("/api/skus");
+    $("kitabskus").innerHTML = ss.map(s =>
+      `<tr><td>${esc(s.name)}</td><td>${esc(s.unit)}</td>` +
+      `<td class="num">${s.gst_rate}%</td>` +
+      `<td class="num">${s.last_rate != null ? "₹" + s.last_rate : "?"}</td>` +
+      `<td class="num">${s.qty}</td><td>${esc((s.aliases || []).join(", "))}</td></tr>`).join("");
+  } catch (e) { $("kitaberr").textContent = "server se baat nahi hui"; }
+}
+$("newpartybtn").onclick = async () => {
+  const name = $("newpname").value.trim();
+  if (!name) return alert("Naam likho pehle.");
+  try {
+    const r = await api("/api/parties", {name, place: $("newpplace").value});
+    $("newpmsg").textContent = r.created ? "ban gaya ✓" : "pehle se hai: " + r.name;
+    $("newpname").value = ""; $("newpplace").value = "";
+    refreshKitab();
+    parties = await api("/api/parties");
+  } catch (e) { $("newpmsg").textContent = e.message; }
+};
+$("newskubtn").onclick = async () => {
+  const name = $("newsname").value.trim();
+  if (!name) return alert("Saman ka naam likho.");
+  const rate = parseFloat($("newsrate").value);
+  try {
+    const r = await api("/api/skus", {name, unit: $("newsunit").value.trim() || "pcs",
+      last_rate: isNaN(rate) ? null : rate});
+    $("newsmsg").textContent = r.created ? "ban gaya ✓" : "pehle se hai: " + r.name;
+    $("newsname").value = ""; $("newsunit").value = ""; $("newsrate").value = "";
+    refreshKitab();
+  } catch (e) { $("newsmsg").textContent = e.message; }
+};
+
+/* ---------- shop room ---------- */
+const STATE_CODES = [
+  ["01","J&K"],["02","Himachal"],["03","Punjab"],["04","Chandigarh"],
+  ["05","Uttarakhand"],["06","Haryana"],["07","Delhi"],["08","Rajasthan"],
+  ["09","Uttar Pradesh"],["10","Bihar"],["11","Sikkim"],["12","Arunachal"],
+  ["13","Nagaland"],["14","Manipur"],["15","Mizoram"],["16","Tripura"],
+  ["17","Meghalaya"],["18","Assam"],["19","West Bengal"],["20","Jharkhand"],
+  ["21","Odisha"],["22","Chhattisgarh"],["23","MP"],["24","Gujarat"],
+  ["26","Dadra-Nagar Haveli"],["27","Maharashtra"],["29","Karnataka"],
+  ["30","Goa"],["31","Lakshadweep"],["32","Kerala"],["33","Tamil Nadu"],
+  ["34","Puducherry"],["35","Andaman"],["36","Telangana"],["37","AP"],
+  ["38","Ladakh"],
+];
+$("sstate").innerHTML = STATE_CODES.map(([c, n]) =>
+  `<option value="${c}">${c} · ${n}</option>`).join("");
+
+async function loadShop() {
+  try {
+    const s = await api("/api/shop");
+    $("shoperr").textContent = "";
+    $("slegal").value = s.legal_name || "";
+    $("scity").value = s.city || "";
+    $("sstate").value = s.state_code || "07";
+    $("sgstin").value = s.gstin || "";
+    $("sphone").value = s.phone || "";
+    $("sprefix").value = s.invoice_prefix || "JUNIA";
+  } catch (e) { $("shoperr").textContent = "server se baat nahi hui"; }
+}
+$("ssave").onclick = async () => {
+  const legal = $("slegal").value.trim();
+  if (!legal) return alert("Dukaan ka naam likho.");
+  try {
+    await api("/api/shop", {
+      legal_name: legal, city: $("scity").value, state_code: $("sstate").value,
+      gstin: $("sgstin").value, phone: $("sphone").value,
+      invoice_prefix: $("sprefix").value.trim().toUpperCase() || "JUNIA",
+    }, "PUT");
+    $("smsg").textContent = "save ho gaya ✓ — agla bill isi prefix se";
+    loadShop();
+  } catch (e) { $("shoperr").textContent = e.message; }
+};
+
+/* ---------- GST / CA room ---------- */
+async function refreshGst() {
+  if (!$("gstmonth").value)
+    $("gstmonth").value = new Date().toISOString().slice(0, 7);
+  try {
+    const g = await api(`/api/gst-register?month=${$("gstmonth").value}`);
+    $("gsterr").textContent = "";
+    $("gstlist").innerHTML = g.rows.map(r =>
+      `<tr><td class="num">${r.number}</td><td>${r.dated}</td>` +
+      `<td>${esc(r.party)}</td><td>${KIND_LABEL[r.kind] || r.kind}</td>` +
+      `<td>${esc(r.hsn)}</td>` +
+      `<td class="num">${fmt(r.taxable_paise)}</td>` +
+      `<td class="num">${fmt(r.cgst_paise)}</td>` +
+      `<td class="num">${fmt(r.sgst_paise)}</td>` +
+      `<td class="num">${fmt(r.igst_paise)}</td>` +
+      `<td class="num">${fmt(r.grand_total_paise)}</td></tr>`).join("");
+    const t = g.totals;
+    $("gsttotals").innerHTML =
+      `<td colspan="5">KUL (${g.rows.length} bills)</td>` +
+      `<td class="num">${fmt(t.taxable_paise)}</td>` +
+      `<td class="num">${fmt(t.cgst_paise)}</td>` +
+      `<td class="num">${fmt(t.sgst_paise)}</td>` +
+      `<td class="num">${fmt(t.igst_paise)}</td>` +
+      `<td class="num">${fmt(t.grand_total_paise)}</td>`;
+    $("gstcsv").href = `/api/gst-register.csv?month=${$("gstmonth").value}`;
+  } catch (e) { $("gsterr").textContent = "server se baat nahi hui"; }
+}
+$("gstgo").onclick = refreshGst;
+
+/* ---------- ear honesty line ---------- */
+async function refreshEar() {
+  try {
+    const e = await api("/api/ear");
+    const munim = e.extractor === "none" ? "rules" : `rules+${e.extractor}`;
+    $("earline").textContent =
+      `kaan: ${e.stt} · munim: ${munim} · gold: ${e.gold_pairs} pairs`;
+  } catch (err) {}
+}
+
+/* ---------- boot ---------- */
+(async function init() {
+  $("datebox").textContent = new Date().toLocaleDateString("en-IN",
+    {day:"2-digit",month:"short",year:"numeric"});
+  $("billdate").value = new Date().toISOString().slice(0, 10);
+  try {
+    [sttMode] = [(await api("/api/stt-mode")).mode];
+    parties = await api("/api/parties");
+    if (sttMode === "sarvam") $("hearing").textContent = "(Sarvam kaan lagayega)";
+  } catch (e) {}
+  showRoom(location.hash.slice(1) || "pad");
+  refreshToday();
+  refreshEar();
+  $("text").focus();
+})();
+</script>
+</body>
+</html>

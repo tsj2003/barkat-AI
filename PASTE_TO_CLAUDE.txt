@@ -1,0 +1,34 @@
+Fresh session. Layer 1 already exists in this repo. Do not rebuild it. Do not write a plan. Do not run uvicorn. Do not ask permission.
+
+Read CLAUDE.md, README.md, app/, web/counter.html, tests/ first.
+
+Religion:
+- One shop: Junia Trading Corporation, Delhi
+- Rules first (app/rule_parser.py). Confident parse = zero network
+- LLM is an optional plug. Never computes money. Never sees the ledger
+- Integer paise in Python
+- Draft never self-stamps. HAAN is human
+- Empty .env must boot and stamp
+- Tally is a sink, not the UI. Never required to stamp
+- No Attainly. No tenants. No billing plans
+
+STEP 0 — web search now. Write RESEARCH.md with dated sources:
+GST invoice mandatory fields 2026, Delhi 07 CGST/SGST vs IGST,
+real Hinglish sale talk (ko, pe, bag, peti, udhaar, nakad, RTGS),
+Vyapar/Khatabook/Tally gap (spoken Hinglish → confirmed draft),
+TallyPrime XML HTTP localhost:9000 Sales voucher,
+Indic STT (Web Speech hi-IN, optional HF/Sarvam plugs),
+kirana night cash close + udhaar aging buckets.
+
+STEP 1 — build A through G in order. After each letter: pytest -q. Fix before next.
+A. Night drawer / दबीया — wire day_closes, GET /api/dibiya, POST /api/dibiya/close, tests/test_day_close.py
+B. Khata — GET /api/khata, GET /api/khata/{id}, aging 0-7/8-30/31-60/60+, tests/test_khata_aging.py
+C. Bill register — GET /api/bills?date=, reprint PDF, void never reuses number
+D. Kitab — GET/POST /api/parties and /api/skus, learned aliases never overwritten
+E. Counter rooms (Khata, Bills, Dibiya, Kitab). Pad stays hold-to-speak + HAAN/NAHI
+F. app/tally.py + POST /api/instruments/{id}/tally from STAMPED only. 503 if Tally down. tests/test_tally_xml_shape.py
+G. pytest -q green. Empty .env still stamps. README: run, close day, Tally optional.
+
+New tables = new migration only. Small diffs. Match FastAPI/SQLite/Pydantic style.
+
+Start now: RESEARCH.md, then A. When A-G are green, print SHIP_NOTE and stop.
