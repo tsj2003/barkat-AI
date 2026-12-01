@@ -1,12 +1,15 @@
 # Bol · ek dukaan, ek kitab
 
-Bol is the shop's own book. You speak the sauda — Bol writes it as a bill a
-CA will accept, after **you** press HAAN. Built first for Junia Trading
-Corporation, Delhi; any dukaan can overwrite the seed in the दुकान room.
+Bol is the shop's own book — on the shopkeeper's **phone**. You speak the
+sauda — Bol writes it as a bill a CA will accept, after **you** press HAAN,
+and the PDF rides to the customer's WhatsApp. Built first for Junia Trading
+Corporation, Delhi; **any dukaan signs itself up** (mobile number + 4-digit
+PIN) and gets its own empty book. Nothing is hardcoded.
 
 ```
 "Ramesh ko 40 bag 380 pe udhaar"  →  3-second draft  →  HAAN
-                                  →  JUNIA-2026-00001.pdf + khata line + gold pair
+                                  →  SHARMA-2026-00001.pdf (UPI QR andar)
+                                  →  khata line + gold pair + WhatsApp share
 ```
 
 This is not Attainly. This is not Tally. No Tally button exists and none is
@@ -26,8 +29,20 @@ No keys needed. An **empty `.env` boots and stamps** — if it doesn't, the
 build is broken. Tests are the constitution:
 
 ```bash
-python -m pytest -q
+python -m pytest -q                      # unit/constitution
+.venv/bin/python scripts/e2e_check.py    # launch check: 28 features, real browser
 ```
+
+Phone se mic chalana hai (Boliye button)? HTTPS chahiye — dekho
+**[DEPLOY.md](DEPLOY.md)** (cloudflared tunnel = 5 minute free).
+
+## The doorkeeper (one login = one dukaan = one sqlite)
+
+Signup se har dukaan ki **apni kitab file** banti hai (`data/shops/<slug>.db`)
+— parties, items, aliases, bills sab usi me. The registry
+(`bol-accounts.db`) sirf mobile+PIN → kitab ka naksha hai; khata ya GSTIN
+kabhi usme nahi. Ek dukaan ki kitab se doosri dukaan kuch nahi dekhti —
+tests iska gawah hain (`tests/test_auth_shops.py`).
 
 ## The rooms
 
@@ -38,8 +53,12 @@ python -m pytest -q
 | बिल Bills | day register of ALL kinds; reprint any PDF; voided numbers never come back. |
 | दिब्बीया Dibiya | night cash: counted vs book, difference written down, one close per date. Cash receipts/payments/contras all count. |
 | किताब Kitab | grow parties & items without JSON; aliases are learned, seed never overwrites them. |
-| दुकान Shop | naam, shehar, state code, GSTIN, phone, bill prefix — identity is data. |
-| GST / CA | month register of sales + returns with CSV for the munim to WhatsApp the CA. We do NOT file anything. |
+| दुकान Shop | naam, shehar, state code, GSTIN, phone, bill prefix, **UPI ID** — identity is data. |
+| GST / CA | month register + CSV, **Tally XML** (CA apne TallyPrime me import karega), purchase register, HSN summary — hum file nahi karte, sirf dete hain. |
+
+Stamped bill par: **UPI QR** (dukaan ki UPI ID + amount + bill number) aur
+**WhatsApp share** — asli PDF seedha customer ki chat me (Web Share), token
+kahin bahar nahi jaata.
 
 ## The sentences it hears
 
@@ -106,3 +125,30 @@ claude
 ```
 
 Do not open Attainly / AutoReach-AI for this work.
+
+## Stock — godown ka sach (chaar trade, ek engine)
+
+Dukaan ki kism **data** hai (दुकान room me trade chuno): kirana / electronics /
+medical / plywood. Har SKU ka `track`:
+
+| track | kiske liye | kya zaroori |
+|---|---|---|
+| `qty` | plywood sheets, loose maal | kuch nahi — ginti |
+| `batch` | kirana (FSSAI), medical (D&C Rule 65) | batch/lot + expiry — bina poochhe nahi chalta |
+| `serial` | electronics (S/N, IMEI) | har piece ka unique serial — duplicate DB me mana |
+
+Papa ji bol ke stock bhar sakta hai:
+
+```
+"Haier ki LED 2 piece serial SN111 SN222 stock me daalo"
+"Fortune tel 10 tin batch 2408 stock me"
+"Century 18mm 8 by 4, 20 sheet stock me"     (size hi item hai)
+"crocin 10 strip batch AB12 expiry 2027-06-30 stock me"
+```
+
+Ya **स्टॉक Stock** room me carton ki photo maaro (RapidOCR, offline, empty
+.env me bhi) ya WhatsApp ka text paste karo — dono wahi draft banate hain.
+HAAN ke baad lots/serials/moves likhte hain; NAHI void. Sale par serial/batch
+ka naam poochha jaata hai — chupchap FIFO ya random serial kabhi nahi.
+Negative stock kabhi silent nahi. `stock_moves` append-only hai — galti ka
+jawab reversing move, HAAN ke baad. Paise wahi purana gst.py banata hai.

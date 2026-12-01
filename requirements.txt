@@ -5,5 +5,16 @@ pydantic==2.11.7
 pydantic-settings==2.10.1
 python-dotenv==1.1.1
 reportlab==4.4.3
+segno==1.6.6
 httpx==0.28.1
 pytest==8.4.1
+pillow==12.3.0
+rapidocr-onnxruntime==1.2.3
+faster-whisper==1.2.1
+pypng==0.20220715.0
+pypdf==6.16.2
+firebase-admin>=6.5.0
+python-multipart>=0.0.9
+google-auth>=2.29.0
+psycopg[binary]==3.2.13
+redis==5.2.1

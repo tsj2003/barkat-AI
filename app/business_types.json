@@ -1,0 +1,15 @@
+[
+  {"id": "kirana", "label_hi": "किराना", "label_en": "Kirana"},
+  {"id": "electronics", "label_hi": "इलेक्ट्रॉनिक्स", "label_en": "Electronics"},
+  {"id": "hardware", "label_hi": "हार्डवेयर", "label_en": "Hardware"},
+  {"id": "garments", "label_hi": "कपड़े", "label_en": "Garments"},
+  {"id": "medical", "label_hi": "मेडिकल", "label_en": "Medical"},
+  {"id": "restaurant", "label_hi": "रेस्टोरेंट", "label_en": "Restaurant"},
+  {"id": "mobile", "label_hi": "मोबाइल", "label_en": "Mobile"},
+  {"id": "auto", "label_hi": "ऑटो / रिपेयर", "label_en": "Auto / Repair"},
+  {"id": "furniture", "label_hi": "फर्नीचर", "label_en": "Furniture"},
+  {"id": "stationery", "label_hi": "स्टेशनरी", "label_en": "Stationery"},
+  {"id": "trade", "label_hi": "निर्माण / ट्रेड", "label_en": "Construction / Trade"},
+  {"id": "service", "label_hi": "सर्विसेज", "label_en": "Services"},
+  {"id": "other", "label_hi": "अन्य", "label_en": "Other"}
+]

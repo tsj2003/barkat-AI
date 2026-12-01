@@ -1,0 +1,196 @@
+:root {
+  /* Daylight counter. Cool shop floor, stamp ink, saffron only on the mic. */
+  --bg: #e7ece8;
+  --bg-soft: #f3f6f4;
+  --surface: #f7f8f7;
+  --paper: #ffffff;
+  --ink: #121916;
+  --brand-wordmark: #0c3d30;
+  --ink-muted: #4e5a53;
+  --faint: #7d8781;
+  --line: #d3dbd6;
+
+  --primary: #0b5c45;
+  --primary-dark: #084433;
+  --primary-soft: #e6f3ed;
+  --primary-mid: #c9e4d7;
+
+  --voice: #c2410c;
+  --voice-soft: #fff1e8;
+  --voice-dark: #9a3412;
+  --voice-ring: rgba(194, 65, 12, 0.22);
+
+  --info: #1d4e89;
+  --info-soft: #e7f0f8;
+  --danger: #b42318;
+  --danger-soft: #fdeceb;
+  --success: #0b5c45;
+  --warning: #9a3412;
+  --warning-soft: #fff1e8;
+
+  --font-ui: "Kohinoor Devanagari", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
+  --font-deva: var(--font-ui);
+  --font-brand: var(--font-ui);
+  --font-brand-deva: var(--font-ui);
+  --font-num: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+
+  --shadow-sm: none;
+  --shadow-md: 0 16px 40px rgba(18, 25, 22, 0.14);
+  --shadow-voice: none;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --touch: 48px;
+  --nav-h: 62px;
+  --sidebar-w: 232px;
+  --page-pad: 16px;
+  --z-nav: 40;
+  --z-chrome: 50;
+  --z-overlay: 80;
+
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  max-width: 100%;
+}
+
+html {
+  touch-action: manipulation;
+}
+
+body {
+  background: var(--bg);
+  overflow-x: clip;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--primary-dark);
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.03em;
+}
+
+.money {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.route-boot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 40%;
+  background: var(--primary);
+  z-index: 90;
+  animation: route-boot 0.7s ease-out infinite;
+}
+
+@keyframes route-boot {
+  0% {
+    transform: translateX(-20%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
+/* Page body only. Bottom nav lives outside .route-stage. */
+.route-stage {
+  min-width: 0;
+  animation: route-rise 180ms ease-out both;
+}
+
+.route-stage.is-first {
+  animation: none;
+}
+
+@keyframes route-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .route-stage {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}

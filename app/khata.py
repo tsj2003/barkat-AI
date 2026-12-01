@@ -65,6 +65,13 @@ def _aging(conn, party_id: str) -> tuple[dict[str, int], int]:
         if amount:
             buckets[_bucket(age)] += amount
             outstanding += amount
+    op = conn.execute(
+        "SELECT opening_paise FROM parties WHERE id = ?", (party_id,)
+    ).fetchone()
+    extra = int((op["opening_paise"] if op else 0) or 0)
+    if extra > 0:
+        buckets["60+"] += extra
+        outstanding += extra
     return buckets, outstanding
 
 
@@ -102,7 +109,8 @@ def ledger(party_id: str) -> KhataLedgerOut:
     """Running khata for one party — every line carries its invoice number."""
     conn = db.get_conn()
     p = conn.execute(
-        "SELECT id, name, place, khata_balance FROM parties WHERE id = ?",
+        "SELECT id, name, place, phone, khata_balance, opening_paise FROM parties"
+        " WHERE id = ?",
         (party_id,),
     ).fetchone()
     if p is None:
@@ -115,6 +123,14 @@ def ledger(party_id: str) -> KhataLedgerOut:
         (party_id,),
     ).fetchall()
     lines: list[KhataLedgerLine] = []
+    open_p = int(p["opening_paise"] or 0)
+    if open_p:
+        lines.append(KhataLedgerLine(
+            ts="", entry_type="debit" if open_p > 0 else "credit",
+            amount_paise=abs(open_p), balance_after_paise=open_p,
+            number="OPENING", dated="", kind="sale", pay_mode="udhaar",
+            text=f"OPENING · {gst.format_rs(open_p)}",
+        ))
     for k in krows:
         verb = KHATA_VERB.get(k["kind"]) or PAY_LABEL[k["pay_mode"]]
         lines.append(KhataLedgerLine(
@@ -127,6 +143,64 @@ def ledger(party_id: str) -> KhataLedgerOut:
         ))
     return KhataLedgerOut(
         party_id=p["id"], name=p["name"], place=p["place"],
+        phone=p["phone"] or "",
         balance_paise=p["khata_balance"],
         outstanding_udhaar_paise=outstanding, aging=aging, lines=lines,
+    )
+
+
+def whatsapp_hisaab(party_id: str, shop_name: str = "Bol"):
+    """One WhatsApp text a shopkeeper can forward. Not a GSTR. Not a ledger dump."""
+    from urllib.parse import quote
+
+    from app.models import WhatsappHisaabOut
+
+    led = ledger(party_id)
+    shop_name = (shop_name or "Bol").strip() or "Bol"
+    today = date.today().strftime("%d %b %Y")
+    lines = [shop_name, f"{led.name} ka hisaab ({today})", ""]
+    if led.balance_paise > 0:
+        lines.append(f"Unse lena: {gst.format_rs(led.balance_paise)}")
+    elif led.balance_paise < 0:
+        lines.append(f"Humne dena: {gst.format_rs(-led.balance_paise)}")
+    else:
+        lines.append("Hisaab saaf.")
+    if led.outstanding_udhaar_paise:
+        lines.append(f"Udhaar baki: {gst.format_rs(led.outstanding_udhaar_paise)}")
+        for bucket, amt in led.aging.items():
+            if amt:
+                lines.append(f"  {bucket} din: {gst.format_rs(amt)}")
+    if led.lines:
+        last = led.lines[-1]
+        lines.append(f"Aakhri: {last.number} ({last.dated})")
+    lines += ["", "Bol se bheja. ye GSTR nahi hai."]
+    text = "\n".join(lines)
+    return WhatsappHisaabOut(
+        party_id=led.party_id, name=led.name, text=text,
+        wa_url="https://wa.me/?text=" + quote(text),
+    )
+
+
+def month_pulse(month: str | None = None):
+    """Hindi pad line: is mahine kitna becha, khareeda, lena. Not a trial balance."""
+    from app.models import MonthPulseOut
+
+    d = date.today()
+    month = month or f"{d.year:04d}-{d.month:02d}"
+    conn = db.get_conn()
+    rows = conn.execute(
+        "SELECT kind, SUM(grand_total_paise) AS s FROM instruments"
+        " WHERE dated LIKE ? GROUP BY kind",
+        (month + "%",),
+    ).fetchall()
+    by = {r["kind"]: int(r["s"] or 0) for r in rows}
+    lena = sum(p.outstanding_udhaar_paise for p in summary().parties
+               if p.outstanding_udhaar_paise > 0)
+    return MonthPulseOut(
+        month=month,
+        becha_paise=by.get("sale", 0),
+        khareeda_paise=by.get("purchase", 0),
+        aaya_paise=by.get("receipt", 0),
+        diya_paise=by.get("payment", 0),
+        lena_paise=lena,
     )

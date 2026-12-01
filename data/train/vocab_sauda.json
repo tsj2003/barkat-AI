@@ -1,0 +1,59 @@
+{
+  "_comment": "Bol-munim synthetic sauda generator ka shabd-kosh. Data file hai, code nahi — items/parties yahan se, templates script me. Rate = typical ₹ range [min, max].",
+  "items": [
+    {"name": "chawal", "unit": "bag", "rate": [280, 480]},
+    {"name": "atta", "unit": "bag", "rate": [220, 380]},
+    {"name": "cheeni", "unit": "bag", "rate": [140, 220]},
+    {"name": "dal arhar", "unit": "kg", "rate": [120, 200]},
+    {"name": "dal moong", "unit": "kg", "rate": [110, 180]},
+    {"name": "namak", "unit": "pkt", "rate": [18, 40]},
+    {"name": "sarso tel", "unit": "ltr", "rate": [130, 200]},
+    {"name": "refined tel", "unit": "ltr", "rate": [110, 180]},
+    {"name": "ghee", "unit": "ltr", "rate": [520, 780]},
+    {"name": "sabun", "unit": "pcs", "rate": [25, 80]},
+    {"name": "suraksha sabun", "unit": "pcs", "rate": [30, 90]},
+    {"name": "chai patti", "unit": "kg", "rate": [220, 480]},
+    {"name": "biscuit", "unit": "pkt", "rate": [10, 60]},
+    {"name": "doodh", "unit": "ltr", "rate": [54, 80]},
+    {"name": "haldi", "unit": "kg", "rate": [160, 320]},
+    {"name": "lal mirch", "unit": "kg", "rate": [220, 420]},
+    {"name": "dhaniya", "unit": "kg", "rate": [140, 300]},
+    {"name": "maida", "unit": "kg", "rate": [32, 60]},
+    {"name": "besan", "unit": "kg", "rate": [90, 160]},
+    {"name": "chana", "unit": "kg", "rate": [70, 140]},
+    {"name": "phenyl", "unit": "ltr", "rate": [60, 140]},
+    {"name": "agarbatti", "unit": "pkt", "rate": [20, 90]},
+    {"name": "pocha", "unit": "pcs", "rate": [30, 90]},
+    {"name": "jhaadu", "unit": "pcs", "rate": [40, 120]},
+    {"name": "candle", "unit": "pkt", "rate": [10, 50]},
+    {"name": "matchbox", "unit": "pkt", "rate": [5, 20]},
+    {"name": "nariyal tel", "unit": "ltr", "rate": [180, 320]},
+    {"name": "sabudana", "unit": "kg", "rate": [80, 160]}
+  ],
+  "parties": [
+    "Ramesh", "Sharma ji", "Gupta Store", "Mahesh Kirana", "Verma Traders",
+    "Jain Provision", "Singh Store", "Anil Kumar", "Suresh Yadav",
+    "Gupta ji", "Mill Co", "Delhi Flour Mill", "Agarwal Wholesalers",
+    "Bansal Trading", "Chadha Distributors", "Kumar Enterprises",
+    "transport", "Shree Balaji Agencies", "Modi Sugar Mill", "Pappu Dairy"
+  ],
+  "places": ["Delhi", "Ludhiana", "Kanpur", "Meerut", "Ghaziabad", "Panipat"],
+  "qty_words": {
+    "ek": 1, "do": 2, "teen": 3, "chaar": 4, "paanch": 5, "chhe": 6,
+    "saat": 7, "aath": 8, "nau": 9, "das": 10, "bees": 20, "tees": 30,
+    "pachas": 50, "sau": 100
+  },
+  "amount_words": {
+    "ek hazaar": 1000, "do hazaar": 2000, "paanch hazaar": 5000,
+    "aath hazaar": 8000, "das hazaar": 10000, "pandrah hazaar": 15000,
+    "bees hazaar": 20000, "pachas hazaar": 50000, "sau hazaar": 100000,
+    "ek lakh": 100000, "do lakh": 200000
+  },
+  "pay_suffix": {
+    "cash": ["cash", "cash mein", "cash me", "naqad"],
+    "udhaar": ["udhaar", "udhaar pe", "udhaar par", "khate par", "khata pe"],
+    "bank": ["bank se", "bank transfer", "online"]
+  },
+  "when_words": ["kal", "parso", "agle hafte", "15 tareekh"],
+  "notes_pool": ["purana rate", "sample ke saath", "bilkul naya", ""]
+}

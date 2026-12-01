@@ -1,0 +1,297 @@
+implement. no plan. extra high effort. new conversation. do not ask. do not stop halfway.
+
+WHO YOU ARE
+you are the munim sitting at Junia Trading Corporation, Delhi electronics dukaan.
+you are NOT a SaaS invoice SaaS. you are Bol.
+
+WHO IS PASTING
+Tarandeep. he does not understand the current GST math. he is struggling with
+NEW conversations (he keeps losing context) and with PARSING (voice → draft).
+this paste is the whole brief. read the repo first. then ship.
+
+============================================================
+HARD NO — RL / OPEN ENV / LLM MONEY
+============================================================
+Bol LIVE PATH does NOT use:
+  - RL (reinforcement learning)
+  - OpenAI gym / open env / self-play
+  - EXTRACTOR_LLM for money
+  - OpenRouter / ox-alpha for totals, GST, HSN rate, or HAAN
+  - teacher-student scripts under scripts/  (those are gym, not the pad)
+
+LIVE PATH TODAY:
+  STT_DRIVER=browser   (phone mic; Whisper optional later)
+  EXTRACTOR_LLM=none   (rule_parser.py is munim)
+  money = app/gst.py integer paise only
+
+Do NOT turn on LLM extractor.
+Do NOT add RL.
+Do NOT call any LLM to pick GST rate or compute tax.
+Do NOT require API keys. empty .env must still boot and stamp.
+
+If you need a rate table, it is a STATIC FILE in the repo
+(app/hsn_gst.json or similar), researched once, versioned, tested.
+Munim looks up HSN/category. LLM never looks it up at stamp time.
+
+============================================================
+WHAT TARANDEEP DOES NOT UNDERSTAND — TEACH THE CODE
+============================================================
+He says: qty 1, bhav = 100, so the BILL must be ₹100.
+On that SAME bill paper he still wants CGST 9% and SGST 9% printed.
+
+THIS IS TAX-INCLUSIVE PRICING. Indian kirana / electronics counter default.
+
+WRONG (current gst.py exclusive):
+  qty 1 × ₹150  →  taxable 150, GST 18, KUL 177.
+  customer is charged 177. Tarandeep typed 150 WITH GST. he collects 150.
+
+RIGHT (inclusive, Delhi intra-state 18%, split 9+9):
+  pad field BHAV / rate = WITH-GST price. qty 1, bhav 150 → KUL ₹150.00
+  munim REMOVES tax from 150. does not ADD tax on top.
+  shape he wants (numbers from law, not made-up 10+10):
+    taxable  +  CGST  +  SGST  (+ round off)  =  150
+  Gold numbers for 18% on ₹150.00 (15000 paise), integer paise:
+    taxable    ₹127.12     (15000 / 1.18 → 12712 paise)
+    CGST 9%    ₹11.44
+    SGST 9%    ₹11.44
+    round off  ₹0.00
+    KUL        ₹150.00     customer pays this. 127.12+11.44+11.44=150.00
+  His "130 + 10 CGST + 10 SGST" was the SHAPE only. 10+10 is not 18%.
+  Do not hardcode 130/10/10. compute from rate table. print the break on pad + PDF.
+
+Pad must show this break under KUL every draft, Hindi labels:
+  maal ka daam (taxable)   CGST 9%   SGST 9%   KUL
+Do NOT invent float. integer paise end to end.
+Add gst.line_from_inclusive_rate(...) or a shop flag.
+Shop default: tax_inclusive = true for this dukaan.
+Keep exclusive as a tested alternate for later, but PAD default is inclusive.
+
+pytest MUST include:
+  qty=1, inclusive rate=15000 paise, 18% → grand_paise == 15000
+  taxable_paise == 12712, cgst == 1144, sgst == 1144
+  qty=1, inclusive 10000 paise, 18% → grand_paise == 10000 (round_off allowed)
+  3 × 9999 paise still identity after round-off
+  Tally XML / CA CSV still Dr == Cr (you already added Round Off ledger)
+
+============================================================
+GOVT PORTAL — BOL DOES NOT UPLOAD. GSTN DOES NOT PULL.
+============================================================
+Tarandeep asked: we are making GST software, do we attach to a govt portal?
+Does the government take this data automatically?
+
+NO. HARD NO for Junia / Bol v1.
+
+- Bol stamps a tax invoice (Rule 46 paper + PDF) and writes khata.
+- GSTN / gst.gov.in does NOT connect to Bol. no OTP, no GSP, no API key.
+- Government does NOT auto-take bills from this laptop.
+- Filing is a HUMAN job: shop or CA logs into gst.gov.in and files
+  GSTR-1 (sales) and GSTR-3B (tax payment summary). Bol only gives CSV /
+  HSN summary / Tally XML so the CA can type or import. that is NOT filing.
+- E-invoice IRN (Invoice Registration Portal, NIC): mandatory only if
+  aggregate annual turnover ≥ ₹5 crore (Notif. 10/2023-CT). Junia is far
+  below. walk-in B2C cash sale does not need IRN anyway.
+- Do NOT integrate IRP / einvoice1.gst.gov.in / GSP in this task.
+- Do NOT print a fake IRN or a fake NIC e-invoice QR. UPI QR is for
+  payment (upi://pay). GST e-invoice QR is a different thing. mixing them
+  is illegal-looking and will confuse the CA.
+- Pad one-liner near GST break:
+  "ye bill dukaan ka hai. sarkar ko GSTR CA file karega, Bol nahi bhejta."
+
+============================================================
+GST RATES — RESEARCH ONCE, STORE STATIC, NEVER LLM
+============================================================
+Look up current India GST rate schedule (CBIC / gst.gov.in style knowledge)
+and put a SMALL table in the repo for THIS dukaan's categories.
+
+Electronics / Junia typical (verify against current law in comments + tests):
+
+  category              typical GST    split Delhi intra
+  LED TV / television   18%            CGST 9 + SGST 9
+  DTH / set-top related 18%            9 + 9
+  mobile phones         18%            9 + 9
+  chargers / cables     18%            9 + 9
+  LED bulbs (some)      12%            6 + 6   — only if HSN says so
+  AC / fridge (some)    28% or 18%     follow table, do not guess
+  default unknown item  18%            9 + 9   (electronics dukaan default)
+
+HSN examples (put real codes used by electronics traders; comment source date):
+  TV / monitors         8528
+  DTH / satellite recv  8528 / 8525 as applicable — pick one, document why
+  insulated cable       8544
+  default               8528 or 9987 for service — document
+
+Place of supply:
+  shop state_code 07 Delhi + party in Delhi → CGST+SGST
+  party other state → IGST 18, no CGST/SGST
+  reverse charge: default No on pad. field exists on invoice, default N.
+
+The pad does NOT ask munim to type 9 and 9 every bill.
+Category on the line → table → rate. human can override on the row.
+
+============================================================
+PARSING — THIS IS WHY HE IS STRUGGLING
+============================================================
+Screenshot failure (2026-08-25 ~3:26 AM):
+
+  transcript:  "Dharmendra ko ₹90 Mein DTH supply Di"
+
+  WRONG draft:
+    party Dharmendra (ok)
+    item  "mein"          ← STOP WORD became saaman
+    qty   90              ← rupees became quantity
+    bhav  ?
+    KUL   0
+    yellow: "'mein' ka bhav?"  "'mein' list me nahi"
+
+  RIGHT draft:
+    kind  sale
+    party Dharmendra
+    item  DTH
+    qty   1               (implied, "supply di" / "di" on one unit)
+    bhav  90              (₹90 / 90 mein = RATE, not qty)
+    pay   cash
+    KUL   90              (inclusive)
+
+Hindi / Hinglish STOP WORDS — never party, never item:
+  ko, ke, ki, ka, se, mein, me, mai, में, को, से, की
+  di, dee, diya, diyi, दी, दिया, supply, supplied, bech, becha
+  ek, ekk, एक, do, teen, 1, 2, 3 as QTY words not names
+  rupees, rupaye, rs, inr, ₹
+
+RATE MARKERS (the number AFTER these is BHAV, not qty):
+  mein, me, mai, में, ka, ke, @, rs, ₹, rupaye, rupees
+
+SALE MARKERS (even without "becha"):
+  di, dee, diya, दी, supply, supplied, de di, de diya
+
+QTY MARKERS:
+  ek, do, teen, piece, pcs, unit, number words BEFORE item
+
+STT glue: "Dharmendrako" → party Dharmendra + को dropped.
+₹ in transcript is rate.
+
+Also fix earlier case:
+  "राजको ₹600 में एक झालर दी" → party राज, item झालर, qty 1, rate 600.
+
+PAD UI (if PASTE_PAD_FIRST_FRICTION was not fully done, do it NOW):
+  always show party input + at least one item row with name, qty, bhav.
+  never empty table with only yellow rants.
+  HAAN disabled until name + qty>0 + bhav>0.
+  "+ line" button.
+
+GOLD: add tests/gold/hinglish_bills.jsonl cases for DTH and झालर.
+pytest must fail if "mein" is an item.
+
+============================================================
+REGISTRATION — ASK EVERYTHING THE INVOICE NEEDS
+============================================================
+Today signup is too thin (shop name, trade, owner, phone, PIN).
+Invoice paper is empty / QR dead because GSTIN, address, UPI never collected.
+
+Signup + first Shop save MUST collect (all required except logo):
+
+  legal / invoice name     e.g. Junia Trading Corporation
+  trade name if different
+  owner name
+  address line 1, line 2
+  city, pincode, state, state_code (Delhi = 07)
+  mobile                   +91…
+  email
+  GSTIN                    15 chars, validate checksum if you can
+  PAN                      10 chars
+  UPI ID                   REQUIRED for QR  e.g. 9811xxxxx@upi
+  invoice prefix           default JTC
+  tax inclusive            default ON
+  default GST %            default 18
+  logo                     optional file, stored, drawn on PDF
+
+Do not let them finish signup without UPI ID.
+Empty UPI = no stamp? NO — better: block signup. QR is part of the bill.
+
+Shop room can edit later. pad reads shop snapshot at stamp time.
+
+============================================================
+TAX INVOICE PDF — LOOK LIKE HIS EXAMPLE, WITH REAL MATH
+============================================================
+His example has:
+  company name, address, city state pincode India
+  mobile, email
+  GSTIN, PAN
+  logo box top right
+  invoice number, invoice date, due date, place of supply (07-Delhi), reverse charge
+  bill-to AND ship-to (same party if only one)
+  table: Sr, description, HSN/SAC, Qty, Unit, List price, Disc, Tax %, Amount
+  rounded off
+  Total
+  Amount in words
+  terms (short, 3 lines, not 5 essays)
+  UPI QR that SCANS + UPI ID printed
+  signature / for shop name
+
+PDF today is too thin and QR is skipped silently. replace the layout.
+Use reportlab. keep A4. phone-first print still ok (readable 10pt+).
+
+SHOW on every sale invoice:
+  taxable, CGST 9%, SGST 9% (or IGST), round off, grand
+  not a single "GST 18%" lump unless IGST
+
+Due date: default invoice date + 0 for cash (same day). cash sale is paid.
+
+============================================================
+QR CODE — EXTRA HIGH EFFORT, DO NOT SKIP SILENTLY
+============================================================
+Current app/pdf.py _draw_upi_qr:
+  - skipped if segno is None  (segno IS in requirements.txt — do not treat optional)
+  - skipped if upi_id empty   ← THIS IS WHY HIS QR IS DEAD
+  - skipped if total_paise <= 0
+  - y0=10 can clip the QR under the page edge
+  - only sale/receipt
+
+FIX:
+  1. segno is REQUIRED. if import fails, stamp FAILS with a loud error,
+     not a PDF with a blank square. test that.
+  2. if shop.upi_id empty, HAAN must refuse with Hindi:
+     "UPI ID daalo Shop room me, warna QR nahi chhapega"
+     do not stamp a lying invoice.
+  3. UPI payload: paise → rupees with 2 decimals. pn=shop name. tn=bill number.
+     am must match KUL exactly.
+  4. Draw QR at least 28mm, with quiet zone, ABOVE the footer, never y=10.
+  5. Print UPI ID under the QR in Courier.
+  6. pytest: generate PDF for inclusive ₹100 sale, open with pypdf or pdfminer
+     or reportlab parse — assert a QR image xobject exists AND payload
+     contains am=100.00 (or 100) AND the upi_id.
+  7. optional: scripts/check_upi_qr.py that prints the payload so Tarandeep
+     can paste into a UPI app.
+
+Also: his bills list shows cash −₹541 with
+  JTC-2026-00001 Dharmendra cash ₹59
+  JTC-P-2026-00001 Harjot cash ₹600
+JTC-P is the PAYMENT series (money OUT). 59 − 600 = −541.
+If Harjot 600 was a SALE, parser wrongly used kind=payment.
+"di" / "supply di" is SALE. never payment.
+pytest: "Harjot ko 600 mein DTH di" → kind sale, not payment.
+
+============================================================
+RELIGION (do not break)
+============================================================
+- HAAN still the only stamp. draft never self-stamps.
+- LLM never computes money, never sees ledger, never picks GST paise.
+- integer paise. empty .env boots.
+- no Tally button on the pad. GST/CA room stays for the CA.
+- do not rewrite the product as Vyapar clone chrome. keep Bol Hindi pad.
+- do not implement in a different repo.
+
+============================================================
+DONE WHEN
+============================================================
+1. pytest: inclusive 1×100 → grand 10000 paise, CGST+SGST printed, identity holds.
+2. pytest: "Dharmendra ko ₹90 Mein DTH supply Di" → DTH, qty 1, rate 90, not mein/90.
+3. pytest: "mein" never an item. "di" is sale.
+4. signup collects GSTIN, PAN, address, UPI; cannot skip UPI.
+5. PDF has company block, HSN, CGST, SGST, words, date, place of supply 07.
+6. QR actually in the PDF and payload amount = KUL. no silent skip.
+7. gold jsonl updated. e2e_check still green on 9811199999 / 2468.
+8. one Hindi sentence on the pad near KUL:
+   "jo bhav bola, wahi lena — GST uske andar se niklega"
+
+implement. extra high effort. no plan. no "should we". just the munim's bill.

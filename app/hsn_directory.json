@@ -1,0 +1,42 @@
+{
+  "_source": {
+    "primary": "GST Portal Search HSN / SAC + GSTR-1 Table 12 Download HSN Codes List",
+    "search_url": "https://services.gst.gov.in/services/searchhsnsac",
+    "gstr1": "Returns Dashboard → GSTR-1 → Table 12 → Download HSN Codes List",
+    "irp": "IRP HSN master is updated in alignment with NIC. Bol does not scrape IRP, Tally, or random GST blogs.",
+    "note": "Starter subset of the Customs / GSTN HSN tariff (4/6/8 digit) for shop search. This is NOT the full GSTN Excel. Refresh the complete list: save GST Portal Excel as CSV, then python -m app.hsn_gst import FILE.csv. GST rate is facilitation only.",
+    "imported_at": "starter",
+    "imported_rows": 29
+  },
+  "codes": [
+    {"hsn": "8528", "description": "Monitors and projectors, not incorporating television reception apparatus; reception apparatus for television", "kind": "goods", "digits": 4, "aliases": ["tv", "monitor", "projector"]},
+    {"hsn": "852871", "description": "Reception apparatus for television — not designed to incorporate a video display or screen", "kind": "goods", "digits": 6, "aliases": ["dth", "set top", "stb", "settop"]},
+    {"hsn": "852872", "description": "Reception apparatus for television — other, colour", "kind": "goods", "digits": 6, "aliases": ["led tv", "smart tv", "oled", "lcd tv", "colour tv", "color tv"]},
+    {"hsn": "85287211", "description": "Colour television set of screen size up to 36 cm", "kind": "goods", "digits": 8},
+    {"hsn": "85287212", "description": "Colour television set of screen size exceeding 36 cm but not exceeding 54 cm", "kind": "goods", "digits": 8},
+    {"hsn": "85287213", "description": "Colour television set of screen size exceeding 54 cm but not exceeding 68 cm", "kind": "goods", "digits": 8},
+    {"hsn": "85287214", "description": "Colour television set of screen size exceeding 68 cm but not exceeding 74 cm", "kind": "goods", "digits": 8},
+    {"hsn": "85287215", "description": "Colour television set of screen size exceeding 74 cm but not exceeding 87 cm", "kind": "goods", "digits": 8},
+    {"hsn": "85287216", "description": "Colour television set of screen size exceeding 87 cm but not exceeding 105 cm", "kind": "goods", "digits": 8},
+    {"hsn": "85287217", "description": "Colour television set of screen size exceeding 105 cm", "kind": "goods", "digits": 8},
+    {"hsn": "85287218", "description": "Liquid crystal display television set of screen size below 63 cm", "kind": "goods", "digits": 8},
+    {"hsn": "85287219", "description": "Other LCD / colour television sets", "kind": "goods", "digits": 8},
+    {"hsn": "852852", "description": "Other monitors capable of directly connecting to and designed for use with an automatic data processing machine", "kind": "goods", "digits": 6, "aliases": ["computer monitor", "pc monitor"]},
+    {"hsn": "8517", "description": "Telephone sets, including smartphones and other telephones for cellular networks", "kind": "goods", "digits": 4, "aliases": ["mobile", "phone", "handset"]},
+    {"hsn": "851712", "description": "Telephones for cellular networks or for other wireless networks", "kind": "goods", "digits": 6},
+    {"hsn": "851713", "description": "Smartphones", "kind": "goods", "digits": 6, "aliases": ["smartphone"]},
+    {"hsn": "8518", "description": "Microphones, loudspeakers, headphones and earphones", "kind": "goods", "digits": 4, "aliases": ["earphone", "headphone", "speaker"]},
+    {"hsn": "8536", "description": "Electrical apparatus for switching or protecting electrical circuits, for a voltage not exceeding 1000 V", "kind": "goods", "digits": 4, "aliases": ["switch", "socket", "mcb"]},
+    {"hsn": "853610", "description": "Fuses", "kind": "goods", "digits": 6, "aliases": ["fuse"]},
+    {"hsn": "853650", "description": "Other switches", "kind": "goods", "digits": 6, "aliases": ["switch"]},
+    {"hsn": "8504", "description": "Electrical transformers, static converters (for example, rectifiers) and inductors", "kind": "goods", "digits": 4, "aliases": ["inverter", "ups", "adapter"]},
+    {"hsn": "8507", "description": "Electric accumulators, including separators therefor", "kind": "goods", "digits": 4, "aliases": ["battery"]},
+    {"hsn": "8544", "description": "Insulated wire, cable and other insulated electric conductors", "kind": "goods", "digits": 4, "aliases": ["cable", "wire", "charger"]},
+    {"hsn": "8415", "description": "Air conditioning machines", "kind": "goods", "digits": 4, "aliases": ["ac", "air conditioner"]},
+    {"hsn": "8418", "description": "Refrigerators, freezers and other refrigerating or freezing equipment", "kind": "goods", "digits": 4, "aliases": ["fridge", "refrigerator"]},
+    {"hsn": "8471", "description": "Automatic data processing machines and units thereof", "kind": "goods", "digits": 4, "aliases": ["laptop", "computer", "desktop"]},
+    {"hsn": "8443", "description": "Printing machinery; machines for uses ancillary to printing; copying machines", "kind": "goods", "digits": 4, "aliases": ["printer"]},
+    {"hsn": "9405", "description": "Luminaires and lighting fittings including searchlights and spotlights", "kind": "goods", "digits": 4, "aliases": ["led bulb", "lamp", "tube light"]},
+    {"hsn": "940511", "description": "Chandeliers and other electric ceiling or wall lighting fittings, designed for use solely with light-emitting diode (LED) light sources", "kind": "goods", "digits": 6}
+  ]
+}

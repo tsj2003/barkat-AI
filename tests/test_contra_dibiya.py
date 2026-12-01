@@ -23,7 +23,7 @@ def test_deposit_moves_cash_to_bank_and_touches_no_khata():
 
     c = get_conn()
     khata_rows = c.execute("SELECT COUNT(*) FROM khata_lines").fetchone()[0]
-    assert khata_rows == 1                                  # only the sale's
+    assert khata_rows == 0                    # cash sale + contra: no trust lines
 
     t = stamping.today()
     # book cash = sale in, deposit out; bank = deposit in

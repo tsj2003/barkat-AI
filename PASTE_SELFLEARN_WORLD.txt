@@ -1,0 +1,149 @@
+You are not a helpful intern. You are the founding research engineer of Bol, a spoken Hinglish commerce engine for Indian dukaan. The world has billing apps. The world has ASR. Nobody has shipped: mouth at the counter → constitutional parse → human HAAN → integer-paise instrument, with an ON-DEVICE student that gets smarter without ever computing money or seeing khata.
+
+HAAN gold will not exist for 4–5 months. That is a constraint, not a pause. Until gold exists, the TEACHER is already in this repo: app/rule_parser.py. Public datasets are the gym. Meta's open stack (PyTorch + Llama or equivalent Apache/MIT weights) is the body. Self-learning is the loop. Fake sauda labeled as real gold is poison. Empty files labeled "trained" is fraud. Do not write a plan file. Do not ask permission. Search the live web first, then build working code, then run it.
+
+Read CLAUDE.md, app/rule_parser.py, app/extractors/llm.py, app/extractors/local_llm.py, app/extractors/local_stt.py, app/gst.py, scripts/build_training_mix.py, tests/test_training_mix.py, models/README.md, data/train/vocab_sauda.json. Match the sauda JSON contract in llm.py SYSTEM_PROMPT plus the extra kinds already in the book: sale, return, receipt, payment, purchase, purchase_return, contra. Never invent rates. Never compute GST in the model.
+
+============================================================
+THE THING THE WORLD HAS NOT SEEN (build this, not a chatbot)
+============================================================
+Name it in RESEARCH.md as the Bol Dual Constitution:
+
+  Constitution (frozen, Python): rule_parser + matcher + gst.py paise.
+  Student (neural, local): Bol-kaan (ear) + Bol-munim (slots).
+  Gate (human): HAAN. Student never stamps.
+
+Hidden techniques you WILL implement, not name-drop:
+
+1. Teacher-student distillation from OUR rules, not from GPT.
+   Every utterance the rule parser resolves with high confidence is a silver pair (text → sauda JSON). That is legal, local, and on-domain. Public NLU data is auxiliary skill (intent/slot/NER/code-mix), NEVER relabeled as a kirana invoice.
+
+2. Agreement filter (self-training without lying).
+   Student proposes sauda. Teacher parses the same text. If kind, pay_mode, qty, and raw_name bags match: silver. If they disagree: disagreement.jsonl for humans, not training. If teacher has questions: student may fill GAPS only (same as EXTRACTOR plug). Never train on voided drafts.
+
+3. Cycle consistency for the ear (the Wispr move, for Hinglish money talk).
+   sauda JSON → Hinglish surface (templates from vocab_sauda.json) → TTS if available OR skip TTS and use Kathbath/Common Voice audio as ear-only → ASR → munim → compare to source JSON. Loop loss = parse mismatch, not waveform MSE. If TTS is missing, still implement the text cycle: generate → scramble lightly (Roman↔Devanagari, nakad/cash) → parse → match.
+
+4. Rehearsal buffer so 4–5 months later gold does not erase the gym.
+   Mix each future HAAN batch 70% gold / 20% silver-rules / 10% public skill. Code the mixer NOW. Gold folder may be empty; mixer must not crash.
+
+5. LoRA / PEFT only. Base weights frozen. Money heads do not exist. The model emits text JSON. gst.py remains the only calculator.
+
+6. On-device path: GGUF or MLX or ExecuTorch export documented. Default inference on Mac MPS or CPU. Do not require CUDA to pass tests.
+
+7. Shop-private adapter slot (file exists, empty is ok): models/adapters/<shop_slug>/ — future HAAN fine-tune per dukaan without mixing Gupta's parties into Sharma's book.
+
+8. Uncertainty is a question, not a guess. If student confidence is low, pad asks. Silent auto-post remains a bug.
+
+Meta / open env (use this stack, not OpenAI, as the default student runtime):
+- PyTorch (Meta) for train.
+- Llama 3.2 1B or 3B Instruct if license allows the use; else Qwen3-0.6B/1.7B Apache-2.0 (already in models/README). Pick ONE base, write the choice + license in RESEARCH.md with today's date and URL.
+- For STT: IndicConformer-600M MIT first; Meta MMS / SeamlessM4T only if IndicConformer cannot run. Kathbath CC0 first corpus. IndicVoices CC BY 4.0 allowed as SECOND corpus (gated accept), not instead of Kathbath. Common Voice hi CC0 as smoke corpus so tests can run without 1600 hours.
+
+Do not select Gemma if the terms infect derivatives. Do not select Qwen2.5-3B non-commercial. Do not select Sarvam as the sovereign weights.
+
+============================================================
+DATA — USE ALL, LABEL HONESTLY (gold comes in 4–5 months)
+============================================================
+Write data/train/DATA.md with license, URL, what task, what it is NOT.
+
+| Source | Task field in jsonl | Allowed as sauda JSON? |
+| MASSIVE hi-IN CC BY 4.0 | slotfill | NO |
+| Hinglish-TOP (Google research) | parse | NO |
+| COMI-LINGUA NER CC BY 4.0 | ner | NO |
+| vocab_sauda.json generator | sauda_synth | YES but tag source=synth |
+| Kathbath CC0 | asr | ear only |
+| IndicVoices CC BY 4.0 | asr | ear only, after Kathbath smoke |
+| Common Voice hi CC0 | asr | ear smoke tests |
+| HAAN gold_pairs | sauda_gold | YES, empty for months, schema ready |
+| silver from rule_parser | sauda_silver | YES, source=teacher |
+
+.gitignore: ignore data/train/raw/, *.tar.gz, big jsonl dumps optional. NEVER ignore data/train/vocab_sauda.json, DATA.md, mixer code, or empty gold schema examples.
+
+If a download fails: exit non-zero, print URL, do not write a 0-byte success file.
+
+============================================================
+DEEP RESEARCH YOU MUST DO ON THE LIVE WEB BEFORE CODING TRAINERS
+============================================================
+Search and cite in RESEARCH.md (dated). If a paper contradicts CLAUDE.md on money, CLAUDE.md wins. If a paper improves distillation/ASR/code-mix, paper wins.
+
+Must search:
+- Teacher-student distillation for sequence labeling / semantic parsing
+- Self-training and agreement filters; why naive pseudo-labeling collapses
+- Code-mixed Hinglish ASR + LID (Roman/Devanagari)
+- IndicConformer, Kathbath, IndicVoices, MASSIVE, Hinglish-TOP, COMI-LINGUA licenses
+- Llama 3.2 / Qwen3 LoRA on Apple MPS, llama.cpp GGUF export
+- Meta MMS, SeamlessM4T vs Conformer for Hindi
+- Experience replay / rehearsal for continual learning
+- Cycle consistency TTS-ASR (speech chain) for low-resource
+- PEFT LoRA rank choices for 0.6B–3B on 8–16GB RAM
+- Why billing models must not regress GST (constitution vs student)
+- On-device Indian language (ExecuTorch, MLX) 2025–2026
+
+Hidden insight to encode: the missing dataset is not "more Hindi." It is aligned triples (audio, Hinglish text, commercial frame). Until HAAN, synthesize the FRAME from the teacher and borrow AUDIO from Kathbath only for the ear, never to invent parties.
+
+============================================================
+BUILD — WORKING, NO SHORTCUTS, NO HARDCODED WEIGHTS
+============================================================
+Default EXTRACTOR_LLM remains none. Default STT remains browser. Empty .env still stamps. pytest of the shop must stay green.
+
+A. Finish scripts/build_training_mix.py
+   Offline tests green. --sauda-n 200 writes real sauda_synth.jsonl.
+   Downloads for massive/hinglish/comi: real converters, fail loud.
+   Tag every row: task, source, license.
+
+B. scripts/silver_from_teacher.py
+   Input: a jsonl of raw Hinglish lines (synth + any text).
+   Run app.rule_parser / extract.hear in-process (no uvicorn).
+   Write sauda_silver.jsonl only when questions==[] and party/lines resolve OR kind in money/contra with amount.
+   Do not call OpenRouter.
+
+C. scripts/mix_replay.py
+   Implements 70/20/10 when gold exists, else 0/70/30 silver/synth+skill.
+   Deterministic seed.
+
+D. scripts/train_munim.py
+   Real LoRA or equivalent on the chosen base.
+   If the machine cannot download a 0.6B model, run a UNIT trainer on a tiny randomly-init transformer (even 2 layers) on 200 synth rows so the LOOP is proven, AND leave a --base flag for the real model. The unit trainer must drop a checkpoint that local_llm.py can refuse-or-load honestly.
+   local_llm.py: if checkpoint invalid, available() False. Never crash the pad.
+
+E. scripts/train_kaan.py (ear)
+   Smoke: Common Voice hi small slice OR a fixture wav folder.
+   Full: Kathbath documented, not necessarily fully downloaded in CI.
+   IndicVoices: documented command, optional --with-indicvoices, default OFF so launch machines are not crushed.
+
+F. scripts/self_learn.py
+   One command that: mix → train munim one epoch on tiny set → run agreement filter on a held-out synth split → print precision of student-vs-teacher.
+   This is the product demo the world has not seen: a shop munim that grades itself against a constitution.
+
+G. Tests (must run without GPU, without HF login):
+   tests/test_training_mix.py
+   tests/test_silver_teacher.py
+   tests/test_replay_mix.py
+   tests/test_self_learn_loop.py  (tiny, <30s)
+   Existing 79 shop tests still pass.
+
+H. Pad honesty
+   GET /api/ear already exists. Add counts: silver_pairs, synth_pairs, gold_pairs (0). No "powered by GPT". No "trained on IndicVoices" unless that run actually happened.
+
+I. RESEARCH.md + models/README.md updated with what you actually ran, not what you wished.
+
+============================================================
+HARD NO
+============================================================
+- Do not wait for HAAN gold. Build the pipes so gold is a drop-in 70% mixer later.
+- Do not download IndicVoices by default.
+- Do not send gold, khata, GSTIN, or shop DB to any HTTP API.
+- Do not train gst.py. Do not let the model output paise totals as authority.
+- Do not add Google login, JWT product, Tally XML, or a new SaaS.
+- Do not commit .gguf or datasets.
+- Do not claim Bol-munim is production if only synth exists. README must say: student is gym-trained; teacher still stamps.
+
+============================================================
+ORDER
+============================================================
+Web research → RESEARCH.md section "Dual Constitution" → A tests green → B silver → C mixer → F self_learn tiny loop PROVEN on this machine → D/E real-base flags documented → shop pytest -q still green.
+
+When the tiny self-learn loop has printed student-vs-teacher numbers that are not hand-typed, print SHIP_NOTE: files, commands, one paragraph a researcher would steal. Then stop.
+
+Start with RESEARCH.md citations. Then code. No plan mode. No uvicorn. No shortcuts.

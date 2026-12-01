@@ -34,8 +34,10 @@ def test_register_lists_sales_and_returns_of_the_month():
     row_a = next(r for r in rows if r["number"] == a.number)
     assert row_a["party"] == "Ramesh Hardware"
     assert row_a["taxable_paise"] == d_taxable(a)
-    assert row_a["cgst_paise"] + row_a["sgst_paise"] + row_a["igst_paise"] \
-        == a.grand_total_paise - row_a["taxable_paise"]
+    assert row_a["cgst_paise"] == row_a["sgst_paise"]
+    assert (row_a["taxable_paise"] + row_a["cgst_paise"] + row_a["sgst_paise"]
+            + row_a["igst_paise"] + row_a["round_off_paise"]
+            == a.grand_total_paise)
 
     totals = gstreg.month_totals(rows)
     assert totals["grand_total_paise"] == sum(

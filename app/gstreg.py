@@ -38,6 +38,7 @@ def month_rows(month: str) -> list[dict]:
             "cgst_paise": r["cgst_paise"],
             "sgst_paise": r["sgst_paise"],
             "igst_paise": r["igst_paise"],
+            "round_off_paise": r["round_off_paise"] or 0,
             "grand_total_paise": r["grand_total_paise"],
         })
     return out
@@ -45,7 +46,7 @@ def month_rows(month: str) -> list[dict]:
 
 def month_totals(rows: list[dict]) -> dict:
     keys = ("taxable_paise", "cgst_paise", "sgst_paise",
-            "igst_paise", "grand_total_paise")
+            "igst_paise", "round_off_paise", "grand_total_paise")
     return {k: sum(r[k] for r in rows) for k in keys}
 
 
@@ -54,13 +55,13 @@ def month_csv(month: str) -> str:
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["Number", "Date", "Kind", "Party", "GSTIN", "HSN",
-                "Taxable", "CGST", "SGST", "IGST", "Grand Total"])
+                "Taxable", "CGST", "SGST", "IGST", "Round Off", "Grand Total"])
     for r in month_rows(month):
         w.writerow([
             r["number"], r["dated"], r["kind"], r["party"], r["gstin"],
             r["hsn"],
             *(f"{r[k] / 100:.2f}" for k in (
                 "taxable_paise", "cgst_paise", "sgst_paise",
-                "igst_paise", "grand_total_paise")),
+                "igst_paise", "round_off_paise", "grand_total_paise")),
         ])
     return buf.getvalue()

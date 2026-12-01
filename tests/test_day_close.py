@@ -28,11 +28,11 @@ def test_book_cash_counts_only_cash_sales():
 
 
 def test_close_records_difference_and_event_once():
-    _stamp("Gupta ji 2 box 1500 cash")                # book cash 3540.00
-    out = daybook.close(3538.50, "ek note phata hua hai")
-    assert out.cash_stamped_paise == to_paise(3540)
-    assert out.counted_cash_paise == to_paise(3538.50)
-    assert out.difference_paise == to_paise(3538.50) - to_paise(3540)
+    _stamp("Gupta ji 2 box 1500 cash")                # book cash 3000.00 (inclusive)
+    out = daybook.close(2998.50, "ek note phata hua hai")
+    assert out.cash_stamped_paise == to_paise(3000)
+    assert out.counted_cash_paise == to_paise(2998.50)
+    assert out.difference_paise == to_paise(2998.50) - to_paise(3000)
     assert not out.already_closed
 
     conn = get_conn()
@@ -56,7 +56,7 @@ def test_cash_return_takes_back_from_drawer():
     _stamp("Gupta ji 2 box 1500 cash")
     ret = _stamp("return 1 box Gupta ji 1500 pe cash")
     t = daybook.status()
-    assert t.cash_paise == to_paise(3540) - ret.grand_total_paise
+    assert t.cash_paise == to_paise(3000) - ret.grand_total_paise
 
 
 def test_empty_day_closes_at_zero_difference():

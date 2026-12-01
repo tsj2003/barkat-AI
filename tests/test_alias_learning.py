@@ -36,7 +36,8 @@ def test_two_rameshes_ask_and_the_pick_compounds():
 def test_owner_taught_name_resolves_next_time():
     d = extract.hear("Mahesh ko 20 box 90 pe cash")
     assert d.party.status == "unresolved"
-    assert any("Mahesh" in q for q in d.questions)
+    # cash walk-in: naam bill par, khata nahi — sawaal nahi
+    assert not any("ye kaun" in q for q in d.questions)
 
     fixed = extract.edit_draft(d.draft_id,
                                EditBody(party_raw="Mahesh Store", create_party=True))
@@ -77,6 +78,7 @@ def test_unknown_item_becomes_new_sku_only_on_owner_say_so():
     before = get_conn().execute("SELECT COUNT(*) FROM skus").fetchone()[0]
     d = extract.hear("Gupta ji 2 chattai 50 pe cash")
     assert d.lines[0].sku.status == "unlisted"
+    assert any("+ naya banao" in q for q in d.questions)
     assert get_conn().execute("SELECT COUNT(*) FROM skus").fetchone()[0] == before
 
     fixed = extract.edit_draft(
@@ -86,7 +88,7 @@ def test_unknown_item_becomes_new_sku_only_on_owner_say_so():
     assert get_conn().execute("SELECT COUNT(*) FROM skus").fetchone()[0] == before + 1
 
     s = stamping.stamp(fixed.draft_id)
-    assert s.number.endswith("-00001")
+    assert s.number.startswith("A1-")
 
     again = extract.hear("Gupta ji 1 chattai 50 pe cash")
     assert again.lines[0].sku.status == "resolved"    # the mouth is taught

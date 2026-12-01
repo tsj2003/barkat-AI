@@ -1,0 +1,24 @@
+{
+  "name": "BARKAT बरकत",
+  "short_name": "Barkat",
+  "description": "Voice-first Business OS for Indian Businesses",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F0DF",
+  "theme_color": "#F6F0DF",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Goods and Services Tax Network
+HSN Directory (sample fixture of the official GST Portal Excel layout)
+HSN Code,Description,Type
+8528,"Monitors and projectors, not incorporating television reception apparatus; reception apparatus for television",Goods
+852871,"Reception apparatus for television — not designed to incorporate a video display or screen",Goods
+852872,"Reception apparatus for television — other, colour",Goods
+8517,"Telephone sets, including smartphones and other telephones for cellular networks",Goods
+851712,"Telephones for cellular networks or for other wireless networks",Goods
+851713,"Smartphones",Goods
+8536,"Electrical apparatus for switching or protecting electrical circuits, for a voltage not exceeding 1000 V",Goods
+853610,"Fuses",Goods
+853650,"Other switches",Goods
+9405,"Luminaires and lighting fittings including searchlights and spotlights",Goods
+9983,"Other professional, technical and business services",Services

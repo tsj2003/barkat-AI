@@ -11,7 +11,9 @@ from app.settings import settings
 
 def test_empty_env_hears_with_rules_and_never_touches_network(monkeypatch):
     assert not llm.available()
-    assert stt.mode() == "browser"
+    # ear: browser YA local bol-kaan (weights ho to zero-config local) —
+    # dono hamare hain; rented sarvam sirf key ho tab.
+    assert stt.mode() in ("browser", "local")
 
     import app.extractors.llm as llm_mod
     monkeypatch.setattr(llm_mod.httpx, "post",
@@ -75,3 +77,6 @@ def test_ear_endpoint_truth():
     assert facts["stt"] in ("browser", "local", "sarvam")
     assert facts["extractor"] in ("none", "local", "openai", "openrouter")
     assert facts["gold_pairs"] == gold.count()
+    gym = gold.gym_counts()
+    assert facts["silver_pairs"] == gym["silver_pairs"] >= 0
+    assert facts["synth_pairs"] == gym["synth_pairs"] >= 0

@@ -1,0 +1,43 @@
+# Local Postgres + Redis for Barkat/BOL.
+# The app still boots on SQLite when DATABASE_URL is empty.
+#
+#   docker compose up -d
+#   # then in .env:
+#   DATABASE_URL=postgresql://bol:bol@127.0.0.1:5433/bol
+#   REDIS_URL=redis://127.0.0.1:6379/0
+#
+# Password below is local-dev only. Do not reuse in Azure.
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bol
+      POSTGRES_PASSWORD: bol
+      POSTGRES_DB: bol
+    ports:
+      # 5433 on the host — 5432 is often already taken by another local Postgres.
+      - "5433:5432"
+    volumes:
+      - bol_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bol -d bol"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - bol_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bol_pg_data:
+  bol_redis_data:

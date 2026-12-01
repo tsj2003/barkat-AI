@@ -1,0 +1,1 @@
+import{j as r,U as t,t as n}from"./index-B-zf1JYd.js";function e({className:o}){return r.jsxs("div",{className:`brand-footer${o?` ${o}`:""}`,children:[r.jsx(t,{}),r.jsx("p",{children:n("brand.master")})]})}export{e as B};

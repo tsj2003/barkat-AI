@@ -1,0 +1,123 @@
+/* Barkat lockup — mark is SVG, names are live HTML. */
+
+.barkat-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.barkat-logo svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.barkat-lockup-text {
+  display: grid;
+  line-height: 1.12;
+  min-width: 0;
+}
+
+.barkat-hi {
+  font-family: var(--font-brand-deva);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--brand-wordmark);
+}
+
+.barkat-en {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--brand-wordmark);
+}
+
+.barkat-en--sub,
+.barkat-hi--sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.barkat-logo--lockup.is-compact .barkat-hi {
+  font-size: 17px;
+}
+
+.barkat-logo--lockup.is-compact .barkat-en {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.barkat-logo--stacked {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.barkat-stacked-text {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.barkat-logo--stacked .barkat-en {
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.barkat-logo--stacked .barkat-hi {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.barkat-rule {
+  margin-top: 6px;
+}
+
+.tricolor-accent {
+  display: inline-flex;
+  width: 42px;
+  height: 3px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.tricolor-accent .band {
+  display: block;
+  flex: 1;
+  height: 100%;
+}
+
+.tricolor-accent .saffron {
+  background: var(--voice);
+}
+
+.tricolor-accent .paper {
+  background: #fff;
+}
+
+.tricolor-accent .green {
+  background: var(--primary);
+}
+
+.brand-footer {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.brand-footer p {
+  margin: 0;
+  font-family: var(--font-deva);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}

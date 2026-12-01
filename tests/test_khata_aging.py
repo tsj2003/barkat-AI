@@ -51,15 +51,28 @@ def test_aging_buckets_and_fifo_return_credit():
     assert len(led.lines) == 5
     assert {ln.number for ln in led.lines} >= {a.number, b.number, d.number}
     assert led.lines[-1].balance_after_paise == total
-    assert all(ln.number.startswith("JUNIA-") for ln in led.lines)
+    assert all(
+        ln.number.split("-")[0][0].isalpha() and ln.number.split("-")[-1].isdigit()
+        for ln in led.lines
+    )
 
 
-def test_cash_bills_move_khata_but_never_age():
+def test_cash_bills_never_touch_the_khata():
+    """Counter par cash wasooli hui? To khata nahi hilta — trust sirf
+    udhaar ka hisaab hai. Cash bill na balance badalta hai, na ledger
+    line likhta hai (wo Bills/GST register me hai)."""
     g = _stamp("Gupta ji 2 box 1500 cash")
     led = khata.ledger("gupta-traders")
-    assert led.balance_paise == g.grand_total_paise
-    assert led.outstanding_udhaar_paise == 0           # cash is not udhaar
+    assert led.balance_paise == 0
+    assert led.lines == []                             # no khata line either
+    assert led.outstanding_udhaar_paise == 0
     assert led.aging == {"0-7": 0, "8-30": 0, "31-60": 0, "60+": 0}
+
+    # udhaar wala hi khata chalta hai
+    u = _stamp("Gupta ji 1 box 1500 pe udhaar")
+    led = khata.ledger("gupta-traders")
+    assert led.balance_paise == u.grand_total_paise
+    assert [ln.number for ln in led.lines] == [u.number]
 
 
 def test_summary_lists_party_last_bill_and_totals():

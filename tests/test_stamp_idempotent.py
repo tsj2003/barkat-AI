@@ -14,8 +14,8 @@ def test_stamp_writes_event_instrument_khata_and_is_idempotent():
     d = extract.hear("Ramesh ko 40 bag 380 pe udhaar")
     s1 = stamping.stamp(d.draft_id)
 
-    year = date.today().year
-    assert s1.number == f"JUNIA-{year}-00001"
+    year = stamping.fy_of(date.today(), 4)
+    assert s1.number == f"A1-{year}"
     assert not s1.already_stamped
     assert s1.khata.entry_type == "debit"
     assert s1.khata.amount_paise == d.totals.grand_total_paise
@@ -28,7 +28,7 @@ def test_stamp_writes_event_instrument_khata_and_is_idempotent():
     assert conn.execute(
         "SELECT khata_balance FROM parties WHERE id = 'ramesh-hardware'"
     ).fetchone()[0] == d.totals.grand_total_paise
-    assert (pdf.INVOICE_DIR / f"{s1.number}.pdf").exists()
+    assert (pdf.INVOICE_DIR / "junia" / f"{s1.number}.pdf").exists()
 
     s2 = stamping.stamp(d.draft_id)                   # HAAN dobara
     assert s2.number == s1.number
@@ -39,7 +39,7 @@ def test_stamp_writes_event_instrument_khata_and_is_idempotent():
 
 
 def test_questions_block_the_stamp():
-    d = extract.hear("Zorawar ko 5 bag 100 pe cash")
+    d = extract.hear("Zorawar ko 5 bag 100 pe udhaar")
     with pytest.raises(DraftError):
         stamping.stamp(d.draft_id)
 

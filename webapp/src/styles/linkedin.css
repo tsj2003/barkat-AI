@@ -1,0 +1,168 @@
+/* LinkedIn / WhatsApp share surface — phone-first, one column, shop-diary. */
+
+.in-page {
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+  display: grid;
+  gap: 28px;
+  background: var(--bg);
+}
+
+.in-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.in-kicker {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.in-headline {
+  margin: 0 0 12px;
+  font-family: var(--font-brand-deva);
+  font-size: clamp(1.75rem, 6vw, 2.35rem);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--brand-wordmark);
+}
+
+.in-lede {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.in-diary {
+  margin-top: 8px;
+  padding: 16px 18px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--voice);
+}
+
+.in-diary-label {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.in-diary-line {
+  margin: 0;
+  font-family: var(--font-brand-deva);
+  font-size: 1.35rem;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.in-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.in-cta:hover {
+  background: var(--primary-dark);
+}
+
+.in-cta:focus-visible {
+  outline: 3px solid var(--voice);
+  outline-offset: 3px;
+}
+
+.in-cta-note {
+  margin: -12px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.in-jobs h2,
+.in-shops h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand-wordmark);
+}
+
+.in-jobs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.in-jobs li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.in-jobs strong {
+  font-size: 1rem;
+}
+
+.in-jobs span {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.in-shops-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.in-shops-row span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.in-steps {
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  display: grid;
+  gap: 8px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.in-foot {
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in-cta {
+    transition: none;
+  }
+}

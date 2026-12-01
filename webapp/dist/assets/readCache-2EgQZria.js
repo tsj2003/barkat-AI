@@ -1,0 +1,1 @@
+function n(e){try{const t=sessionStorage.getItem(`bk:${e}`);return t?JSON.parse(t).data:null}catch{return null}}function s(e,t){try{const r=JSON.stringify({data:t});if(r.length>18e4)return;sessionStorage.setItem(`bk:${e}`,r)}catch{}}export{n as p,s as r};

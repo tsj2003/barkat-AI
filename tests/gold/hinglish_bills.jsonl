@@ -1,0 +1,7 @@
+{"text": "Dharmendra ko ₹90 Mein DTH supply Di", "expect": {"kind": "sale", "party": "dharmendra", "item": "dth", "qty": 1, "rate": 90, "pay": "cash"}}
+{"text": "Harjot ko 600 mein DTH di", "expect": {"kind": "sale", "party": "harjot", "item": "dth", "qty": 1, "rate": 600, "pay": "cash"}}
+{"text": "राजको ₹600 में एक झालर दी", "expect": {"kind": "sale", "party_raw_in": ["raj", "raaja", "राजको"], "item": "jhalar", "qty": 1, "rate": 600, "pay": "cash"}}
+{"text": "Raj ko ek jhalar 600 pe cash", "expect": {"kind": "sale", "party_raw_in": ["raj", "rajko"], "item": "jhalar", "qty": 1, "rate": 600, "pay": "cash"}}
+{"text": "Ramesh ko 40 bag 380 pe udhaar", "expect": {"kind": "sale", "party": "ramesh", "item": "bag", "qty": 40, "rate": 380, "pay": "udhaar"}}
+{"text": "Harjot ko 600 diye", "expect": {"kind": "payment", "party": "harjot", "amount": 600}}
+{"text": "ramesh ne 5000 di", "expect": {"kind": "receipt", "party": "ramesh", "amount": 5000}}

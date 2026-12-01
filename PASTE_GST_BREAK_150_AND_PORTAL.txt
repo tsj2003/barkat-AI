@@ -1,0 +1,46 @@
+implement. no plan. this is a DELTA on the inclusive-GST work. extra high effort.
+
+Tarandeep clarified the counter in one sentence:
+
+  qty 1, rate 150, he TYPES THE WITH-GST PRICE.
+  munim must BREAK 150, not ADD 18% on top.
+  shape: taxable + CGST + SGST = 150
+  his example "130 + 10 CGST + 10 SGST" is the SHAPE only.
+  10+10 is NOT 18%. do not hardcode 130/10/10.
+
+GOLD 18% Delhi intra-state on ₹150.00 (15000 paise), integer paise:
+  taxable  12712   (₹127.12)
+  CGST     1144    (₹11.44)
+  SGST     1144    (₹11.44)
+  round    0
+  KUL      15000   (₹150.00)
+  127.12 + 11.44 + 11.44 = 150.00
+
+PAD + PDF must print this break every sale. Hindi labels.
+BHAV field = inclusive. KUL = same as qty × bhav when inclusive.
+
+pytest:
+  line_from_inclusive(qty=1, rate=150, gst=18) → those paise
+  never 150 + 18% = 177
+
+============================================================
+GOVT PORTAL — ANSWER IN CODE AND ON THE PAD
+============================================================
+He asked: GST software banate hain, sarkari portal se attach karna hai kya?
+Sarkar yeh data khud le leti hai kya?
+
+NO.
+
+- Bol does not upload to gst.gov.in / GSTN / IRP.
+- Government does not pull from this app.
+- CA (or shop) files GSTR-1 and GSTR-3B on gst.gov.in. Bol CSV is homework for the CA.
+- E-invoice IRN: only if AATO ≥ ₹5 crore. Junia is not. do not add IRP API.
+- UPI QR on the bill is payment. it is NOT the NIC e-invoice QR. do not fake an IRN.
+
+Pad, one line under the GST break:
+  "ye bill dukaan ka hai. sarkar ko GSTR CA file karega, Bol nahi bhejta."
+
+GST/CA room already says it is not filing. keep that honest. no "Submit to GSTN" button.
+
+Religion: LLM never computes the 127.12. gst.py integer paise only. empty .env boots.
+implement. no plan.

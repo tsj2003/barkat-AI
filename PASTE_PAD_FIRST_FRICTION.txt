@@ -1,0 +1,160 @@
+THIS IS THE FIRST FRICTION. Not signup. Not inventory. Not Tally. Not munim training.
+
+The founder's father opened the Pad, spoke a real sauda, and the screen lied.
+Do not write a plan file. Do not ask permission. Do not rebuild the stamp, auth, stock engine, or CA XML.
+Search the live web, then patch parser + pad until pytest -q is green AND the golden utterance below drafts a bill a human can correct with thumbs.
+
+Read first: CLAUDE.md, app/rule_parser.py, app/extract.py, app/models.py (LineEdit, EditBody), web/counter.html (renderDraft, lineEdit, party edit, rooms), tests/test_parse_five_utterances.py, tests/test_unknown_party.py.
+
+Religion stays:
+- Rules first. LLM never computes money. Never sees khata.
+- Integer paise in gst.py. Draft never self-stamps. HAAN is human. NAHI voids.
+- Empty .env still boots. No Tally button on the pad. No Attainly.
+- Existing sale utterances MUST stay green (Ramesh ko 40 bag 380 pe udhaar, Gupta ji 2 box 1500 cash, two lines one bhav, kal wala, return 3 bag Ramesh).
+
+============================================================
+WHAT THE PAD IS (write this on screen, do not invent new rooms)
+============================================================
+Pad = the counter. Speak or type a sauda → DRAFT (not a bill) → father checks → HAAN stamps a real invoice number, PDF, khata, stock. NAHI throws the draft away. Wrong stamp is worse than a question.
+
+GST / CA is NOT the first page and NOT the bill. It is the month register + CSV + Tally XML the munim WhatsApps to the CA. We do not file GST. Bills room = today's stamped papers. Pad = before the stamp.
+
+On the pad, in Hinglish, one line under the draft head and one line in each nav roomhead so a man who does not read English docs is not lost:
+
+  Pad draft-head: "ye bill nahi hai. naam, saaman, qty, bhav theek karo. HAAN = bill chapega. NAHI = ye kachra."
+  HAAN button: "HAAN · BILL CHAPO" with small text "number + PDF + khata"
+  NAHI button: "NAHI · mat chapo"
+  GST nav: keep label, roomhead already says we do not file — make it louder: "CA ko bhejne wala register. yahan bill nahi banta."
+  Bills roomhead: "jo HAAN ho chuka. reprint / WhatsApp."
+
+Do not add a help modal. Do not add onboarding slides. Copy on the chrome is enough.
+
+============================================================
+THE GOLDEN FAILURE (screenshot 25 Aug 2026, localhost:8787)
+============================================================
+Spoken / typed (STT may emit either; you must parse BOTH, and mixed):
+
+  A. "Hello Rajko छह सौ रुपये में एक झालर दी"
+  B. "राजको ₹600 में एक झालर दी"
+  C. "rajko ko 600 mein ek jhalar di"
+  D. "Raj ko ek jhalar 600 pe cash"
+
+Truth the shop meant:
+  party = Rajko / Raj (UNKNOWN — question + naya banao, NEVER the word एक)
+  qty = 1
+  item = झालर / jhalar (UNKNOWN — still a line, + naya banao)
+  rate = 600 rupees
+  kind = sale
+  pay_mode = cash (दी / di / diya = gave, not udhaar unless they said udhaar)
+
+What the pad actually did (bugs you will kill):
+  party name shown as "एक"
+  yellow: "'एक' ye kaun?"
+  SAMAN/QTY/BHAV/RAKAM table EMPTY — no inputs, so father cannot type the item
+  KUL ₹0
+  HAAN disabled
+  GST/CA sitting in the nav looking like "the tax page" with no explanation vs Pad
+
+This is why the app feels bekaar. Vyapar never shows an invoice form with zero item rows. Khatabook never names the customer "One". A wrong parse must still leave a form the owner can finish with fingers.
+
+============================================================
+ROOT CAUSE (do not rediscover for an hour — verify then fix)
+============================================================
+1. app/rule_parser.py NUM_WORDS is Roman only (ek, do, sau). Devanagari एक/दो/तीन/छह/सौ/हजार/रुपये is invisible, so "एक" is treated as a NAME.
+
+2. _find_party fallback (first plain isalpha token) therefore picks "एक" or "hello" instead of Rajko. "राजको" is राज+को glued by STT — split trailing को/का/की/के/से/ने/मे/में as postpositions BEFORE party pick.
+
+3. Rate markers are only pe/per/@/rs/rate/bhav/dam. Hindi में / mein after a number is "at this bhav" ("600 में"). Add it. Do not confuse with stock "stock me daalo" (stock path already returned earlier).
+
+4. Sale verbs दी/दिया/di/diya/diye on a goods sentence are SALE, not a money-move receipt, unless there are NO items and a party "ne X diye". Keep receipt detection, but "X में एक झालर दी" is goods.
+
+5. renderDraft only emits qty/rate <input> INSIDE d.lines.forEach. Zero lines = empty table = uneditable. Item NAME is a <td> text, not an input. There is no "+ line" control.
+
+6. web/counter.html gstsplit uses t.sgmt_paise (typo). Fix to sgst_paise.
+
+7. STT prefix garbage: hello, hi, hey, ok, okay, um, hmm, तो, जी — drop from the token stream before party/item.
+
+============================================================
+DEEP RESEARCH (live web, cite in RESEARCH.md section "Pad dialect 2026-08-25")
+============================================================
+Search and write 8–15 lines, dated, with URLs. Then code. If a source contradicts CLAUDE.md on HAAN or paise, CLAUDE.md wins.
+
+Must search:
+- Vyapar create invoice mobile: customer field always visible, add item always a row (qty + rate), save ≠ draft. Map to Bol: Save = HAAN.
+- How kirana Hindi actually says a sale: "X ko Y di", "X ko 600 wali jhalar", "600 mein ek", "Rs 600 ki ek jhalar Rajko ko".
+- Devanagari number words + रुपए/रुपये/रुपए में as money, not party names.
+- Web Speech hi-IN common glues: "राजको" for "राज को", "रुपएमें".
+- Why empty-state invoice UIs fail in retail (always one line to type).
+
+Do not paste a Vyapar clone. Steal the FORM SHAPE: party box, one item row, qty, rate, pay, big confirm. Keep Bol paper/HAAN.
+
+============================================================
+PARSER (app/rule_parser.py) — must hear Hindi and Hinglish
+============================================================
+Add Devanagari (and mixed) to the number reader. Minimum:
+  एक/Ek=1 दो=2 तीन=3 चार/चार=4 पांच/पाँच=5 छह/छे=6 सात=7 आठ=8 नौ=9 दस=10
+  बीस=20 पचास=50 सौ=100 हजार/हज़ार=1000
+  छह सौ = 600, पांच सौ = 500, same MULT_MODS pattern if easy; if not, at least N सौ = N*100.
+  Strip "रुपये"/"रुपए"/"रुपए"/"rs"/"rupees" as unit, not as names.
+
+Postpositions: if a token ends with ko/ka/ki/ke/se/ne/me/mein/में and the stem is >=2 chars, split stem + postposition (राजको → राज, को). Same for Devanagari को/का/की/के/से/ने/में.
+
+Party fallback: NEVER pick a number-word (Roman OR Hindi) as party. NEVER pick hello/hi. Prefer the first unknown proper-ish token (Rajko, राज). If "X को" / "X ko" exists, X is party.
+
+Goods line for unknown items: "एक झालर" / "ek jhalar" / "1 jhalar" → qty 1, raw_name jhalar even if unlisted. "600 में" / "600 mein" / "600 pe" → rate 600.
+
+If kind is sale/return/purchase and lines is empty AFTER parse, still emit ONE unlisted line with qty=1 and rate from any lone money number in the sentence, raw_name leftover nouns. Never return a goods sauda with zero lines.
+
+Do not treat "दी" alone as receipt when an item word is present.
+
+============================================================
+PAD UI (web/counter.html) — fingers are the product
+============================================================
+Vyapar shape on OUR paper. Phone thumbs. No new CSS framework.
+
+ALWAYS, for sale/return/purchase/purchase_return drafts:
+- Party is an always-visible text input (placeholder "kis ko? naam likho"), not a frozen 30px label that needs a tiny pencil. Keep + naya banao next to it. Typing a new name + naya banao still the only way to CREATE a ledger (religion).
+- At least ONE item row even if parser sent zero lines. If zero, insert a blank line via edit API or client patch that calls edit with a new line.
+- Each row: INPUT for saaman name, INPUT qty, INPUT bhav. RAKAM is computed, read-only.
+- Button "+ saaman" appends a line. Empty name on a extra line is ok until they type.
+- Changing name/qty/rate on change/blur → existing PATCH /api/drafts/{id}/edit. Extend LineEdit if you need append: e.g. index == len(lines) or a flag add_line=true. Smallest change. extract.edit_draft must accept creating a line, not only editing index in range.
+- Unknown item: row still there, "+ naya banao" on that row (already exists). Name input is how they fix "झालर".
+- Questions stay, but they must not be the ONLY way to act. Party question should sit beside the party input. HAAN stays disabled while questions remain — BUT filling the inputs and naya banao must CLEAR questions without a second utterance.
+- Fix gstsplit typo sgmt → sgst.
+- Placeholder on the textarea: "Rajko ko ek jhalar 600 pe cash" (the sentence they actually say), keep the Ramesh example as second hint in faint text if you want.
+
+Do not hide qty/rate behind "edit mode". If the table has headers SAMAN QTY BHAV RAKAM, every header has a field.
+
+============================================================
+TESTS (empty .env, no network)
+============================================================
+New file tests/test_pad_jhalar_sauda.py (name as you like) covering A–D utterances above on a FRESH empty shop (no Junia bag/Ramesh required for A–C):
+- party.raw is Rajko or Raj or राज, NEVER एक/ek/hello/छह/सौ
+- one line, qty==1, rate==600, raw_name contains jhalar or झालर
+- kind sale, pay_mode cash
+- draft.questions may ask to create party/item, but lines is non-empty
+- After edit_draft create_party Rajko + make_item on the line + stamp: instrument exists, grand_total_paise == totals for 1 * 600 at that SKU gst (Delhi 07). If gst 18%, assert the paise gst.py would compute, do not hardcode a wrong 60000.
+
+Also:
+- test_find_party_skips_hindi_number_words
+- existing tests/test_parse_five_utterances.py still pass
+- a frontend-contract test is optional; at minimum a TestClient hear→edit name/qty/rate on an empty-line goods draft.
+
+pytest -q green. If you add EditBody fields, type them.
+
+============================================================
+HARD NO
+============================================================
+Auto HAAN. LLM as the only parser. Empty item table. Party named "एक". New rooms. Tally on the pad. Platform talk. Rewriting migrations 1–5. Touching stock serial uniqueness. Fake 100% ASR. English-only labels on HAAN. A settings page. Running uvicorn unless a test needs the app.
+
+============================================================
+ORDER
+============================================================
+1. RESEARCH.md short section.
+2. Parser: Hindi numbers, glued को, में rate, दी sale, never number-as-party, never zero goods lines.
+3. extract.edit_draft: append line + name edit already works; make index==len add a line.
+4. counter.html: always-on party input, always ≥1 editable item row, + saaman, copy for HAAN/NAHI/GST vs Pad, gstsplit typo.
+5. tests. pytest -q.
+6. SHIP_NOTE: the four utterances, one sentence on HAAN vs GST room, grep-proof that "एक" is not party on utterance A.
+
+Start now. Search, then code. One job. Stop on SHIP_NOTE.

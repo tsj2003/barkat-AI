@@ -1,0 +1,100 @@
+.qt-new {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.qt-new-label {
+  margin: 0;
+  font-weight: 700;
+}
+
+.qt-new-row {
+  display: grid;
+  grid-template-columns: 1fr 72px 88px;
+  gap: 8px;
+}
+
+.qt-st {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.qt-st-cancelled,
+.qt-st-expired {
+  color: var(--danger);
+}
+
+.qt-st-converted {
+  color: var(--ink-muted);
+}
+
+.qt-card,
+.qt-actions {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.qt-note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.qt-lines {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.qt-pay {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.qt-haan {
+  min-height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.qt-cancel {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-weight: 700;
+}
+
+.qt-row {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.qt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}

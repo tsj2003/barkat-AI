@@ -12,5 +12,22 @@ invoices/*.pdf
 models/*.gguf
 models/*.bin
 models/checkpoints/
-# shop audio + gold exports are runtime data, never source
-data/
+models/bol-kaan/
+models/bol-munim-unit/
+# shop audio + gold exports are runtime data, never source.
+# Par vocab + DATA.md training ka SACH hain — tracked rehte hain.
+data/*
+!data/train/
+data/train/*
+!data/train/vocab_sauda.json
+!data/train/DATA.md
+*.db-shm
+*.db-wal
+invoices/
+
+# Azure App Onboard session artifacts (may hold deploy secrets)
+.copilot-azure/
+.azure-appsettings.local.json
+
+# installed dependencies stay local
+node_modules/

@@ -1,0 +1,206 @@
+You are building production inventory for Bol, the Indian dukaan book. Not a demo. Not a spreadsheet. Not a hardcoded Haier SKU. Do not write a plan file. Do not ask permission. Search the live web first, then implement, then pytest -q until green. Empty .env must still stamp sales. HAAN still required. Money still integer paise in gst.py. No Tally. No Google login. No shortcuts. No fake OCR that always returns the same serial.
+
+Read first: CLAUDE.md, app/stamping.py, app/kitab.py, app/rule_parser.py, app/migrations.py, app/models.py, web/counter.html, tests/. Stock qty already moves on sale/purchase. That is a running total only. It is NOT inventory. You will add real inventory on top without breaking existing stamps.
+
+============================================================
+WHY THIS EXISTS
+============================================================
+The founder's father does not open SAP. He says:
+
+  "Haier ki LED stock me daalo, das piece, serial yeh wala"
+  "batch 2408, 50 bag atta godown me aaya"
+  (phone camera on the carton) → fields fill → he checks → HAAN
+
+ONE inventory engine. FOUR trades. Shop.trade is data (दुकान room), never if brand=="Haier".
+
+  kirana      atta, tel, daal     → track=batch (lot + expiry). Qty in bag/kg/pkt.
+  electronics LED, AC, fridge     → track=serial (S/N unique). Qty = count of serials in.
+  medical     strips, syrup, inj  → track=batch + expiry MANDATORY. Schedule/HSN optional.
+                                    Expiry passed → ASK, do not silent-sell. No full pharma ERP.
+  plywood     sheet, blockboard   → track=qty or batch. Size is the item: thickness_mm,
+                                    length_ft, width_ft (or mm). Stock in SHEETS or SQFT —
+                                    pick sheets as v1 unit, store size on the SKU. Serial rare.
+
+Brand/company (Haier, Cipla, Century Ply, Fortune) is a field. New trade later = new row in a trades table or shop.trade enum, not a rewrite.
+
+============================================================
+TRADES — research + implement all four (not electronics-only)
+============================================================
+Search (cite in RESEARCH.md):
+
+- Kirana: FSSAI batch/lot, expiry on packets, GS1 EAN-13. Vyapar batch stock.
+- Electronics: serial as the unit; IMEI for phones; warranty not v1 unless a date field empty-ok.
+- Medical / chemist: Schedule H/H1 is a FLAG on SKU not a new app. Batch + expiry is law-shaped.
+  CDSCO/DGCI labelling: batch no, mfg, exp on the strip. Bol is a shop book, not e-prescription.
+  Do not build narcotics registers. Do not sell without batch if track=batch on a medical SKU.
+- Plywood / timber: sold by sheet or sqft. Thickness (6mm, 12mm, 18mm, 19mm). Brand (Century,
+  Greenply, Kitply). Often NO serial. Sometimes lot. Dimensions MUST be on the SKU so
+  "18mm 8x4 Century" is one item, "12mm 8x4 Century" is another. Do not smash them into one qty.
+
+shop table: ADD trade TEXT NOT NULL DEFAULT 'kirana'
+  CHECK (trade IN ('kirana','electronics','medical','plywood')).
+Signup / दुकान form: dukaan kis prakar ki hai — 4 buttons, Hindi+English.
+Parser + OCR field templates SWITCH on shop.trade (and on sku.track if set).
+A medical shop can still stock a calculator (electronics serial) if that SKU track=serial.
+
+Speak examples you MUST parse and test (one test file per trade):
+
+  kirana:      "Fortune tel 10 tin batch 2408 stock me"
+  electronics: "Haier ki LED 2 piece serial SN111 SN222 stock me daalo"
+  medical:     "Crocin 500 10 strip batch AB12 expiry parso mahine stock"
+  plywood:     "Century 18mm 8 by 4, 20 sheet stock me"
+
+OCR templates per trade (same /api/ocr, different expected labels):
+  kirana: BATCH, EXP, MFG, EAN
+  electronics: SN, S/N, MODEL, IMEI
+  medical: B.NO, EXP, MFG, often smaller font — still extract; low confidence → ASK
+  plywood: mm, ft, 8x4, 7x4, brand stamp; size fields from text
+
+Copy-paste works for all four. HAAN for all four. No hardcoded SKU names in Python.
+
+============================================================
+DEEP RESEARCH (do this before DDL)
+============================================================
+Search and write RESEARCH.md section "Inventory + OCR (dated)":
+
+1. How SAP / Oracle / Zoho Inventory / Vyapar / Marg split Item master vs Batch vs Serial vs Warehouse. Map to Bol: one shop = one godown v1. Do not build 12 warehouses.
+2. GS1: GTIN / EAN-13 on Indian FMCG packs. Serial vs lot. Do not invent a GTIN.
+3. Indian electronics carton labels: brand, model, S/N, sometimes IMEI. Serial uniqueness.
+4. Negative stock: serious systems block or warn. Bol ASKS. Never silent negative.
+5. OCR engines that actually run offline on a shop PC/phone upload: RapidOCR / PaddleOCR / Tesseract. Pick ONE default that works with empty .env. Optional cloud plug (same pattern as STT). Cite licenses.
+6. Why "100% OCR" is a lie. Production 100% = propose + unique serial check + human HAAN. Implement that, do not print 100% in the UI.
+
+If research contradicts CLAUDE.md on HAAN or paise, CLAUDE.md wins.
+
+============================================================
+DATA MODEL (new migration only, never edit old SQL)
+============================================================
+Item master (skus) gains columns if missing:
+  brand TEXT NOT NULL DEFAULT ''      -- "Haier"
+  model TEXT NOT NULL DEFAULT ''      -- "LE32K666"
+  track TEXT NOT NULL DEFAULT 'qty' CHECK (track IN ('qty','batch','serial'))
+  -- qty = simple count (plywood sheets, loose). batch = lots+expiry (kirana/medical).
+  -- serial = unique units (electronics).
+  thickness_mm REAL,               -- plywood; NULL otherwise
+  length_ft REAL,
+  width_ft REAL,
+  schedule TEXT NOT NULL DEFAULT '' -- medical: '', 'H', 'H1', 'OTC' — flag only
+
+New tables (names may match style; keep integer qty where it is count of serials):
+
+stock_lots (
+  id INTEGER PK,
+  sku_id TEXT NOT NULL REFERENCES skus(id),
+  batch_code TEXT NOT NULL,           -- as printed, do not reformat away leading zeros
+  mfg TEXT NOT NULL DEFAULT '',       -- ISO date or empty
+  expiry TEXT NOT NULL DEFAULT '',
+  qty REAL NOT NULL,                  -- remaining
+  UNIQUE (sku_id, batch_code)
+)
+
+stock_serials (
+  id INTEGER PK,
+  sku_id TEXT NOT NULL REFERENCES skus(id),
+  serial_code TEXT NOT NULL,          -- S/N, "CL number", IMEI if they typed it
+  lot_id INTEGER REFERENCES stock_lots(id),
+  status TEXT NOT NULL CHECK (status IN ('in','sold','void')),
+  UNIQUE (sku_id, serial_code)        -- never two Haier LEDs with same S/N in one shop
+)
+
+stock_moves (
+  id INTEGER PK,
+  ts TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+  sku_id TEXT NOT NULL,
+  qty REAL NOT NULL,                  -- + in, - out
+  reason TEXT NOT NULL CHECK (reason IN
+    ('opening','purchase','sale','return','purchase_return','adjust','ocr','speak')),
+  batch_code TEXT NOT NULL DEFAULT '',
+  serial_code TEXT NOT NULL DEFAULT '',
+  instrument_id INTEGER,              -- null for opening/adjust/ocr-confirm
+  note TEXT NOT NULL DEFAULT '',
+  utterance_id INTEGER
+)
+Append-only. Never UPDATE a move. Correct with a reversing move after HAAN.
+
+skus.qty MUST stay the SUM of remaining lots/serials-in, maintained in the same db.tx as the move. If they drift, the build is broken. Write a function rebuild_qty(sku_id) used after every move and in a test.
+
+============================================================
+SPEAK PATH (father's hands stay on the phone)
+============================================================
+New sauda kinds OR a dedicated stock utterance — pick one design and use it everywhere:
+
+  kind=stock_in     "Haier ki LED 10 stock me daalo"
+  kind=stock_adjust "do bag kam nikla" (rare; still HAAN)
+
+Rule parser FIRST. Words to hear: stock, stock me, inventory, godown, serial, sr, sn, s/n, batch, lot, expiry, company, brand, model, piece, pcs, carton, box, LED, TV, AC.
+
+Slots: brand, model, sku/raw_name, qty, batch_code, serial_code (one or many), track hint.
+
+If track=serial and qty=10, either:
+  - 10 serials spoken/pasted (newline or comma), or
+  - qty 10 and OCR/photo will fill serials, or
+  - ASK "das LED ke 10 serial number do" — do not invent serials.
+
+Draft shows every field. HAAN writes lots/serials/moves. NAHI voids the draft. Existing sale of a serialized SKU MUST consume a specific serial (ask which if not spoken). If they sell "1 Haier LED" with no serial, ASK. Do not pick a random serial.
+
+Purchase (kind=purchase) that already exists should ALSO be able to attach batch/serials on the draft (same tables). Do not have two stock systems.
+
+============================================================
+OCR + COPY-PASTE (production, not a toy)
+============================================================
+Phone: camera or gallery → POST /api/ocr (image bytes). Also a textarea "yahan paste karo" for WhatsApp-copied text. Both produce the SAME structured draft.
+
+Default OCR plug: local engine in requirements.txt that actually imports and runs in tests with a fixture PNG you GENERATE in the test (draw known serial "SN-HAIER-TEST-001" with PIL/reportlab). If the engine is missing, OCR plug is off and paste-path still works. Never crash the pad.
+
+Pipeline:
+1. Image → raw text (engine). Keep raw_text on the draft.
+2. Deterministic extractors (regex + checksums), NOT an LLM inventing serials:
+   - serial: labels SN/S/N/SR/IMEI/CL NO near a token
+   - batch: BATCH/LOT/B.NO
+   - EAN-13 if 13 digits + GS1 checksum valid
+   - dates: MFG/EXP
+   - brand/model: match existing skus/aliases first; else leave raw for "+ naya banao"
+3. Optional LLM plug fills GAPS only, same religion as extract.py. It never invents a serial that was not in raw_text. If the model emits a serial not a substring of raw_text, drop it and ASK.
+4. Show draft with confidence per field (high/low). Low fields highlighted. HAAN still required.
+5. Duplicate serial → 409 in Hindi: "ye serial pehle se stock me hai".
+
+Do not claim 100% in the UI. Tests must prove: fixture image → exact serial SN-HAIER-TEST-001 after HAAN. That is operational 100% on the golden path.
+
+============================================================
+UI (phone first, web/counter.html)
+============================================================
+New room: माल / Stock (bottom nav). Lists SKUs with qty, brand, track, low-stock hint (qty<=0 red).
+Tap SKU: lots, serials in, last moves.
+Pad: hold-to-speak still works. Extra button "फोटो / OCR". Paste box.
+After OCR/speak: same draft chrome as a bill, but title स्टॉक ड्राफ्ट. HAAN / NAHI.
+
+Copy-paste of many serials: one per line. Qty must equal serial count for track=serial.
+
+============================================================
+TESTS (no network required except optional; empty .env)
+============================================================
+tests/test_stock_serial_unique.py
+tests/test_stock_batch_fifo.py          -- sale of atta with two batches consumes oldest batch first if no batch spoken? RESEARCH decides; if ambiguous ASK. Document the choice. Do not silently FIFO if the father might care which batch. Safer v1: ASK batch on sale of track=batch.
+tests/test_stock_speak_haier_led.py     -- electronics serial
+tests/test_stock_speak_kirana_batch.py
+tests/test_stock_speak_medical_expiry.py  -- missing expiry on medical batch → question, no stamp
+tests/test_stock_speak_plywood_size.py    -- 18mm 8x4 is a different sku than 12mm 8x4
+tests/test_ocr_fixture_serial.py        -- generated PNG → extract → HAAN
+tests/test_ocr_refuses_hallucinated_serial.py
+tests/test_paste_serials.py
+tests/test_sale_serialized_asks_sn.py
+Existing 79+ tests stay green.
+
+============================================================
+HARD NO
+============================================================
+Hardcoded Haier as the only brand. Fake OCR returning "TEST". Auto stock-in without HAAN. Negative qty silent. LLM as the only parser. New pip packages unused. Training IndicVoices. Tally. Google. Breaking sale stamp.
+
+============================================================
+ORDER
+============================================================
+Research section → migration → stock.py (moves, rebuild_qty) → parser slots → OCR module + paste → routes → counter room → tests green → README: how father adds Haier LED by voice, by photo, by paste.
+
+When pytest -q is green print SHIP_NOTE: tables, routes, one Hinglish stock sentence, one OCR fixture command. Stop.
+
+Start now. Search first. Then code. Full working, no shortcuts.

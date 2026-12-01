@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 
 from app import db
-from app.models import PartyCandidate, PartyRef, SkuRef
+from app.models import PartyCandidate, PartyRef, SkuCandidate, SkuRef
 
 STOPWORDS = {"ji", "ko", "ke", "se", "pe", "ka", "ki", "me", "mein", "hai", "wale", "wala"}
 
@@ -30,7 +30,9 @@ def _party_row(conn, party_id: str) -> PartyRef:
         return PartyRef(raw="", status="unresolved")
     return PartyRef(
         raw="", id=r["id"], name=r["name"], place=r["place"],
-        gstin=r["gstin"], state_code=r["state_code"] or "07", status="resolved",
+        gstin=r["gstin"],
+        state_code=r["state_code"] or "",
+        status="resolved",
     )
 
 
@@ -74,14 +76,42 @@ def match_party(raw: str, conn=None) -> PartyRef:
                     status="unresolved")
 
 
-def match_sku(raw: str, conn=None) -> SkuRef:
+def _sku_row(conn, sku_id: str, raw: str = "") -> SkuRef:
+    r = conn.execute(
+        "SELECT id, name, unit, hsn, gst_rate, brand, model, track, qty"
+        " FROM skus WHERE id = ?", (sku_id,),
+    ).fetchone()
+    if r is None:
+        return SkuRef(name=raw or "Item", status="unlisted")
+    return SkuRef(
+        id=r["id"], name=r["name"], unit=r["unit"], hsn=r["hsn"],
+        gst_rate=float(r["gst_rate"]), status="resolved",
+        brand=r["brand"] or "", model=r["model"] or "",
+        track=(r["track"] or "qty"), stock_qty=float(r["qty"] or 0),
+    )
+
+
+def match_sku(raw: str, conn=None, *, exact_only: bool = False) -> SkuRef:
+    """Two exact hits = ambiguous, we ask. Never pick silently between two LEDs.
+
+    Brand-aware: 'sam led' / shop brand column / stems filter the hit set.
+    Ambiguous chips carry brand + model so owner dekhe rack.
+    """
+    from app import rack as rack_mod
+
     conn = conn or db.get_conn()
     needle = norm(raw)
     if not needle:
         return SkuRef(name=raw or "Item", status="unlisted")
 
     hits = _exact_hits(conn, "sku", needle)
-    if not hits:
+    if not hits and not exact_only and needle.isdigit() and 8 <= len(needle) <= 14:
+        row = conn.execute(
+            "SELECT id FROM skus WHERE barcode = ?", (needle,)
+        ).fetchone()
+        if row:
+            hits.add(row["id"])
+    if not hits and not exact_only:
         for r in conn.execute(
             "SELECT alias_norm, entity_id FROM aliases WHERE kind='sku'"
         ):
@@ -89,16 +119,47 @@ def match_sku(raw: str, conn=None) -> SkuRef:
             if len(a) >= 2 and len(needle) >= 2 and (a in needle or needle in a):
                 hits.add(r["entity_id"])
 
-    if len(hits) != 1:
-        return SkuRef(name=raw.strip().title() or "Item", status="unlisted")
+    # Brand column + stem expand (sam → Samsung SKUs in THIS shop)
+    if not exact_only:
+        expanded = rack_mod.expand_needle(needle)
+        for r in conn.execute(
+            "SELECT id, brand FROM skus"
+            " WHERE brand IS NOT NULL AND TRIM(brand) != ''"
+        ):
+            bk = rack_mod.brand_key(r["brand"])
+            if bk and (bk in expanded or any(
+                bk.startswith(e) or e.startswith(bk)
+                for e in expanded if len(e) >= 2
+            )):
+                # pure brand query → include; compound "sam led" handled below
+                if len(needle.split()) == 1 and (
+                    bk.startswith(needle) or needle in rack_mod.stems_for_brand(r["brand"])
+                    or bk in expanded
+                ):
+                    hits.add(r["id"])
 
-    r = conn.execute(
-        "SELECT id, name, unit, hsn, gst_rate FROM skus WHERE id = ?", (hits.pop(),)
-    ).fetchone()
-    return SkuRef(
-        id=r["id"], name=r["name"], unit=r["unit"], hsn=r["hsn"],
-        gst_rate=float(r["gst_rate"]), status="resolved",
-    )
+    hint = rack_mod.brand_hint_from_raw(raw, conn)
+    if hint and hits:
+        filtered = rack_mod.filter_sku_ids_by_brand(conn, hits, hint)
+        if filtered:
+            hits = filtered
+
+    if len(hits) == 1:
+        ref = _sku_row(conn, hits.pop(), raw)
+        return ref
+    if len(hits) > 1:
+        cands = []
+        for cid in sorted(hits):
+            one = _sku_row(conn, cid)
+            cands.append(SkuCandidate(
+                id=cid, name=one.name,
+                brand=one.brand or "", model=one.model or "",
+            ))
+        return SkuRef(
+            name=raw.strip().title() or "Item", status="ambiguous",
+            candidates=cands,
+        )
+    return SkuRef(name=raw.strip().title() or "Item", status="unlisted")
 
 
 def learn_alias(kind: str, entity_id: str, text: str, conn=None) -> bool:
@@ -114,7 +175,7 @@ def learn_alias(kind: str, entity_id: str, text: str, conn=None) -> bool:
         " DO UPDATE SET source = 'learned'",   # an owner pick outranks seed
         (needle, kind, entity_id),
     )
-    return cur.rowcount > 0
+    return int(getattr(cur, "rowcount", 0) or 0) > 0
 
 
 def next_slug(conn, base: str, table: str = "parties") -> str:

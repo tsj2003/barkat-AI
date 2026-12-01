@@ -3,14 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bol · Junia</title>
+<meta name="theme-color" content="#a92a1f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<title>Barkat</title>
 <style>
   :root{
     --paper:#f6f0df; --paper2:#efe6cf; --ink:#1d1a15; --faint:#7a7264;
     --red:#a92a1f; --redink:#8f231a; --amber-bg:#f5e5b5; --amber-bd:#b5892a;
     --rule:rgba(169,42,31,.30);
   }
+  html{-webkit-text-size-adjust:100%}
   *{box-sizing:border-box}
+  button,a,.chip,.ghost,.stampbtn,.voidbtn,.holdbtn,.mkbtn{
+    touch-action:manipulation;
+  }
   body{
     margin:0; background:var(--paper); color:var(--ink);
     font-family:Georgia,'Times New Roman',serif; font-size:17px;
@@ -30,7 +37,36 @@
   .brand{font-size:30px; font-weight:bold; letter-spacing:.04em}
   .brand .sub{font-size:14px; color:var(--faint); letter-spacing:0; font-weight:normal}
   .head-right{font-size:14px; color:var(--faint)}
-  select{font:inherit; background:transparent; border:1px solid var(--faint); color:inherit}
+  select{
+    font:14px/1.3 Georgia,"Times New Roman",serif;
+    color:var(--ink);
+    background-color:var(--paper2);
+    border:1px solid #cfc4a8;
+    padding:4px 22px 4px 8px;
+    max-width:180px;
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%237a7264' stroke-width='1.5'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 8px center;
+    background-size:10px 6px;
+  }
+  #langchips{display:inline-flex; gap:0; vertical-align:middle; margin-right:6px}
+  .langchip{
+    font:13px/1 Georgia,"Times New Roman",serif; padding:3px 8px; min-height:28px;
+    border:1px solid #cfc4a8; background:var(--paper2); color:var(--ink); cursor:pointer;
+    margin:0;
+  }
+  .langchip + .langchip{border-left:none}
+  .langchip.on{border-color:var(--red); color:var(--red); font-weight:bold}
+  #u_role{max-width:132px; min-height:44px}
+  table.lines select{
+    max-width:72px; font-size:16px; min-height:36px;
+    padding:4px 18px 4px 4px; background-size:8px 5px;
+  }
+  table.lines td{vertical-align:top}
+  tr.lineextra td{padding-top:0; border-bottom:1px dotted #d8cdb0}
+  .billmeta{font-size:15px; color:var(--faint); gap:10px}
 
   .paper{
     background:var(--paper);
@@ -41,27 +77,100 @@
   }
   .hidden{display:none !important}
 
-  /* ---- input ---- */
+  /* ---- input / Bolie ---- */
   .inputcard{display:flex; gap:20px; align-items:center}
-  .holdbtn{
-    flex:0 0 130px; height:130px; border-radius:50%;
-    border:4px double var(--red); color:var(--red);
-    background:transparent; font:inherit; font-weight:bold; font-size:19px;
-    cursor:pointer; user-select:none; touch-action:none;
+  .holdwrap{
+    position:relative; flex:0 0 140px; width:140px; height:140px;
+    display:grid; place-items:center;
   }
-  .holdbtn small{display:block; font-size:11px; font-weight:normal; color:var(--faint)}
-  .holdbtn.rec{background:var(--red); color:var(--paper); animation:pulse 1s infinite}
-  @keyframes pulse{50%{opacity:.75}}
+  .holdring{
+    position:absolute; inset:0; border-radius:50%;
+    border:2px solid rgba(169,42,31,.28);
+    opacity:0; pointer-events:none;
+  }
+  .holdwrap.rec .holdring{opacity:1; animation:holdRipple 1.6s ease-out infinite}
+  .holdwrap.rec .holdring.r2{animation-delay:.35s}
+  .holdwrap.rec .holdring.r3{animation-delay:.7s}
+  @keyframes holdRipple{
+    0%{transform:scale(.72); opacity:.55}
+    100%{transform:scale(1.45); opacity:0}
+  }
+  .holdbtn{
+    position:relative; z-index:1;
+    width:130px; height:130px; border-radius:50%;
+    border:4px double var(--red); color:var(--red);
+    background:radial-gradient(circle at 35% 30%,
+      rgba(255,255,255,.55), transparent 55%), var(--paper);
+    font:inherit; font-weight:bold; font-size:19px;
+    cursor:pointer; user-select:none; touch-action:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; transition:transform .15s ease, box-shadow .15s ease, background .2s;
+  }
+  .holdbtn:hover{transform:scale(1.03)}
+  .holdbtn .holdlabel{letter-spacing:.02em; line-height:1}
+  .holdbtn small{display:block; font-size:11px; font-weight:normal; color:var(--faint);
+    max-width:100px; line-height:1.25}
+  .holdwaves{
+    display:none; align-items:flex-end; justify-content:center; gap:3px;
+    height:18px; margin:2px 0;
+  }
+  .holdwaves i{
+    display:block; width:3px; height:6px; border-radius:2px;
+    background:currentColor; transform-origin:center bottom;
+    animation:holdBar .55s ease-in-out infinite alternate;
+  }
+  .holdwaves i:nth-child(2){animation-delay:.08s}
+  .holdwaves i:nth-child(3){animation-delay:.16s}
+  .holdwaves i:nth-child(4){animation-delay:.24s}
+  .holdwaves i:nth-child(5){animation-delay:.32s}
+  @keyframes holdBar{
+    from{transform:scaleY(.45)}
+    to{transform:scaleY(calc(0.7 + var(--lvl, .4) * 1.4))}
+  }
+  .holdwrap.rec .holdbtn{
+    background:var(--red); color:var(--paper);
+    box-shadow:0 0 0 6px rgba(169,42,31,.12), 0 8px 22px rgba(169,42,31,.22);
+    animation:holdBreath 1.2s ease-in-out infinite;
+  }
+  .holdwrap.rec .holdbtn small{color:rgba(255,248,240,.85)}
+  .holdwrap.rec .holdwaves{display:flex}
+  @keyframes holdBreath{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.04)}
+  }
+  .livehear{
+    min-height:28px; margin-top:8px; padding:8px 12px;
+    border-left:3px solid transparent; color:var(--faint);
+    font-size:16px; line-height:1.35; transition:border-color .2s, background .2s;
+  }
+  .livehear.listening{
+    border-left-color:var(--red); background:rgba(169,42,31,.06);
+    color:var(--ink);
+  }
+  .livehear.listening .livehear-mark{
+    display:inline-block; width:8px; height:8px; border-radius:50%;
+    background:var(--red); margin-right:8px; vertical-align:middle;
+    animation:liveDot 1s ease-in-out infinite;
+  }
+  .livehear .livehear-mark{display:none}
+  .livehear .interim{color:var(--faint); font-style:italic}
+  .livehear .final{color:var(--ink); font-weight:600}
+  @keyframes liveDot{50%{opacity:.35; transform:scale(.85)}}
+  #hearing{min-height:0}
   textarea{
     flex:1; width:100%; min-height:96px; resize:vertical;
     font:inherit; font-size:20px; background:transparent; color:var(--ink);
     border:none; border-bottom:1px solid #cfc4a8; outline:none; padding:6px 2px;
   }
+  textarea.live-typing{
+    border-bottom-color:var(--red);
+    box-shadow:0 1px 0 rgba(169,42,31,.35);
+  }
   .ghost{
     font:inherit; font-size:16px; background:transparent; cursor:pointer;
-    border:1px solid var(--ink); padding:8px 18px; margin-top:6px;
+    border:1px solid var(--ink); padding:10px 18px; margin-top:6px; min-height:44px;
   }
-  #hearing{min-height:20px; color:var(--faint); font-style:italic; font-size:15px}
+  .coach{color:var(--faint); font-size:15px; margin:0 0 8px}
 
   /* ---- draft ---- */
   .draft-head{
@@ -91,8 +200,8 @@
 
   .chips{display:inline-flex; gap:8px}
   .chip{
-    font:inherit; font-size:15px; padding:5px 14px; cursor:pointer;
-    border:1px solid var(--faint); background:transparent; color:var(--ink);
+    font:inherit; font-size:16px; padding:10px 16px; cursor:pointer;
+    min-height:44px; border:1px solid var(--faint); background:transparent; color:var(--ink);
   }
   .chip.on{border-color:var(--red); color:var(--red); font-weight:bold;
            box-shadow:inset 0 0 0 1px var(--red)}
@@ -110,9 +219,10 @@
     font:inherit; font-size:17px; margin:3px 6px 3px 0; padding:5px 14px;
     cursor:pointer; border:1px solid var(--ink); background:transparent;
   }
-  .party-edit{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
-  .party-edit input{font:inherit; font-size:22px; background:transparent;
-    border:none; border-bottom:1px solid var(--ink); outline:none; color:var(--ink)}
+  .formrow input, .formrow select {max-width:100%}
+  #partyname{flex:1; min-width:180px; font:inherit; font-size:24px;
+    background:transparent; border:none; border-bottom:1px solid var(--ink);
+    outline:none; color:var(--ink); padding:2px 4px}
 
   .actions{display:flex; gap:26px; margin-top:18px; align-items:center}
   .stampbtn{
@@ -159,11 +269,25 @@
   .nav button{
     font:inherit; font-size:15px; cursor:pointer; background:transparent;
     border:none; border-bottom:2px solid transparent; color:var(--faint);
-    padding:6px 14px;
+    padding:10px 14px; min-height:44px;
   }
+  #navmore{display:inline-block; font-weight:bold}
+  /* Billing-first: secondary rooms only when Aur open (desktop + phone) */
+  .nav button.nav-extra{display:none}
+  .nav.open button.nav-extra{display:inline-block}
+  .nav button.nav-advanced{display:none}
+  .nav.open button.nav-advanced{display:inline-block}
   .nav button.on{color:var(--red); border-bottom-color:var(--red); font-weight:bold}
   .roomhead{font-size:13px; letter-spacing:.12em; color:var(--faint);
     border-bottom:1px solid #cfc4a8; padding-bottom:8px; margin-bottom:14px}
+  .firstrun{margin:0 0 14px; padding:12px 14px; border:1px dashed #cfc4a8;
+    background:rgba(255,255,255,.35)}
+  .firstrun .roomhead{margin-bottom:8px}
+  .firstrun .chip{margin:4px 6px 4px 0}
+  .firstrun .dismiss{margin-top:8px; font-size:14px}
+  #adslot{margin:12px 0; padding:10px 12px; border:1px dotted #cfc4a8;
+    color:var(--faint); font-size:14px; display:none}
+  #adslot.on{display:block}
   .aging{display:inline-flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px}
   .aging span{border:1px dotted var(--faint); padding:3px 10px; font-size:14px}
   .aging b{font-size:16px}
@@ -172,67 +296,287 @@
     font:inherit; font-size:17px; background:rgba(255,255,255,.45);
     border:1px solid #d8cdb0; padding:5px 8px; color:var(--ink)}
   .errline{color:var(--redink); font-style:italic; font-size:15px; min-height:18px}
-  .mkbtn{font:inherit; font-size:13px; padding:1px 8px; cursor:pointer;
-    border:1px solid var(--faint); background:transparent; color:var(--faint);
+  .mkbtn{font:inherit; font-size:15px; padding:8px 12px; cursor:pointer;
+    min-height:44px; border:1px solid var(--faint); background:transparent; color:var(--faint);
     vertical-align:middle; margin-left:8px}
   .mkbtn:hover{color:var(--red); border-color:var(--red)}
+  .hsnrow{display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap}
+  .hsnlbl{font-size:13px; color:var(--faint); letter-spacing:.04em}
+  .hsnin{width:92px; font:inherit; font-size:16px; padding:6px 8px;
+    background:rgba(255,255,255,.45); border:1px solid #d8cdb0; color:var(--ink);
+    min-height:44px}
+  select.hsnsel{
+    min-width:260px; max-width:min(480px, 96vw); width:auto;
+    font:inherit; font-size:16px; padding:8px 28px 8px 10px;
+    background:rgba(255,255,255,.85); border:1px solid #a89a78;
+    color:var(--ink); min-height:44px; border-radius:2px;
+    appearance:auto; -webkit-appearance:menulist;
+  }
+  .sncam{
+    font:inherit; font-size:15px; padding:8px 10px; cursor:pointer;
+    min-height:44px; border:1px solid var(--faint); background:transparent;
+    color:var(--faint); display:inline-flex; align-items:center; gap:4px;
+  }
+  .sncam:hover{color:var(--ink); border-color:var(--ink)}
+  .sncam input{display:none}
+  #typeform button.pulse{
+    animation: draftpulse .9s ease-in-out 3;
+    outline:2px solid var(--amber, #c9a227);
+  }
+  @keyframes draftpulse{
+    0%,100%{transform:scale(1)} 50%{transform:scale(1.04)}
+  }
+  table.lines input.namein, table.lines input.snin{
+    width:100%; min-width:140px; text-align:left;
+  }
+  .combo{position:relative; flex:1; min-width:140px}
+  .combo-list{
+    position:absolute; z-index:30; left:0; right:0; top:100%;
+    background:var(--paper2); border:1px solid #cfc4a8;
+    box-shadow:2px 4px 0 rgba(29,26,21,.08);
+    max-height:240px; overflow:auto; margin:2px 0 0; padding:4px 0;
+    list-style:none;
+  }
+  .combo-list li{margin:0; padding:0}
+  .combo-list button{
+    display:block; width:100%; text-align:left; font:inherit; font-size:16px;
+    padding:10px 12px; border:none; background:transparent; cursor:pointer;
+    min-height:44px; color:var(--ink);
+  }
+  .combo-list button:hover, .combo-list button.on{background:var(--amber-bg)}
+  .combo-list small{display:block; color:var(--faint); font-size:13px; font-weight:normal}
+  .padcombo{display:block; width:100%}
+  .padcombo .combo-list{font-size:16px}
+  .snrow{display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap}
+  .snchip{
+    font:inherit; font-size:14px; padding:6px 10px; cursor:pointer;
+    min-height:36px; border:1px solid var(--ink); background:transparent;
+  }
+  .snchip b{font-weight:normal; margin-left:6px; color:var(--faint)}
+  #picksuggest button{min-height:44px}
+  .delbtn{font:inherit; font-size:15px; padding:8px 12px; cursor:pointer;
+    min-height:44px; min-width:44px; border:1px solid var(--red); background:transparent;
+    color:var(--red); vertical-align:middle}
+
+  /* ---- the gate: login / signup ---- */
+  #authgate{
+    position:fixed; inset:0; z-index:60; background:var(--paper);
+    display:flex; align-items:flex-start; justify-content:center; padding:22px;
+    overflow-y:auto;
+  }
+  .authcard{max-width:420px; width:100%; margin:auto}
+  .authcard .brand{text-align:center; margin-bottom:4px}
+  .authline{text-align:center; color:var(--faint); font-style:italic; margin:0 0 16px}
+  #authgate input{
+    width:100%; font-size:19px; padding:12px 10px; margin-bottom:10px;
+    background:rgba(255,255,255,.5); border:1px solid #d8cdb0; color:var(--ink);
+  }
+  #authgate .filepick{
+    display:block; width:100%; margin:0 0 10px; padding:12px 10px;
+    border:1px dashed #cfc4a8; background:rgba(255,255,255,.35);
+    font:inherit; font-size:15px; color:var(--ink); cursor:pointer;
+    min-height:44px;
+  }
+  #authgate .filepick small{display:block; color:var(--faint); font-size:13px}
+  #authgate .filepick input{display:none; margin:0; padding:0; width:0; height:0}
+  #authgate .payhint{
+    text-align:left; color:var(--faint); font-size:13px; margin:4px 0 8px;
+  }
+  .wide{width:100%; margin-top:2px}
+  .swaplink{background:none; border:none; color:var(--red); cursor:pointer;
+    font:inherit; font-size:15px; width:100%; margin-top:12px;
+    text-decoration:underline}
+  .hint{text-align:center; color:var(--faint); font-size:13px; margin-top:14px}
+  .headout{background:none; border:none; color:var(--faint); cursor:pointer;
+    font:inherit; font-size:13px; text-decoration:underline; padding:0}
+
+  /* WhatsApp share — the bill's last mile in India */
+  .wabtn{border-color:#2e9e4f !important; color:#1c7c38 !important;
+         font-weight:bold}
 
   @media (max-width:700px){
-    body::before{display:none} main,header,footer{padding-left:24px}
-    .inputcard{flex-direction:column} .done{padding-left:24px} .seal{display:none}
+    body::before{display:none}
+    main,header,footer{padding-left:18px; padding-right:18px}
+    header{padding-top:14px}
+    .inputcard{flex-direction:column; gap:14px}
+    .holdwrap{width:176px; height:176px; flex:0 0 auto; margin:0 auto}
+    .holdbtn{width:156px; height:156px; font-size:24px}
+    .done{padding-left:24px} .seal{display:none}
+    /* thumb-reach tab bar */
+    .nav{position:fixed; left:0; right:0; bottom:0; z-index:40; margin:0;
+         padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+         background:var(--paper2); border-top:1px solid #cfc4a8;
+         overflow-x:auto; -webkit-overflow-scrolling:touch}
+    .nav button{flex:0 0 auto; padding:10px 16px; min-height:44px}
+    .nav button.nav-extra{display:none}
+    .nav.open button.nav-extra{display:inline-block}
+    .nav.open button.nav-advanced{display:inline-block}
+    #navmore{display:inline-block; font-weight:bold}
+    main{padding-bottom:130px}
+    footer{padding-bottom:140px}
+    .actions{flex-direction:column; gap:14px; align-items:stretch}
+    .stampbtn{width:100%; padding:22px; text-align:center}
+    .voidbtn{width:100%}
+    table.lines td{font-size:17px}
   }
 </style>
 </head>
 <body>
 
+<div id="authgate" class="hidden">
+  <section class="paper authcard">
+    <div class="brand">बरकत BARKAT</div>
+    <p class="authline">Barkat — Voice-first Business OS · bill banao, WhatsApp bhejo</p>
+    <form id="loginform">
+      <input id="li_phone" inputmode="numeric" autocomplete="tel" maxlength="10"
+             placeholder="mobile number (10 digit)">
+      <input id="li_pin" type="password" inputmode="numeric" maxlength="4"
+             placeholder="PIN (4 digit)">
+      <button class="ghost wide" type="submit">login karo</button>
+      <div class="errline" id="lierr"></div>
+      <button class="swaplink" type="button" id="tosignup">nayi dukaan? naya account banao</button>
+    </form>
+    <form id="signupform" class="hidden">
+      <input id="su_shop" placeholder="dukaan ka naam (jaise: Sharma Store)">
+      <p class="payhint" style="margin-top:0">dukaan type — optional, baad me bhi</p>
+      <div class="formrow" id="tradesel">
+        <button type="button" class="chip on" data-trade="general">सब General</button>
+        <button type="button" class="chip" data-trade="kirana">किराना Kirana</button>
+        <button type="button" class="chip" data-trade="electronics">इलेक्ट्रॉनिक्स Electronics</button>
+        <button type="button" class="chip" data-trade="medical">मेडिकल Medical</button>
+        <button type="button" class="chip" data-trade="plywood">प्लाईवुड Plywood</button>
+      </div>
+      <input id="su_owner" placeholder="apna naam (optional)">
+      <input id="su_address1" placeholder="dukaan ka pata (line 1)">
+      <div class="formrow">
+        <input id="su_city" placeholder="shehar" style="flex:1">
+        <input id="su_pincode" inputmode="numeric" maxlength="6"
+               placeholder="pincode" style="max-width:110px">
+        <select id="su_state" style="max-width:130px"></select>
+      </div>
+      <input id="su_phone" inputmode="numeric" autocomplete="tel" maxlength="10"
+             placeholder="mobile number (10 digit)">
+      <input id="su_email" type="email" placeholder="email (optional)">
+      <input id="su_gstin" maxlength="15" style="text-transform:uppercase"
+             placeholder="GSTIN (15 char) — bill par chapega">
+      <input id="su_pan" maxlength="10" style="text-transform:uppercase"
+             placeholder="PAN (10 char, optional)">
+      <label class="filepick">dukaan logo (optional)
+        <small>png/jpg · bill ke upar-right · 2MB tak</small>
+        <input type="file" id="su_logo" accept="image/png,image/jpeg">
+      </label>
+      <p class="payhint">payment — personal UPI ID chale, business account ho to QR ki photo. dono bhi rakh sakte ho.</p>
+      <input id="su_upi" placeholder="personal UPI ID (jaise 9811xxxxx@oksbi)">
+      <label class="filepick">business account — QR photo
+        <small>phone pe UPI QR kholo, photo lo · png/jpg · 2MB</small>
+        <input type="file" id="su_upiqr" accept="image/png,image/jpeg">
+      </label>
+      <input id="su_prefix" maxlength="8" style="text-transform:uppercase"
+             placeholder="bill prefix (jaise JTC)">
+      <input id="su_pin" type="password" inputmode="numeric" maxlength="4"
+             placeholder="naya PIN chuno (4 digit)">
+      <button class="ghost wide" type="submit">dukaan shuru karo</button>
+      <div class="errline" id="suerr"></div>
+      <p class="hint">kitab khuli milegi — apne saaman aur party
+        <b>Kitab</b> room me jodo. GSTIN baad me bhi chalega.</p>
+      <button class="swaplink" type="button" id="tologin">pehle se account hai? login</button>
+    </form>
+  </section>
+</div>
+
 <header>
-  <div class="brand">BOL <span class="sub">· Junia Trading Corporation · Delhi</span></div>
+  <div class="brand">BARKAT <span class="sub" id="shopline"></span></div>
   <div class="head-right">
-    mic
-    <select id="lang"><option value="hi-IN">हिन्दी</option><option value="en-IN">English</option></select>
+    <span class="langchips" id="langchips">
+      <button type="button" class="langchip on" data-lang="hn">Hn</button>
+      <button type="button" class="langchip" data-lang="hi">Hi</button>
+      <button type="button" class="langchip" data-lang="en">En</button>
+    </span>
     · <span id="datebox"></span>
+    · <button class="headout" id="logout">logout</button>
   </div>
 </header>
 
 <nav class="nav" id="nav">
-  <button data-room="pad" class="on">बोली Pad</button>
+  <button data-room="pad" class="on">बिल Bill</button>
+  <button data-room="bills">बिल्स Bills</button>
   <button data-room="khata">खाता Khata</button>
-  <button data-room="bills">बिल Bills</button>
-  <button data-room="dibiya">दिब्बीया Dibiya</button>
-  <button data-room="kitab">किताब Kitab</button>
-  <button data-room="shop">दुकान Shop</button>
-  <button data-room="gst">GST / CA</button>
+  <button type="button" id="navmore">और Aur</button>
+  <button data-room="stock" class="nav-extra">स्टॉक Stock</button>
+  <button data-room="kitab" class="nav-extra">सामान Items</button>
+  <button data-room="shop" class="nav-extra">दुकान Shop</button>
+  <button data-room="dibiya" class="nav-extra">दिब्बीया Dibiya</button>
+  <button data-room="books" class="nav-extra">हिसाब Books</button>
+  <button data-room="gst" class="nav-extra">GST / CA</button>
+  <button data-room="munim" class="nav-extra">मुनीम Help</button>
+  <button data-room="eway" class="nav-extra nav-advanced">e-Way</button>
+  <button data-room="einvoice" class="nav-extra nav-advanced">e-Invoice</button>
+  <button data-room="gsp" class="nav-extra nav-advanced">IRP / GSP</button>
 </nav>
 
 <main>
   <div id="room-pad">
+  <section id="firstrun" class="paper firstrun hidden">
+    <div class="roomhead">पहला बिल — 3 steps</div>
+    <p class="coach" style="margin:0 0 8px">Simple GST billing — pehle ye teen.</p>
+    <button type="button" class="chip" id="fr_shop">1 · Shop / UPI</button>
+    <button type="button" class="chip" id="fr_kitab">2 · Pehla saaman</button>
+    <button type="button" class="chip" id="fr_bill">3 · Bill banao → HAAN</button>
+    <div><button type="button" class="swaplink dismiss" id="firstrundismiss">baad me · hide</button></div>
+  </section>
   <section class="paper inputcard">
-    <button id="hold" class="holdbtn">बोलिए<small>dabae rakhein</small></button>
+    <div class="holdwrap" id="holdwrap">
+      <span class="holdring r1" aria-hidden="true"></span>
+      <span class="holdring r2" aria-hidden="true"></span>
+      <span class="holdring r3" aria-hidden="true"></span>
+      <button id="hold" class="holdbtn" type="button" aria-pressed="false">
+        <span class="holdlabel">बोलिए</span>
+        <span class="holdwaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <small>tap ya dabae rakhein</small>
+      </button>
+    </div>
     <div style="flex:1">
+      <p class="coach" id="padcoach">type ya bolo · draft dekho · HAAN = bill chapega.</p>
       <form id="typeform">
-        <textarea id="text" placeholder="Ramesh ko 40 bag 380 pe udhaar"></textarea><br>
+        <div class="combo padcombo">
+        <textarea id="text" placeholder="2 biscuit chala gaya  ·  ya  ramesh ko 1 bag 30 pe cash" autocomplete="off"></textarea>
+        <ul id="livesuggest" class="combo-list hidden" role="listbox"></ul>
+        </div>
+        <div class="livehear idle" id="livehear">
+          <span class="livehear-mark" aria-hidden="true"></span>
+          <span id="hearing"></span>
+        </div>
         <button class="ghost" type="submit">suno ➜ draft</button>
-        <span id="hearing"></span>
+        <input id="barin" inputmode="numeric" placeholder="barcode" style="width:140px;font:inherit;padding:6px 8px">
+        <label class="ghost" style="cursor:pointer;display:inline-block">📷 bill
+          <input type="file" id="billfile" accept="image/*" capture="environment" hidden>
+        </label>
+        <label class="ghost" style="cursor:pointer;display:inline-block">audio ↥
+          <input type="file" id="audiofile" accept="audio/*,.wav,.m4a,.mp3,.aac" hidden>
+        </label>
       </form>
     </div>
   </section>
 
   <section id="draft" class="paper hidden">
     <div class="draft-head">DRAFT — ABHI YE BILL NAHI HAI <span class="tag" id="extractor"></span></div>
+    <div class="hint" id="drafthint" data-i18n="hint">naam, saaman, qty, bhav theek karo. <b>HAAN = bill chapega. NAHI = ye kachra.</b></div>
     <div class="row">
       <span class="lbl">किस्म</span>
       <span class="val" id="kindlabel"></span>
     </div>
-    <div class="row">
-      <span class="lbl">पार्टी</span>
-      <span class="val big" id="partyname"></span>
-      <button class="pencil" id="partypencil" title="badlo">✎</button>
-      <span class="party-edit hidden" id="partyedit">
-        <input id="partyinput" size="18" placeholder="naam likho">
-        <span id="picksuggest"></span>
-        <button class="ghost" id="newparty">+ naya banao</button>
-        <button class="ghost" id="partycancel">cancel</button>
-      </span>
+    <div class="row hidden billmeta" id="billmeta"></div>
+    <div class="row" id="partyrow">
+      <span class="lbl" data-i18n="party">किसको / किससे</span>
+      <input id="partyname" data-i18n-ph="partyph" placeholder="kis ko? naam likho" autocomplete="off">
+      <span id="picksuggest"></span>
+      <button class="ghost" id="newparty">+ naya banao</button>
+      <span id="walkinhint" class="hint" style="flex-basis:100%;margin:0"></span>
+      <span id="recentparties" class="chips" style="flex-basis:100%"></span>
+    </div>
+    <div class="row hidden" id="stockfields">
+      <span class="lbl">स्टॉक</span>
+      <span class="val" id="stockmeta" style="font-size:19px"></span>
     </div>
     <div class="row hidden" id="amountbox">
       <span class="lbl">रकम ₹</span>
@@ -240,11 +584,20 @@
              style="font:inherit;font-size:24px;background:rgba(255,255,255,.45);border:1px solid #d8cdb0;padding:4px 8px;color:var(--ink)">
       <span style="color:var(--faint)">galti ho to yahan theek karo</span>
     </div>
-    <table class="lines"><thead><tr>
-      <th>SAMAN</th><th class="num">QTY</th><th class="num">BHAV ₹</th><th class="num">RAKAM ₹</th>
+    <table class="lines" id="linetable"><thead><tr>
+      <th data-i18n="saaman">SAMAN</th><th class="num" data-i18n="qty">QTY</th>
+        <th class="num" data-i18n="bhav">BHAV ₹</th>
+      <th class="num">CHHOOT ₹</th>
+      <th class="num">GST%</th>
+      <th class="num" data-i18n="rakam">RAKAM ₹</th>
+      <th></th>
     </tr></thead><tbody id="linebody"></tbody></table>
-    <div class="row">
-      <span class="lbl">भुगतान</span>
+    <div id="lineactions">
+    <button class="ghost" id="addline" data-i18n="addsaaman">+ saaman</button>
+    <span class="hint" style="margin-left:8px">S/N + HSN optional — photo se padho ya dropdown se chuno</span>
+    </div>
+    <div class="row" id="payrow">
+      <span class="lbl" data-i18n="pay">भुगतान</span>
       <span class="chips" id="paychips">
         <button class="chip" data-pay="cash">CASH</button>
         <button class="chip" data-pay="udhaar">UDHAAR</button>
@@ -252,16 +605,43 @@
       </span>
       <span style="color:var(--faint)" id="whenbox"></span>
     </div>
+    <div class="row hidden" id="partialrow">
+      <span class="lbl">abhi mila</span>
+      <span>₹<input id="paidin" inputmode="decimal" style="width:120px" placeholder="0"></span>
+      <span class="chips" id="paidchips">
+        <button class="chip" data-paidmode="cash">CASH</button>
+        <button class="chip" data-paidmode="bank">UPI / BANK</button>
+      </span>
+      <span class="hint" id="balancehint" style="margin-left:8px"></span>
+    </div>
+    <div class="row" id="gstbillrow">
+      <span class="lbl">बिल</span>
+      <span class="chips" id="gstbillchips">
+        <button class="chip" data-gstbill="1">GST bill</button>
+        <button class="chip" data-gstbill="0">bina GST</button>
+      </span>
+      <span style="color:var(--faint)">GST = tax invoice · bina GST = kachcha bill</span>
+    </div>
+    <div class="row" id="gstmoderow">
+      <span class="lbl">GST</span>
+      <span class="chips" id="gstmodechips">
+        <button class="chip" data-inc="1">andar se · default</button>
+        <button class="chip" data-inc="0">upar se jodo</button>
+      </span>
+    </div>
     <div class="row totals">
-      <span id="w-taxable">taxable ₹<span id="taxable"></span></span>
+      <span id="w-taxable">asli keemat ₹<span id="taxable"></span></span>
       <span id="w-gstsplit"><span id="gstsplit"></span></span>
       <span id="w-roundoff">round ₹<span id="roundoff"></span></span>
       <span class="kul"><small>KUL </small><span id="total"></span></span>
+      <div class="hint" id="sarkarline" style="flex-basis:100%;margin-top:2px">ye bill dukaan ka hai. sarkar ko GSTR CA file karega — Bol nahi bhejta.</div>
     </div>
+    <div class="hint" id="gstmodehint" style="margin-top:6px">jo bhav bola, wahi lena — CGST 9% + SGST 9% uske andar se.</div>
     <ul class="questions" id="questions"></ul>
     <div class="actions">
-      <button class="stampbtn" id="stamp">✔ HAAN · STAMP</button>
-      <button class="voidbtn" id="voidbtn">✘ NAHI</button>
+      <button class="stampbtn" id="stamp"><span data-i18n="haan">✔ HAAN · BILL CHAPO</span>
+        <small style="display:block;font-size:13px;font-weight:normal" data-i18n="haansmall">number + PDF + khata</small></button>
+      <button class="voidbtn" id="voidbtn" data-i18n="nahi">✘ NAHI · mat chapo</button>
     </div>
   </section>
 
@@ -271,6 +651,7 @@
     <div class="khatatext" id="khatatext"></div>
     <div>
       <a id="pdflink" target="_blank">PDF kholo ↗</a>
+      <button class="ghost wabtn" id="washare">WhatsApp par bhejo</button>
       <button class="ghost" id="nextbill">naya sauda</button>
     </div>
   </section>
@@ -281,11 +662,43 @@
     <span>cash: <b id="tcash">₹0</b></span>
     <span>udhaar: <b id="tudhaar">₹0</b></span>
     <span>bank: <b id="tbank">₹0</b></span>
-    <span id="earline" style="font-style:italic"></span>
+    <span id="monthpulse"></span>
   </div>
   <table><tbody id="tbills"></tbody></table>
   </footer>
   </div><!-- /room-pad -->
+
+  <div id="room-stock" class="hidden">
+    <section class="paper">
+      <div class="roomhead">स्टॉक STOCK — godown ka sach (lots, serial, moves)</div>
+      <div class="hint" id="lowstock"></div>
+      <div class="formrow">
+        <textarea id="pastetext" rows="3" style="flex:1;min-height:64px"
+          placeholder="supplier bill paste, ya carton text / serials (ek per line)&#10;TAX INVOICE&#10;Fortune Tel 10&#10;Anchor Switch 5"></textarea>
+      </div>
+      <div class="formrow">
+        <button class="ghost" id="pastego">paste ➜ stock draft</button>
+        <label class="ghost" style="cursor:pointer">📷 bill / carton
+          <input type="file" id="ocrfile" accept="image/*" capture="environment" style="display:none">
+        </label>
+        <span style="color:var(--faint)">ya bol: "2 biscuit chala gaya" · "Haier LED serial SN111 stock me daalo"</span>
+      </div>
+      <div class="errline" id="stockerr"></div>
+      <table class="lines"><thead><tr>
+        <th>SAMAN</th><th>BRAND</th><th>TRACK</th><th class="num">QTY</th>
+      </tr></thead><tbody id="stocklist"></tbody></table>
+    </section>
+    <section class="paper hidden" id="stockdetail">
+      <div class="roomhead"><span id="sdname"></span> · lots / serials / moves</div>
+      <div class="aging" id="sdlots"></div>
+      <div style="color:var(--faint);font-size:14px;margin:4px 0">serials in:</div>
+      <div class="aging" id="sdserials"></div>
+      <table class="lines"><thead><tr>
+        <th>TIME</th><th class="num">QTY</th><th>REASON</th><th>BATCH/SN</th>
+      </tr></thead><tbody id="sdmoves"></tbody></table>
+      <button class="ghost" id="sdclose">band karo</button>
+    </section>
+  </div>
 
   <div id="room-khata" class="hidden">
     <section class="paper">
@@ -299,17 +712,20 @@
     <section class="paper hidden" id="partydetail">
       <div class="roomhead"><span id="pdname"></span> · खाता बही — har lena-dena</div>
       <div class="aging" id="pdaging"></div>
+      <div class="formrow">
+        <button class="ghost wabtn" id="wahisaab">WhatsApp hisaab bhejo</button>
+        <button class="ghost" id="pdclose">band karo</button>
+      </div>
       <table class="lines"><thead><tr>
         <th>TARIKH</th><th>BILL</th><th>KISM</th>
         <th class="num">RAKAM</th><th class="num">BAKI</th>
       </tr></thead><tbody id="pdledger"></tbody></table>
-      <button class="ghost" id="pdclose">band karo</button>
     </section>
   </div>
 
   <div id="room-bills" class="hidden">
     <section class="paper">
-      <div class="roomhead">बिल BILLS — din ka register (void ka number kabhi wapas nahi aata)</div>
+      <div class="roomhead">बिल BILLS — jo HAAN ho chuka. reprint / WhatsApp yahin.</div>
       <div class="formrow">
         <label>तारीख</label><input type="date" id="billdate">
         <button class="ghost" id="billgo">dikhao</button>
@@ -343,26 +759,95 @@
 
   <div id="room-shop" class="hidden">
     <section class="paper">
-      <div class="roomhead">दुकान SHOP — ek Bol, ek sqlite, ek dukaan. Naam badlo, bill badla.</div>
-      <div class="formrow"><label>दुकान का नाम</label><input id="slegal" size="26"></div>
-      <div class="formrow"><label>शहर</label><input id="scity" size="14">
-        <label>राज्य (code)</label><select id="sstate"></select></div>
-      <div class="formrow"><label>GSTIN</label><input id="sgstin" size="16">
+      <div class="roomhead">दुकान SHOP — dukaan settings · bill paper yahan</div>
+      <div class="formrow"><label>दुकान का नाम</label><input id="slegal" size="26">
+        <label>किस्म (trade)</label>
+        <select id="strade">
+          <option value="general">सब General</option>
+          <option value="kirana">किराना Kirana</option>
+          <option value="electronics">इलेक्ट्रॉनिक्स Electronics</option>
+          <option value="medical">मेडिकल Medical</option>
+          <option value="plywood">प्लाईवुड Plywood</option>
+        </select></div>
+      <div class="formrow"><label>मालिक</label><input id="sowner" size="18">
+        <label>Trade naam</label><input id="stradename" size="14"></div>
+      <div class="formrow"><label>Pata</label><input id="saddr1" size="26"
+        placeholder="line 1"><input id="saddr2" size="20" placeholder="line 2"></div>
+      <div class="formrow"><label>Shehar</label><input id="scity" size="12">
+        <label>Pincode</label><input id="spincode" maxlength="6" size="6">
+        <label>राज्य</label><span id="sstatewrap"></span></div>
+      <div class="formrow"><label>Email</label><input id="semail" size="18">
+        <label>PAN</label><input id="span" maxlength="10" size="10"
+        style="text-transform:uppercase"></div>
+      <div class="formrow"><label>GSTIN</label><input id="sgstin" maxlength="15" size="16"
+        style="text-transform:uppercase">
         <label>फोन</label><input id="sphone" size="12"></div>
-      <div class="formrow"><label>बिल प्रीफिक्स</label><input id="sprefix" size="8" maxlength="8">
-        <button class="ghost" id="ssave">save karo</button>
-        <span id="smsg" style="color:var(--faint)"></span></div>
+      <div class="formrow"><label>Logo</label>
+        <label class="ghost" style="cursor:pointer">photo chuno
+          <input type="file" id="slogo" accept="image/png,image/jpeg" style="display:none">
+        </label><span id="slogomsg" style="color:var(--faint)">png/jpg · 2MB tak</span></div>
+      <div class="formrow"><label>UPI ID</label><input id="supi" size="18" placeholder="personal — naam@oksbi">
+        <label>बिल प्रीफिक्स</label><input id="sprefix" size="8" maxlength="8"></div>
+      <div class="formrow"><label>Business QR</label>
+        <label class="ghost" style="cursor:pointer">QR photo chuno
+          <input type="file" id="supiqr" accept="image/png,image/jpeg" style="display:none">
+        </label><span id="sqrmsg" style="color:var(--faint)">account pe VPA na ho to yahi</span></div>
+      <div class="roomhead">bill paper — free GST invoice templates</div>
+      <p class="hint" style="margin:0 0 6px">HAAN ke baad PDF isi format me. A4 = full tax invoice · Thermal 3" = 80mm printer.</p>
+      <div class="formrow"><label>Paper</label>
+        <select id="spaper">
+          <option value="a4_classic">A4 classic (TAX INVOICE)</option>
+          <option value="thermal_3inch">Thermal 3 inch</option>
+        </select></div>
+      <div class="formrow"><label>Bank naam</label><input id="sbank" size="16" placeholder="SBI / HDFC">
+        <label>A/C holder</label><input id="sbankacname" size="14"></div>
+      <div class="formrow"><label>A/C no</label><input id="sbankac" size="16">
+        <label>IFSC</label><input id="sbankifsc" size="12" style="text-transform:uppercase"></div>
+      <div class="formrow"><label>Terms</label>
+        <textarea id="sterms" rows="3" style="flex:1;min-width:200px;font:inherit"
+          placeholder="khali = Bol default terms. {city} {paper} ok."></textarea></div>
+      <div class="formrow"><label>GST default</label>
+        <span class="chips" id="staxchips">
+          <button type="button" class="chip" data-inc="1">andar se</button>
+          <button type="button" class="chip" data-inc="0">upar se jodo</button>
+        </span>
+        <span style="color:var(--faint)">andar se = jo bola wahi KUL (CGST 9+SGST 9 kat'te)</span></div>
+      <div class="formrow">
+        <button type="button" class="ghost" id="ssave">save karo</button>
+        <span id="smsg" style="color:var(--faint)">UPI ID ya business QR — bill par scan-karo</span></div>
+      <div class="roomhead">staff login — munim / salesman</div>
+      <p class="hint" id="splan">plan load…</p>
+      <p class="hint" id="srolehint" style="text-align:left;margin:0 0 8px">aap OWNER ho. doosre aadmi ko isi dukaan ka phone+PIN do: SALES = sirf bill, MUNIM = bill+khata, ADMIN = almost aap jaisa. invite ke baad wo apne phone se login kare.</p>
+      <div class="formrow">
+        <input id="u_phone" placeholder="10 digit mobile" maxlength="10">
+        <input id="u_pin" placeholder="PIN 4" maxlength="4">
+        <select id="u_role">
+          <option value="SALES" selected>SALES</option>
+          <option value="MUNIM">MUNIM</option>
+          <option value="INVENTORY">INVENTORY</option>
+          <option value="ACCOUNTANT">ACCOUNTANT</option>
+          <option value="VIEWER">VIEWER</option>
+          <option value="CA">CA</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
+        <button class="ghost" id="uinvite">invite</button>
+      </div>
+      <table class="lines"><thead><tr><th>PHONE</th><th>ROLE</th></tr></thead>
+        <tbody id="ulist"></tbody></table>
       <div class="errline" id="shoperr"></div>
     </section>
   </div>
 
   <div id="room-gst" class="hidden">
     <section class="paper">
-      <div class="roomhead">GST / CA — mahine ka register (sale + wapas). Hum file nahi karte, CA ko WhatsApp karo.</div>
+      <div class="roomhead">GST / CA — CA ko bhejne wala register. yahan bill nahi banta.</div>
       <div class="formrow">
         <label>महीना</label><input type="month" id="gstmonth">
         <button class="ghost" id="gstgo">dikhao</button>
-        <a id="gstcsv" href="#" download>CSV ↧</a>
+        <a class="ghost" id="gstcsv" href="#" download>CSV ↧</a>
+        <a class="ghost" id="caxml" href="#" download>Tally XML ↧ (CA import)</a>
+        <a class="ghost" id="capur" href="#" download>Purchase register ↧</a>
+        <a class="ghost" id="cahsn" href="#" download>HSN summary ↧</a>
         <button class="ghost" onclick="window.print()">print ↗</button>
       </div>
       <table class="lines"><thead><tr>
@@ -380,11 +865,12 @@
     <section class="paper">
       <div class="roomhead">किताब KITAB — party</div>
       <table class="lines"><thead><tr>
-        <th>PARTY</th><th>JAGAH</th><th class="num">KHATA ₹</th>
+        <th>PARTY</th><th>JAGAH</th><th class="num">OPENING ₹</th><th class="num">KHATA ₹</th>
       </tr></thead><tbody id="kitabparties"></tbody></table>
       <div class="formrow">
         <input id="newpname" placeholder="naya party naam">
         <input id="newpplace" placeholder="jagah" size="12">
+        <input id="newpopen" type="number" placeholder="opening ₹" size="8" step="0.01">
         <button class="ghost" id="newpartybtn">+ naya party</button>
         <span id="newpmsg" style="color:var(--faint)"></span>
       </div>
@@ -392,11 +878,22 @@
     <section class="paper">
       <div class="roomhead">SAAMAN — stock items (aliases se bolte hain)</div>
       <table class="lines"><thead><tr>
-        <th>ITEM</th><th>UNIT</th><th class="num">GST%</th>
-        <th class="num">LAST ₹</th><th class="num">STOCK</th><th>ALIASES</th>
+        <th>ITEM</th><th>BRAND</th><th>MODEL</th><th>TRACK</th><th>HSN</th><th>BARCODE</th>
+        <th>UNIT</th><th class="num">GST%</th>
+        <th class="num">LAST ₹</th><th class="num">STOCK</th><th class="num">MIN</th><th>ALIASES</th>
       </tr></thead><tbody id="kitabskus"></tbody></table>
       <div class="formrow">
         <input id="newsname" placeholder="naya saaman">
+        <input id="newsbrand" placeholder="brand" size="10">
+        <input id="newsmodel" placeholder="model no" size="10">
+        <select id="newstrack">
+          <option value="qty">gintee</option>
+          <option value="batch">batch</option>
+          <option value="serial">serial / IMEI</option>
+        </select>
+        <input id="newshsn" placeholder="HSN (optional)" size="8">
+        <input id="newsbar" placeholder="barcode" size="12">
+        <input id="newsreorder" type="number" placeholder="min qty" size="6" step="1">
         <input id="newsunit" placeholder="unit" size="7">
         <input id="newsrate" type="number" placeholder="bhav?" size="7" step="0.01">
         <button class="ghost" id="newskubtn">+ naya item</button>
@@ -405,11 +902,166 @@
       <div class="errline" id="kitaberr"></div>
     </section>
   </div>
+
+  <div id="room-books" class="hidden">
+    <section class="paper">
+      <div class="roomhead">हिसाब BOOKS — is mahine ka pulse. Tally nahi.</div>
+      <div id="adslot" aria-hidden="true"></div>
+      <div class="roomhead">आज ध्यान — aaj dhyan dene layak</div>
+      <p class="hint" style="margin:0 0 6px">report nahi — bol ne dukaan dekhi. tap = kyun?</p>
+      <div id="attfeed"></div>
+      <div id="bookspulse" class="buckets"></div>
+      <div class="roomhead">udhaar baaki</div>
+      <table class="lines"><thead><tr>
+        <th>PARTY</th><th class="num">LENA ₹</th><th>AGING</th>
+      </tr></thead><tbody id="booksoverdue"></tbody></table>
+      <div class="roomhead">kam stock</div>
+      <table class="lines"><thead><tr>
+        <th>SAMAN</th><th class="num">QTY</th><th class="num">MIN</th>
+      </tr></thead><tbody id="bookslow"></tbody></table>
+    </section>
+  </div>
+
+  <div id="room-eway" class="hidden">
+    <section class="paper">
+      <div class="roomhead">e-WAY — Government E-Way Bill nahi hai.</div>
+      <p class="hint">Portal/CA ke liye preparation slip. EWB number Bol nahi ghadta — portal se aaye to neeche chipkao.</p>
+      <div class="formrow">
+        <input id="ew_num" placeholder="bill number (JUNIA-2026-00001)">
+        <input id="ew_veh" placeholder="gaadi no (DL1AB1234)" style="text-transform:uppercase">
+        <input id="ew_tr" placeholder="transporter (optional)">
+      </div>
+      <div class="formrow">
+        <input id="ew_from" placeholder="from (city)">
+        <input id="ew_to" placeholder="to (city)">
+        <input id="ew_km" type="number" placeholder="km" size="6">
+        <button class="ghost" id="ewgo">slip banao</button>
+      </div>
+      <div class="formrow">
+        <input id="ew_imp" placeholder="EWB number (portal se)">
+        <input id="ew_impd" placeholder="EWB date (optional)" size="12">
+        <button class="ghost" id="ewimp">chipkao (import)</button>
+      </div>
+      <div id="ewmsg" class="hint"></div>
+    </section>
+  </div>
+
+  <div id="room-einvoice" class="hidden">
+    <section class="paper">
+      <div class="roomhead">e-INVOICE — IRP par register nahi hua.</div>
+      <p class="hint">Unsigned e-Invoice JSON — portal/CA par manually upload karein. IRN Bol nahi mangwata. Portal se aaye to import.</p>
+      <div class="formrow">
+        <input id="ei_num" placeholder="bill number">
+        <button class="ghost" id="eigo">JSON dikhao</button>
+        <a class="ghost hidden" id="eidl" download>JSON ↧</a>
+      </div>
+      <div class="formrow">
+        <input id="ei_irn" placeholder="IRN (portal/CA se)" style="flex:1">
+        <input id="ei_ack" placeholder="ack no" size="10">
+        <input id="ei_ackd" placeholder="ack date" size="10">
+        <button class="ghost" id="eiimp">IRN chipkao</button>
+      </div>
+      <pre id="eijson" style="white-space:pre-wrap;font-size:13px"></pre>
+    </section>
+  </div>
+
+  <div id="room-gsp" class="hidden">
+    <section class="paper">
+      <div class="roomhead">IRP / GSP — live IRN tab jab credentials hon. HAAN pehle.</div>
+      <p class="hint">Bol IRN nahi ghadta. Secret pad / localStorage me nahi. OTP store nahi. Empty config par bill phir bhi stamp hota hai.</p>
+      <div id="gspstatus" class="hint">status load…</div>
+      <div class="formrow">
+        <input id="gsp_gstin" placeholder="GSTIN (15)" maxlength="15" style="text-transform:uppercase">
+        <button class="ghost" id="gspgstin">GSTIN likho</button>
+      </div>
+      <div class="formrow">
+        <select id="gsp_kind">
+          <option value="irp_client_id">IRP client id</option>
+          <option value="irp_client_secret">IRP client secret</option>
+          <option value="irp_username">IRP username</option>
+          <option value="irp_password">IRP password</option>
+        </select>
+        <input id="gsp_secret" type="password" placeholder="secret (ek baar, phir nahi dikhega)" autocomplete="off">
+        <button class="ghost" id="gspsecret">vault me daalo</button>
+      </div>
+      <div class="formrow">
+        <button class="ghost" id="gspotp">OTP bhejo</button>
+        <input id="gsp_otp" type="password" placeholder="OTP (store nahi)" inputmode="numeric" autocomplete="one-time-code">
+        <button class="ghost" id="gspotpver">OTP verify</button>
+      </div>
+      <div class="formrow">
+        <button class="ghost" id="gspauth">IRP auth (READY tab Status=1)</button>
+        <input id="gsp_num" placeholder="bill number">
+        <button class="ghost" id="gspjob">IRN job</button>
+        <button class="ghost" id="gsprecon">UNKNOWN reconcile</button>
+      </div>
+      <div id="gspmsg" class="hint"></div>
+      <div class="roomhead">jobs</div>
+      <table class="lines"><thead><tr>
+        <th>BILL</th><th>TYPE</th><th>STATUS</th><th>ERROR</th>
+      </tr></thead><tbody id="gspjobs"></tbody></table>
+    </section>
+  </div>
+
+  <div id="room-munim" class="hidden">
+    <section class="paper">
+      <div class="roomhead">मुनीम — poochho. jawab kitab se. cloud ko paisa/khata nahi.</div>
+      <p class="hint" style="margin:0 0 8px">try: aaj kya dhyan? · kyun 1 · purchase draft · paisa kaise? · stock kaise?</p>
+      <div class="formrow" style="margin-bottom:8px">
+        <button class="ghost" type="button" id="munimatt">आज ध्यान · aaj dhyan</button>
+      </div>
+      <div id="munimlog" style="min-height:80px;margin-bottom:10px"></div>
+      <div class="formrow">
+        <input id="munimin" placeholder="sawaal: paisa kaise? stock kaise? SN? aaj cash?" style="flex:1">
+        <button class="ghost" id="munimgo">poochho</button>
+      </div>
+    </section>
+  </div>
 </main>
 
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+const I18N = {
+  hi: {party: "किसको / किससे", partyph: "kis ko? naam likho",
+       saaman: "SAAMAN", qty: "QTY", bhav: "BHAV ₹", rakam: "RAKAM ₹",
+       pay: "भुगतान", addsaaman: "+ saaman",
+       haan: "✔ HAAN · BILL CHAPO", haansmall: "number + PDF + khata",
+       nahi: "✘ NAHI · mat chapo",
+       hint: "naam, saaman, qty, bhav theek karo. HAAN = bill chapega. NAHI = ye kachra.",
+       drafthead: "DRAFT — ABHI YE BILL NAHI HAI"},
+  en: {party: "Party", partyph: "who? type the name",
+       saaman: "ITEM", qty: "QTY", bhav: "RATE ₹", rakam: "AMOUNT ₹",
+       pay: "PAYMENT", addsaaman: "+ item",
+       haan: "✔ HAAN · PRINT BILL", haansmall: "number + PDF + khata",
+       nahi: "✘ NO · discard",
+       hint: "not a bill yet. fix name, item, qty, rate. HAAN prints. NAHI trashes.",
+       drafthead: "DRAFT — NOT A BILL YET"},
+};
+function applyLang(lang) {
+  // select ki values hi-IN/en-IN hain — "en" se shuru ho to English
+  const d = I18N[(lang || "hi").startsWith("en") ? "en" : "hi"];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    if (d[el.dataset.i18n]) el.innerHTML = d[el.dataset.i18n];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    if (d[el.dataset.i18nPh]) el.placeholder = d[el.dataset.i18nPh];
+  });
+  const head = document.querySelector(".draft-head");
+  if (head) head.childNodes[0].textContent = d.drafthead + " ";
+  try { localStorage.setItem("bol_lang", lang); } catch (e) {}
+}
+function currentLang() {
+  const on = document.querySelector("#langchips .langchip.on");
+  return (on && on.dataset.lang) || "hn";
+}
+document.querySelectorAll("#langchips .langchip").forEach(b =>
+  b.onclick = () => {
+    document.querySelectorAll("#langchips .langchip")
+      .forEach(x => x.classList.toggle("on", x === b));
+    applyLang(b.dataset.lang);
+  });
+const localISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const fmt = p => {
   const neg = p < 0 ? "-" : "", n = Math.abs(Math.round(p / 100));
   let s = String(n), last3 = s.slice(-3), rest = s.slice(0, -3), parts = [];
@@ -420,18 +1072,135 @@ const fmt = p => {
 async function api(path, body, method) {
   const r = await fetch(path, {
     method: method || (body ? "POST" : "GET"),
-    headers: body ? {"Content-Type": "application/json"} : undefined,
+    headers: {
+      ...(body ? {"Content-Type": "application/json"} : {}),
+      ...(TOKEN ? {Authorization: "Bearer " + TOKEN} : {}),
+    },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+  if (r.status === 401 && TOKEN && !path.startsWith("/api/login")) {
+    TOKEN = ""; try{localStorage.removeItem("bol_token");}catch(e){}
+    showAuth();
+    throw new Error("phir se login karo");
+  }
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    const d = j.detail;
+    const msg = Array.isArray(d)
+      ? (d[0] && (d[0].msg || d[0].message)) || "galat data"
+      : (d || r.statusText);
+    throw new Error(msg);
+  }
   return r.json();
 }
+const pdfHref = u => u + "?token=" + encodeURIComponent(TOKEN);
 
-let draft = null, parties = [], sttMode = "browser";
+/* ---------- the gate ---------- */
+let TOKEN = "";
+try { TOKEN = localStorage.getItem("bol_token") || ""; } catch (e) {}
+function showAuth(){ $("authgate").classList.remove("hidden"); }
+function hideAuth(){ $("authgate").classList.add("hidden"); }
+function saveToken(t){ TOKEN = t; try{localStorage.setItem("bol_token", t);}catch(e){} }
+async function uploadShopFile(path, file) {
+  if (file.size > 2_000_000) throw new Error("photo 2MB se chhota rakho");
+  const r = await fetch(path, {method: "POST",
+    headers: {"Content-Type": file.type || "image/png",
+              Authorization: "Bearer " + TOKEN}, body: file});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || "upload fail");
+  return j;
+}
+$("tosignup").onclick = () => { $("loginform").classList.add("hidden"); $("signupform").classList.remove("hidden"); };
+$("tologin").onclick = () => { $("signupform").classList.add("hidden"); $("loginform").classList.remove("hidden"); };
+$("loginform").onsubmit = async e => {
+  e.preventDefault(); $("lierr").textContent = "";
+  try {
+    const r = await api("/api/login", {phone: $("li_phone").value.trim(),
+                                       pin: $("li_pin").value.trim()});
+    saveToken(r.token); location.reload();
+  } catch (err) { $("lierr").textContent = err.message; }
+};
+let SU_TRADE = "general";
+document.querySelectorAll("#tradesel .chip").forEach(b =>
+  b.onclick = () => {
+    SU_TRADE = b.dataset.trade;
+    document.querySelectorAll("#tradesel .chip")
+      .forEach(x => x.classList.toggle("on", x === b));
+  });
+$("signupform").onsubmit = async e => {
+  e.preventDefault(); $("suerr").textContent = "";
+  try {
+    const upi = $("su_upi").value.trim();
+    const qrFile = $("su_upiqr").files[0];
+    const logoFile = $("su_logo").files[0];
+    const upiOk = upi.includes("@") && upi.length >= 6;
+    if (upi && !upiOk) {
+      $("suerr").textContent = "UPI ID galat hai (jaise 9811xxxxx@oksbi)";
+      return;
+    }
+    if (!upiOk && !qrFile) {
+      $("suerr").textContent = "personal UPI ID ya business QR photo — ek daalo";
+      return;
+    }
+    const r = await api("/api/signup", {
+      shop_name: $("su_shop").value.trim(), owner_name: $("su_owner").value.trim(),
+      phone: $("su_phone").value.trim(), pin: $("su_pin").value.trim(),
+      trade: SU_TRADE,
+      address1: $("su_address1").value.trim(), city: $("su_city").value.trim(),
+      pincode: $("su_pincode").value.trim(), state_code: $("su_state").value,
+      email: $("su_email").value.trim(),
+      gstin: $("su_gstin").value.trim().toUpperCase(),
+      pan: $("su_pan").value.trim().toUpperCase(),
+      upi_id: upi,
+      has_upi_qr: !!qrFile,
+      invoice_prefix: $("su_prefix").value.trim().toUpperCase(),
+      tax_inclusive: true});
+    saveToken(r.token);
+    if (logoFile) await uploadShopFile("/api/shop/logo", logoFile);
+    if (qrFile) await uploadShopFile("/api/shop/upi-qr", qrFile);
+    location.reload();
+  } catch (err) { $("suerr").textContent = err.message; }
+};
+$("logout").onclick = () => {
+  saveToken(""); location.reload();
+};
+
+let draft = null, parties = [], catalog = [], HSN_OPTS = [], sttMode = "browser", ME = null, LASTSTAMP = null;
+/* API fail / purana server: dropdown khali na rahe — static table (hsn_gst.json) */
+const HSN_FALLBACK = [
+  {hsn:"0401", gst_rate:0, label:"UHT milk (Nil)"},
+  {hsn:"0405", gst_rate:5, label:"butter / ghee (5%)"},
+  {hsn:"1905", gst_rate:5, label:"biscuits / pastry (5%)"},
+  {hsn:"210690", gst_rate:5, label:"namkeen / bhujia (5%)"},
+  {hsn:"4820", gst_rate:0, label:"notebooks (Nil)"},
+  {hsn:"3004", gst_rate:5, label:"medicines (5%)"},
+  {hsn:"2523", gst_rate:18, label:"cement (18%)"},
+  {hsn:"3304", gst_rate:18, label:"cosmetics (18%)"},
+  {hsn:"3305", gst_rate:5, label:"personal care (5%)"},
+  {hsn:"4412", gst_rate:18, label:"plywood (18%)"},
+  {hsn:"7113", gst_rate:3, label:"jewellery (3%)"},
+  {hsn:"7318", gst_rate:18, label:"screws / bolts (18%)"},
+  {hsn:"8482", gst_rate:18, label:"bearings (18%)"},
+  {hsn:"8483", gst_rate:18, label:"gears / shafts (18%)"},
+  {hsn:"8415", gst_rate:18, label:"AC (18%)"},
+  {hsn:"8471", gst_rate:18, label:"computers (18%)"},
+  {hsn:"8507", gst_rate:18, label:"batteries (18%)"},
+  {hsn:"8517", gst_rate:18, label:"mobile (18%)"},
+  {hsn:"8528", gst_rate:18, label:"TV / monitor (18%)"},
+  {hsn:"8536", gst_rate:18, label:"switches (18%)"},
+  {hsn:"8544", gst_rate:18, label:"cables (18%)"},
+  {hsn:"9405", gst_rate:5, label:"LED bulb (5%)"},
+  {hsn:"8528", gst_rate:18, label:"standard / other (18%)"},
+];
+function ensureHsnOpts() {
+  if (!HSN_OPTS || !HSN_OPTS.length) HSN_OPTS = HSN_FALLBACK.slice();
+}
 const KIND_LABEL = {
   sale: "बिक्री Sale", return: "वापस Return", receipt: "पावती Receipt",
   payment: "भुगतान Payment", purchase: "खरीद Purchase",
   purchase_return: "खरीद-वापस Purchase Return", contra: "नकद-बैंक Contra",
+  stock_in: "स्टॉक IN — godown me aaya",
+  stock_adjust: "स्टॉक OUT — bina bill nikal",
 };
 const MONEY_KINDS = ["receipt", "payment", "contra"];
 
@@ -443,43 +1212,251 @@ function renderDraft(d) {
   $("kindlabel").textContent = KIND_LABEL[d.kind] || d.kind;
   $("extractor").textContent = d.extractor === "llm"
     ? "(rules + plug ne suna)" : "(dukan ke apne kaan se suna)";
-  $("partyname").textContent = d.kind === "contra"
-    ? "(koi party nahi — sirf drawer)" :
-    d.party.name + (d.party.place ? " · " + d.party.place : "");
+  // party: hamesha INPUT — ungli se theek hota hai, pencil nahi chahiye
+  $("partyname").value = d.kind === "contra" ? "" :
+    (d.party.status === "resolved" ? d.party.name : (d.party.raw || ""));
+  $("partyname").readOnly = d.kind === "contra";
+  // stock draft: party nahi — batch/expiry/serial dikhao
+  const isStock = d.kind === "stock_in" || d.kind === "stock_adjust";
+  const billBits = [];
+  if (d.party && d.party.gstin) billBits.push("GSTIN " + d.party.gstin);
+  if (d.source_bill_no) billBits.push("bill " + d.source_bill_no);
+  if (d.source_bill_date) billBits.push(d.source_bill_date);
+  $("billmeta").textContent = billBits.join(" · ");
+  $("billmeta").classList.toggle("hidden", billBits.length === 0);
+  const showParty = d.kind !== "contra" && (!isStock || (d.party && (d.party.raw || d.party.gstin)));
+  $("partyrow").classList.toggle("hidden", !showParty);
+  const needLedger = d.pay_mode === "udhaar"
+    || ["purchase", "purchase_return", "receipt", "payment"].includes(d.kind);
+  const walkin = !isStock && d.party.status === "unresolved" && !needLedger
+    && d.kind !== "contra";
+  $("walkinhint").textContent = walkin
+    ? "cash walk-in — bill par naam. Kitab/khata me rakhna ho to '+ naya banao'."
+    : (needLedger && d.party.status === "unresolved"
+       ? "udhaar/khata — pehle party chuno ya + naya banao"
+       : (isStock && (d.party && (d.party.raw || d.party.gstin))
+          ? "supplier bill ka upar wala — naam/GSTIN check karo"
+          : ""));
+  const rec = $("recentparties"); rec.innerHTML = "";
+  if (showParty && d.kind !== "contra") {
+    parties.slice(0, 6).forEach(p => {
+      const b = document.createElement("button");
+      b.className = "chip"; b.textContent = p.name;
+      b.onclick = () => patch({party_pick_id: p.id});
+      rec.appendChild(b);
+    });
+  }
+  $("stockfields").classList.toggle("hidden", !isStock);
+  if (isStock) {
+    const bits = [];
+    if (d.batch_code) bits.push("batch " + d.batch_code);
+    if (d.expiry) bits.push("expiry " + d.expiry);
+    if (d.serials && d.serials.length) bits.push("SN: " + d.serials.join(", "));
+    if (d.brand) bits.push("brand " + d.brand);
+    $("stockmeta").textContent = bits.join(" · ") || "(fields upar likho)";
+  }
   const isMoney = MONEY_KINDS.includes(d.kind);
   $("amountbox").classList.toggle("hidden", !isMoney);
+  const gstBill = d.gst_bill !== false;
+  $("payrow").classList.toggle("hidden", isStock);
+  $("gstbillrow").classList.toggle("hidden", isMoney || isStock || d.kind !== "sale");
+  $("gstmoderow").classList.toggle("hidden", isMoney || isStock || !gstBill);
+  $("gstmodehint").classList.toggle("hidden", isMoney || isStock || !gstBill);
   if (isMoney) $("amountin").value = (d.amount_paise / 100).toFixed(2);
   ["w-taxable", "w-gstsplit", "w-roundoff"].forEach(id =>
     $(id).classList.toggle("hidden", isMoney));
+  // har header ka field: SAAMAN naam-input, QTY, BHAV — RAKAM computed.
+  // zero lines kabhi nahi: khali row bhi thumb se bharti hai.
   $("linebody").innerHTML = "";
-  d.lines.forEach((ln, i) => {
+  const showRows = isMoney ? []
+    : (d.lines.length ? d.lines
+       : [{raw_name: "", qty: 1, rate: null, line_total_paise: 0,
+           sku: {status: "unlisted", name: ""}}]);
+  $("linetable").classList.toggle("hidden", isMoney);
+  const acts = $("lineactions");
+  if (acts) acts.classList.toggle("hidden", isMoney);
+  const canDel = d.lines.length > 0;
+  showRows.forEach((ln, i) => {
     const tr = document.createElement("tr");
-    const nm = ln.sku.status === "unlisted" ? ln.raw_name + " (?)" : ln.sku.name;
-    const mk = ln.sku.status === "unlisted"
+    const nm = ln.raw_name || (ln.sku && ln.sku.status !== "unlisted"
+      ? ln.sku.name : "");
+    const mk = ln.sku.status === "unlisted" && (ln.raw_name || "").trim()
       ? `<button class="mkbtn" data-mk="${i}">+ naya banao</button>` : "";
+    const hsn = (ln.sku && ln.sku.hsn) || "";
+    const gstCur = ln.sku && ln.sku.gst_rate != null ? Number(ln.sku.gst_rate) : null;
+    const serialTrack = (ln.sku && ln.sku.track === "serial")
+      || (isStock && (d.serials || []).length);
+    const snBits = (d.serials || []).map(c =>
+      `<button type="button" class="snchip" data-sn="${esc(c)}">${esc(c)}<b>×</b></button>`
+    ).join("");
+    const modelHint = ln.sku && (ln.sku.model || ln.sku.brand)
+      ? `<span class="hsnlbl">${esc([ln.sku.brand, ln.sku.model].filter(Boolean).join(" · "))}</span>`
+      : "";
     tr.innerHTML =
-      `<td class="itemname">${esc(nm)}${mk}</td>` +
-      `<td class="num"><input data-f="qty" value="${ln.qty}"></td>` +
-      `<td class="num"><input data-f="rate" value="${ln.rate ?? ""}" placeholder="?"></td>` +
-      `<td class="num">${fmt(ln.line_total_paise)}</td>`;
-    tr.querySelectorAll("input").forEach(inp =>
-      inp.addEventListener("change", () => lineEdit(i, inp.dataset.f, inp.value)));
-    tr.querySelectorAll("[data-mk]").forEach(b =>
-      b.onclick = () => patch({lines: [{index: +b.dataset.mk, make_item: true}]}));
+      `<td><div class="combo"><input class="namein" data-f="name" data-i="${i}" value="${esc(nm)}"` +
+      ` placeholder="saaman / model type karo" autocomplete="off">` +
+      `<ul class="combo-list hidden" data-list="sku" role="listbox"></ul></div></td>` +
+      `<td class="num"><input data-f="qty" data-i="${i}" value="${ln.qty || ""}"></td>` +
+      `<td class="num"><input data-f="rate" data-i="${i}" value="${ln.rate ?? ""}" placeholder="?"></td>` +
+      `<td class="num"><input data-f="discount" data-i="${i}" value="${ln.discount || ""}" placeholder="0"></td>` +
+      `<td class="num"><select data-f="gst" data-i="${i}">${gstOpts(ln.sku && ln.sku.gst_rate)}</select></td>` +
+      `<td class="num">${fmt(ln.line_total_paise)}</td>` +
+      (canDel
+        ? `<td><button type="button" class="delbtn" data-del="${i}">hatao</button></td>`
+        : `<td></td>`);
+    const extra = document.createElement("tr");
+    extra.className = "lineextra";
+    const snLabel = serialTrack ? "S/N" : "S/N (optional)";
+    const snPh = serialTrack ? "serial type karo" : "optional — type ya photo";
+    extra.innerHTML =
+      `<td colspan="7"><div class="hsnrow">` +
+      `<span class="hsnlbl">${snLabel}</span>` +
+      `<div class="combo"><input class="snin" data-i="${i}" placeholder="${snPh}" autocomplete="off">` +
+      `<ul class="combo-list hidden" data-list="sn" role="listbox"></ul></div>` +
+      `<label class="sncam" title="serial photo / upload">📷` +
+      `<input type="file" accept="image/*" capture="environment" data-snocr="${i}"></label>` +
+      snBits +
+      `<span class="hsnlbl">HSN</span>` +
+      `<select class="hsnsel" data-f="hsn" data-i="${i}">${hsnOpts(hsn, gstCur)}</select>` +
+      `${mk}${modelHint}</div></td>`;
+    tr.querySelectorAll("input:not(.snin):not(.namein), select").forEach(inp =>
+      inp.addEventListener("change", () =>
+        lineEdit(+inp.dataset.i, inp.dataset.f, inp.value)));
+    const namein = tr.querySelector(".namein");
+    if (namein) {
+      namein.addEventListener("change", () =>
+        lineEdit(+namein.dataset.i, "name", namein.value));
+      namein.addEventListener("input", () => skuCombo(namein));
+      namein.addEventListener("focus", () => skuCombo(namein));
+    }
+    const hsnSel = extra.querySelector("select.hsnsel");
+    if (hsnSel) {
+      hsnSel.addEventListener("change", async () => {
+        const opt = hsnSel.selectedOptions[0];
+        const body = {lines: [{index: +hsnSel.dataset.i, hsn: hsnSel.value}]};
+        if (opt && opt.dataset.gst !== undefined && opt.dataset.gst !== "") {
+          const g = parseFloat(opt.dataset.gst);
+          if (!isNaN(g)) body.lines[0].gst_rate = g;
+        }
+        try {
+          await patch(body);
+          try { catalog = await api("/api/skus"); } catch (err) {}
+        } catch (e) { alert(e.message); }
+      });
+    }
+    extra.querySelectorAll("input:not(.snin):not([data-snocr]), select:not(.hsnsel)").forEach(inp =>
+      inp.addEventListener("change", () =>
+        lineEdit(+inp.dataset.i, inp.dataset.f, inp.value)));
+    const snin = extra.querySelector(".snin") || tr.querySelector(".snin");
+    if (snin) {
+      const saveSn = () => {
+        const code = snin.value.trim();
+        if (!code) return;
+        snin.value = "";
+        addSerial(code, isStock && d.kind === "stock_in");
+      };
+      snin.addEventListener("input", () => snCombo(snin, ln.sku && ln.sku.id));
+      snin.addEventListener("focus", () => snCombo(snin, ln.sku && ln.sku.id));
+      snin.addEventListener("change", saveSn);
+      snin.addEventListener("blur", saveSn);
+      snin.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          saveSn();
+        }
+      });
+    }
+    extra.querySelectorAll("[data-snocr]").forEach(inp =>
+      inp.addEventListener("change", () => snOcrFromFile(inp)));
+    extra.querySelectorAll("[data-sn]").forEach(b =>
+      b.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        dropSerial(b.dataset.sn);
+      }));
+    extra.querySelectorAll("[data-mk]").forEach(b =>
+      b.addEventListener("pointerdown", async e => {
+        e.preventDefault();
+        try { await commitActive(); } catch (err) {}
+        await patch({lines: [{index: +b.dataset.mk, make_item: true}]});
+      }));
+    tr.querySelectorAll("[data-del]").forEach(b =>
+      b.addEventListener("pointerdown", async e => {
+        e.preventDefault();
+        try { await commitActive(); } catch (err) {}
+        try { await patch({lines: [{index: +b.dataset.del, drop: true}]}); }
+        catch (err) { alert(err.message); }
+      }));
     $("linebody").appendChild(tr);
+    $("linebody").appendChild(extra);
   });
   document.querySelectorAll("#paychips .chip").forEach(ch =>
     ch.classList.toggle("on", ch.dataset.pay === d.pay_mode));
+  // part payment: udhaar sale par "abhi mila" — baaki khaate par
+  const showPartial = d.kind === "sale" && d.pay_mode === "udhaar";
+  $("partialrow").classList.toggle("hidden", !showPartial);
+  if (showPartial) {
+    if (document.activeElement !== $("paidin"))
+      $("paidin").value = d.paid_paise ? (d.paid_paise / 100).toFixed(2) : "";
+    const drawer = d.paid_mode === "bank" ? "UPI/bank" : "cash";
+    document.querySelectorAll("#paidchips .chip").forEach(ch =>
+      ch.classList.toggle("on", ch.dataset.paidmode === (d.paid_mode || "cash")));
+    $("balancehint").textContent = d.paid_paise
+      ? "baaki khaate par " + fmt(d.balance_paise) + " · abhi " + drawer + " me"
+      : "pura khaate par — chaho to abhi kuch mila likho";
+  }
   $("whenbox").textContent = d.promised_when ? `(${d.promised_when})` : "";
-  $("taxable").textContent = fmt(d.totals.taxable_paise).slice(1);
   const t = d.totals;
-  $("gstsplit").textContent = t.cgst_paise || t.sgst_paise
-    ? `CGST ${fmt(t.cgst_paise)} + SGST ${fmt(t.sgmt_paise)}`
-    : `IGST ${fmt(t.igst_paise)}`;
-  $("roundoff").textContent = fmt(t.round_off_paise).slice(1);
-  $("total").textContent = fmt(t.grand_total_paise);
+  // GST break me PAISE zaroori — 127.12 + 11.44 + 11.44 = 150.00 dikhe,
+  // warna papa ji poochhega "127+11+11 = 149 kyu?"
+  const fmtp = p => { const neg = p < 0 ? "-" : "", n = Math.abs(p);
+    const r = Math.floor(n / 100), pa = String(n % 100).padStart(2, "0");
+    return neg + "₹" + r.toLocaleString("en-IN") + "." + pa; };
+  $("taxable").textContent = fmtp(t.taxable_paise).slice(1);
+  const inc = d.tax_inclusive !== false;
+  const how = inc ? "andar se" : "upar se";
+  const rates = [...new Set((d.lines || [])
+    .filter(l => l.rate != null && l.sku)
+    .map(l => Number(l.sku.gst_rate)))];
+  const one = rates.length === 1 ? rates[0] : null;
+  const half = one == null ? null
+    : (one / 2 === Math.floor(one / 2) ? String(one / 2) : String(one / 2));
+  if (t.cgst_paise || t.sgst_paise) {
+    $("gstsplit").textContent = half
+      ? `CGST ${half}% ${fmtp(t.cgst_paise)} + SGST ${half}% ${fmtp(t.sgst_paise)} (${how})`
+      : `CGST ${fmtp(t.cgst_paise)} + SGST ${fmtp(t.sgst_paise)} (${how})`;
+  } else {
+    $("gstsplit").textContent = one != null
+      ? `IGST ${one}% ${fmtp(t.igst_paise)} (${how})`
+      : `IGST ${fmtp(t.igst_paise)} (${how})`;
+  }
+  $("gstmodehint").textContent = inc
+    ? "jo bhav bola, wahi lena — CGST + SGST uske andar se (18% = 9+9)."
+    : "bhav ke UPAR GST judega — KUL usse zyada hoga.";
+  document.querySelectorAll("#gstmodechips .chip").forEach(ch =>
+    ch.classList.toggle("on", (+ch.dataset.inc === 1) === inc));
+  document.querySelectorAll("#gstbillchips .chip").forEach(ch =>
+    ch.classList.toggle("on", (+ch.dataset.gstbill === 1) === gstBill));
+  const sarkar = $("sarkarline");
+  if (sarkar) sarkar.textContent = !gstBill && d.kind === "sale"
+    ? "ye kachcha bill hai — GST tax invoice nahi. sarkar ko ye GSTR me nahi."
+    : "ye bill dukaan ka hai. sarkar ko GSTR CA file karega — Bol nahi bhejta.";
+  const haan = $("stamp").querySelector("[data-i18n='haan']");
+  const hsmall = $("stamp").querySelector("[data-i18n='haansmall']");
+  if (haan && hsmall) {
+    if (isStock) {
+      haan.textContent = "✔ HAAN · STOCK LIKHO";
+      hsmall.textContent = "godown update — koi GST bill nahi";
+    } else {
+      haan.textContent = "✔ HAAN · BILL CHAPO";
+      hsmall.textContent = "number + PDF + khata";
+    }
+  }
+  $("roundoff").textContent = fmtp(t.round_off_paise).slice(1);
+  $("total").textContent = fmtp(t.grand_total_paise);
   const q = $("questions"); q.innerHTML = "";
-  d.questions.forEach(text => { const li = document.createElement("li"); li.textContent = text; q.appendChild(li); });
+  d.questions.forEach(text => {
+    const li = document.createElement("li"); li.textContent = text; q.appendChild(li);
+  });
   // ambiguity candidates get one-tap resolution right under the question
   if (d.party.status === "ambiguous") {
     const box = document.createElement("li"), span = document.createElement("span");
@@ -491,12 +1468,420 @@ function renderDraft(d) {
     });
     box.appendChild(span); q.appendChild(box);
   }
+  (d.lines || []).forEach((ln, i) => {
+    if (ln.sku && ln.sku.status === "ambiguous" && (ln.sku.candidates || []).length) {
+      const box = document.createElement("li"), span = document.createElement("span");
+      box.textContent = "Kaunsa saaman? "; span.className = "candidates";
+      ln.sku.candidates.forEach(c => {
+        const b = document.createElement("button");
+        b.textContent = [c.brand, c.name, c.model].filter(Boolean).join(" · ") || c.name;
+        b.onclick = () => patch({lines: [{index: i, sku_pick_id: c.id}]});
+        span.appendChild(b);
+      });
+      box.appendChild(span); q.appendChild(box);
+    }
+  });
+  if ((d.questions || []).some(t => /phir bhi becho/i.test(t))) {
+    const box = document.createElement("li");
+    const b = document.createElement("button");
+    b.textContent = "phir bhi becho";
+    b.className = "mkbtn";
+    b.onclick = () => patch({allow_overdraw: true});
+    box.appendChild(b);
+    q.appendChild(box);
+  }
+  const needSn = (d.questions || []).some(t => /serial/i.test(t));
+  const serialSku = (d.lines || []).find(ln => ln.sku && ln.sku.track === "serial" && ln.sku.id);
+  if (needSn && serialSku) {
+    const box = document.createElement("li");
+    box.textContent = "stock me serial: ";
+    const span = document.createElement("span"); span.className = "candidates";
+    fillSerialChips(span, serialSku.sku.id);
+    box.appendChild(span); q.appendChild(box);
+  }
   $("stamp").disabled = d.questions.length > 0;
-  closePartyEdit();
 }
 function esc(s){ const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; }
 
+function closeCombos(except) {
+  document.querySelectorAll(".combo-list").forEach(ul => {
+    if (ul !== except) ul.classList.add("hidden");
+  });
+}
+document.addEventListener("pointerdown", e => {
+  if (!e.target.closest(".combo")) closeCombos();
+});
+
+function renderCombo(ul, rows) {
+  ul.innerHTML = "";
+  if (!rows.length) { ul.classList.add("hidden"); return; }
+  rows.forEach(row => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = esc(row.title) + (row.sub ? `<small>${esc(row.sub)}</small>` : "");
+    b.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      closeCombos();
+      row.pick();
+    });
+    li.appendChild(b); ul.appendChild(li);
+  });
+  ul.classList.remove("hidden");
+}
+
+function filterCatalog(q) {
+  const ql = (q || "").toLowerCase().trim();
+  if (ql.length < 1) return [];
+  return catalog.filter(s =>
+    (s.name || "").toLowerCase().includes(ql) ||
+    (s.brand || "").toLowerCase().includes(ql) ||
+    (s.model || "").toLowerCase().includes(ql) ||
+    (s.barcode || "").toLowerCase().includes(ql) ||
+    (s.aliases || []).some(a => String(a).toLowerCase().includes(ql))
+  ).slice(0, 8);
+}
+
+function skuRowSub(s) {
+  const bits = [s.brand, s.model, s.track === "serial" ? "serial" : "",
+    s.qty != null ? (`stock ${s.qty}`) : ""].filter(Boolean);
+  return bits.join(" · ");
+}
+
+let skuComboTimer = 0;
+function skuCombo(inp) {
+  clearTimeout(skuComboTimer);
+  skuComboTimer = setTimeout(async () => {
+    const q = inp.value.trim();
+    const ul = inp.parentElement.querySelector(".combo-list");
+    if (!ul) return;
+    closeCombos(ul);
+    const local = filterCatalog(q).map(s => ({
+      title: s.name,
+      sub: skuRowSub(s),
+      pick: () => lineEdit(+inp.dataset.i, "name", s.name),
+    }));
+    let remote = [];
+    if (q.length >= 2) {
+      try {
+        const r = await api(`/api/catalog/suggest?q=${encodeURIComponent(q)}`);
+        remote = (r.serials || []).map(s => ({
+          title: s.code,
+          sub: [s.sku_name, s.model, s.brand].filter(Boolean).join(" · "),
+          pick: async () => {
+            await lineEdit(+inp.dataset.i, "name", s.sku_name);
+            await addSerial(s.code, false);
+          },
+        }));
+      } catch (e) {}
+    }
+    const seen = new Set();
+    const rows = [];
+    [...local, ...remote].forEach(row => {
+      const k = row.title.toLowerCase();
+      if (seen.has(k)) return;
+      seen.add(k); rows.push(row);
+    });
+    renderCombo(ul, rows);
+  }, 120);
+}
+
+let snComboTimer = 0;
+function snCombo(inp, skuId) {
+  clearTimeout(snComboTimer);
+  snComboTimer = setTimeout(async () => {
+    const q = inp.value.trim();
+    const ul = inp.parentElement.querySelector(".combo-list");
+    if (!ul || !draft) return;
+    closeCombos(ul);
+    const adding = draft.kind === "stock_in";
+    let serials = [];
+    try {
+      const r = await api("/api/catalog/suggest?" +
+        new URLSearchParams({q, sku_id: skuId || "", limit: "12"}));
+      serials = r.serials || [];
+    } catch (e) {}
+    const have = new Set((draft.serials || []).map(c => c.toLowerCase()));
+    const rows = [];
+    if (!adding) {
+      serials.forEach(s => {
+        if (have.has(s.code.toLowerCase())) return;
+        rows.push({
+          title: s.code,
+          sub: [s.sku_name, s.model].filter(Boolean).join(" · ") || "stock me",
+          pick: () => addSerial(s.code, false),
+        });
+      });
+    } else {
+      serials.forEach(s => {
+        rows.push({
+          title: s.code + " — pehle se in",
+          sub: "duplicate nahi",
+          pick: () => alert("ye serial pehle se stock me hai"),
+        });
+      });
+      if (q.length >= 3 && !serials.some(s => s.code.toLowerCase() === q.toLowerCase())
+          && !have.has(q.toLowerCase())) {
+        rows.unshift({
+          title: "+ add " + q,
+          sub: "naya serial, HAAN ke baad stock me",
+          pick: () => addSerial(q, true),
+        });
+      }
+    }
+    renderCombo(ul, rows);
+  }, 120);
+}
+
+async function addSerial(code, isNew) {
+  if (!draft || !code) return;
+  const have = (draft.serials || []).map(s => s.toLowerCase());
+  if (have.includes(code.toLowerCase())) return;
+  const next = [...(draft.serials || []), code];
+  const body = {serials: next};
+  // qty = serial count SIRF serial-track maal pe — optional S/N pe qty mat todo
+  const i = (draft.lines || []).findIndex(ln => ln.sku && ln.sku.track === "serial");
+  if (i >= 0 && draft.kind !== "stock_adjust")
+    body.lines = [{index: i, qty: next.length}];
+  try { await patch(body); } catch (e) { alert(e.message); }
+}
+async function dropSerial(code) {
+  if (!draft) return;
+  const next = (draft.serials || []).filter(s => s.toLowerCase() !== String(code).toLowerCase());
+  const body = {serials: next};
+  const i = (draft.lines || []).findIndex(ln => ln.sku && ln.sku.track === "serial");
+  if (i >= 0 && draft.kind !== "stock_adjust")
+    body.lines = [{index: i, qty: Math.max(next.length, 1)}];
+  try { await patch(body); } catch (e) { alert(e.message); }
+}
+async function fillSerialChips(span, skuId) {
+  try {
+    const r = await api("/api/catalog/suggest?" +
+      new URLSearchParams({q: "", sku_id: skuId, limit: "20"}));
+    (r.serials || []).forEach(s => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s.code;
+      b.onclick = () => addSerial(s.code, false);
+      span.appendChild(b);
+    });
+    if (!(r.serials || []).length)
+      span.appendChild(document.createTextNode(" (khaali)"));
+  } catch (e) {}
+}
+
+function looksLikeSauda(t) {
+  const toks = (t || "").toLowerCase().split(/\s+/).filter(Boolean);
+  return toks.some(x =>
+    ["ko","pe","udhaar","cash","stock","chala","gaya","daalo","udhar"].includes(x));
+}
+
+let liveTimer = 0;
+function liveSuggest() {
+  clearTimeout(liveTimer);
+  const box = $("livesuggest");
+  if (!box) return;
+  liveTimer = setTimeout(async () => {
+    const q = $("text").value.trim();
+    if (q.length < 2 || looksLikeSauda(q)) { box.classList.add("hidden"); return; }
+    let r = {items: [], serials: [], brands: []};
+    try { r = await api(`/api/catalog/suggest?q=${encodeURIComponent(q)}`); }
+    catch (e) {
+      r.items = filterCatalog(q).map(s => ({
+        name: s.name, brand: s.brand, model: s.model, track: s.track, qty: s.qty,
+      }));
+    }
+    const rows = [];
+    // Brand rack pehle — sam → Samsung
+    (r.brands || []).forEach(b => {
+      rows.push({
+        title: b.name,
+        sub: (b.count ? (b.count + " items") : "brand") +
+          (b.samples && b.samples[0] ? " · " + b.samples[0] : ""),
+        pick: () => {
+          $("text").value = b.name + " ";
+          box.classList.add("hidden");
+          $("text").focus();
+          liveSuggest();
+        },
+      });
+    });
+    (r.items || []).forEach(s => rows.push({
+      title: s.name,
+      sub: skuRowSub(s),
+      pick: () => { $("text").value = s.name; box.classList.add("hidden"); $("text").focus(); },
+    }));
+    (r.serials || []).forEach(s => rows.push({
+      title: s.code,
+      sub: [s.sku_name, s.model, s.brand].filter(Boolean).join(" · "),
+      pick: () => {
+        $("text").value = `${s.sku_name} serial ${s.code}`;
+        box.classList.add("hidden");
+        $("text").focus();
+      },
+    }));
+    renderCombo(box, rows.slice(0, 12));
+  }, 140);
+}
+
 async function patch(body) { renderDraft(await api(`/api/drafts/${draft.draft_id}/edit`, body)); }
+
+/* blur→change→rerender click ko nigal leta hai — isliye har action button
+   pointerdown par chalta hai aur pehle adhura input commit karta hai */
+async function flushPendingSerials() {
+  if (!draft) return;
+  const isStock = draft.kind === "stock_in" || draft.kind === "stock_adjust";
+  const inputs = [...document.querySelectorAll(".snin")];
+  for (const snin of inputs) {
+    const code = (snin.value || "").trim();
+    if (!code) continue;
+    snin.value = "";
+    try {
+      await addSerial(code, isStock && draft.kind === "stock_in");
+    } catch (e) {}
+  }
+}
+
+/** HSN dropdown change async — HAAN se pehle DOM se draft me daalo (warna PDF pe —) */
+async function flushPendingHsn() {
+  if (!draft || !(draft.lines || []).length) return;
+  const updates = [];
+  document.querySelectorAll("select.hsnsel").forEach(sel => {
+    const i = +sel.dataset.i;
+    if (i < 0 || i >= draft.lines.length) return;
+    const hsn = (sel.value || "").trim();
+    const cur = ((draft.lines[i].sku || {}).hsn || "").trim();
+    if (hsn === cur) return;
+    const line = {index: i, hsn};
+    const opt = sel.selectedOptions[0];
+    if (hsn && opt && opt.dataset.gst !== undefined && opt.dataset.gst !== "") {
+      const g = parseFloat(opt.dataset.gst);
+      if (!isNaN(g)) line.gst_rate = g;
+    }
+    updates.push(line);
+  });
+  if (!updates.length) return;
+  try { await patch({lines: updates}); } catch (e) {}
+}
+
+async function flushPendingDraftFields() {
+  await flushPendingSerials();
+  await flushPendingHsn();
+}
+
+async function commitActive() {
+  const el = document.activeElement;
+  if (el && el.classList && el.classList.contains("snin")) {
+    const code = el.value.trim();
+    el.blur();
+    if (code) {
+      const isStock = draft && (draft.kind === "stock_in"
+        || draft.kind === "stock_adjust");
+      try {
+        await addSerial(code, isStock && draft.kind === "stock_in");
+      } catch (e) {}
+    }
+    await flushPendingDraftFields();
+    return;
+  }
+  if (el && el.classList && el.classList.contains("hsnsel")) {
+    const i = +(el.dataset.i || 0);
+    const hsn = (el.value || "").trim();
+    const opt = el.selectedOptions[0];
+    el.blur();
+    const line = {index: i, hsn};
+    if (hsn && opt && opt.dataset.gst !== undefined && opt.dataset.gst !== "") {
+      const g = parseFloat(opt.dataset.gst);
+      if (!isNaN(g)) line.gst_rate = g;
+    }
+    try { await patch({lines: [line]}); } catch (e) {}
+    await flushPendingDraftFields();
+    return;
+  }
+  if (!el || el === document.body) {
+    await flushPendingDraftFields();
+    return;
+  }
+  if (el.id === "partyname") {
+    const v = el.value.trim();
+    el.blur();
+    if (v && draft && v !== (draft.party.name || "")
+        && v !== (draft.party.raw || "")) {
+      try { await patch({party_raw: v}); } catch (e) {}
+    }
+    await flushPendingDraftFields();
+    return;
+  }
+  if (el.dataset && el.dataset.f) {
+    const i = +(el.dataset.i || 0), f = el.dataset.f, v = el.value;
+    el.blur();
+    try { await lineEdit(i, f, v); } catch (e) {}
+  }
+  await flushPendingDraftFields();
+}
+function arm(btn, fn) {
+  if (!btn) return;
+  btn.addEventListener("pointerdown", async e => {
+    e.preventDefault();
+    try { await commitActive(); } catch (err) {}
+    await fn();
+  });
+}
+
+arm($("addline"), async () => {
+  if (!draft) return;
+  try { await patch({lines: [{index: draft.lines.length, name: "", qty: 1}]}); }
+  catch (e) { alert(e.message); }
+});
+
+async function snOcrFromFile(inp) {
+  const file = inp.files && inp.files[0];
+  const lineIdx = +(inp.dataset.snocr || 0);
+  inp.value = "";
+  if (!file || !draft) return;
+  $("hearing").textContent = "(serial / carton padh raha hai…)";
+  try {
+    const r = await fetch("/api/ocr/read", {method: "POST",
+      headers: {"Content-Type": file.type || "image/png",
+                Authorization: "Bearer " + TOKEN}, body: file});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "OCR fail");
+    const codes = (j.serials && j.serials.length)
+      ? j.serials.map(c => String(c).trim()).filter(Boolean)
+      : ((j.serial || "").trim() ? [j.serial.trim()] : []);
+    const hsn = (j.hsn || "").trim();
+    if (!codes.length && !hsn) {
+      $("hearing").textContent = "";
+      alert("photo me S/N ya HSN nahi dikha — type karo, zabardasti nahi.");
+      return;
+    }
+    const have = new Set((draft.serials || []).map(c => c.toLowerCase()));
+    const next = [...(draft.serials || [])];
+    codes.forEach(c => {
+      if (!have.has(c.toLowerCase())) {
+        next.push(c);
+        have.add(c.toLowerCase());
+      }
+    });
+    const body = {};
+    if (next.length !== (draft.serials || []).length)
+      body.serials = next;
+    if (hsn) {
+      const line = {index: lineIdx, hsn};
+      const hit = HSN_OPTS.find(o => o.hsn === hsn);
+      if (hit) line.gst_rate = hit.gst_rate;
+      body.lines = [line];
+    }
+    if (Object.keys(body).length)
+      await patch(body);
+    $("hearing").textContent = codes.length
+      ? ("S/N " + codes.join(", ") + (hsn ? " · HSN " + hsn : "") + " — check karke HAAN.")
+      : ("HSN " + hsn + " — check karke HAAN.");
+  } catch (e) {
+    $("hearing").textContent = "";
+    alert(e.message);
+  }
+}
 
 $("amountin").addEventListener("change", async () => {
   const v = parseFloat($("amountin").value);
@@ -504,62 +1889,150 @@ $("amountin").addEventListener("change", async () => {
   try { await patch({amount: v}); } catch (e) { alert(e.message); }
 });
 
+function gstOpts(rate) {
+  const slabs = [0, 0.25, 1.5, 3, 5, 18, 40];
+  const cur = Number(rate);
+  const extra = slabs.includes(cur) || isNaN(cur) ? [] : [cur];
+  return [...slabs, ...extra].map(r =>
+    `<option value="${r}"${r === cur ? " selected" : ""}>${r}%</option>`
+  ).join("");
+}
+
+function hsnOpts(cur, gstCur) {
+  ensureHsnOpts();
+  const curS = (cur || "").trim();
+  const g = gstCur == null || isNaN(Number(gstCur)) ? null : Number(gstCur);
+  let html = `<option value="">HSN chuno — optional</option>`;
+  let matched = false;
+  HSN_OPTS.forEach((o) => {
+    const sameH = o.hsn === curS;
+    const sameG = g == null || Number(o.gst_rate) === g;
+    const sel = sameH && sameG && !matched;
+    if (sel) matched = true;
+    html += `<option value="${esc(o.hsn)}" data-gst="${o.gst_rate}"`
+      + `${sel ? " selected" : ""}>${esc(o.hsn)} · ${esc(o.label)}</option>`;
+  });
+  if (curS && !matched) {
+    html += `<option value="${esc(curS)}" selected>${esc(curS)} · custom</option>`;
+  }
+  return html;
+}
+
 async function lineEdit(i, field, value) {
   const body = {lines: [{index: i}]};
-  if (field === "qty") body.lines[0].qty = parseFloat(value) || 0;
+  if (field === "name") body.lines[0].name = value;
+  else if (field === "qty") body.lines[0].qty = parseFloat(value) || 0;
+  else if (field === "gst") body.lines[0].gst_rate = parseFloat(value);
+  else if (field === "hsn") body.lines[0].hsn = value.trim();
+  else if (field === "discount") body.lines[0].discount = parseFloat(value) || 0;
   else body.lines[0].rate = value === "" ? null : parseFloat(value);
   if (field === "rate" && value === "") return renderDraft(await api(`/api/drafts/${draft.draft_id}/edit`, {}));
-  try { await patch(body); } catch (e) { alert(e.message); }
+  try {
+    await patch(body);
+    try { catalog = await api("/api/skus"); } catch (err) {}
+  } catch (e) { alert(e.message); }
 }
 
 /* ---------- party edit ---------- */
-$("partypencil").onclick = () => {
-  $("partyedit").classList.remove("hidden");
-  $("partyinput").value = draft.party.status === "resolved" ? "" : (draft.party.raw || "");
-  suggest("");
-  $("partyinput").focus();
-};
-function closePartyEdit(){ $("partyedit").classList.add("hidden"); }
-$("partycancel").onclick = closePartyEdit;
-$("partyinput").oninput = e => suggest(e.target.value);
+$("partyname").oninput = e => suggest(e.target.value);
+$("partyname").addEventListener("change", async () => {
+  if (!draft || draft.kind === "contra") return;
+  const v = ($("partyname").value || "").trim();
+  if (!v) return;
+  if (v === (draft.party.name || "") || v === (draft.party.raw || "")) return;
+  try { await patch({party_raw: v}); } catch (e) { alert(e.message); }
+});
 function suggest(q) {
   const box = $("picksuggest"); box.innerHTML = "";
-  const ql = q.toLowerCase();
+  const ql = (q || "").toLowerCase();
   parties.filter(p => p.name.toLowerCase().includes(ql)).slice(0, 5).forEach(p => {
     const b = document.createElement("button"); b.className = "ghost";
     b.style.padding = "3px 10px"; b.textContent = p.name;
-    b.onclick = () => patch({party_raw: $("partyinput").value || p.name, party_pick_id: p.id});
+    b.onclick = () => patch({party_raw: $("partyname").value || p.name, party_pick_id: p.id});
     box.appendChild(b);
   });
 }
-$("newparty").onclick = async () => {
-  const name = $("partyinput").value.trim();
+arm($("newparty"), async () => {
+  const name = $("partyname").value.trim();
   if (!name) return alert("Naam likho pehle.");
-  try { await patch({party_raw: name, create_party: true}); } catch (e) { alert(e.message); }
-};
+  try {
+    await patch({party_raw: name, create_party: true});
+    try { parties = await api("/api/parties"); } catch (err) {}
+  } catch (e) { alert(e.message); }
+});
 
 /* ---------- pay / stamp / void ---------- */
 document.querySelectorAll("#paychips .chip").forEach(ch =>
   ch.onclick = () => patch({pay_mode: ch.dataset.pay}));
+document.querySelectorAll("#gstmodechips .chip").forEach(ch =>
+  ch.onclick = () => patch({tax_inclusive: +ch.dataset.inc === 1}));
+document.querySelectorAll("#gstbillchips .chip").forEach(ch =>
+  ch.onclick = () => patch({gst_bill: +ch.dataset.gstbill === 1}));
+$("paidin").onchange = () => {
+  if (!draft) return;
+  const v = parseFloat($("paidin").value);
+  patch({paid: isNaN(v) || v < 0 ? 0 : v}).catch(e => alert(e.message));
+};
+document.querySelectorAll("#paidchips .chip").forEach(ch =>
+  ch.onclick = () => patch({paid_mode: ch.dataset.paidmode}));
 
-$("stamp").onclick = async () => {
+arm($("stamp"), async () => {
   if (!draft) return;
   try {
+    // S/N + HSN dropdown — HAAN se pehle draft me (warna PDF pe —)
+    await flushPendingDraftFields();
+    // party naam input me hai lekin draft me nahi — pehle sync
+    const pr = ($("partyname").value || "").trim();
+    if (pr && draft.kind !== "contra"
+        && pr !== (draft.party.name || "")
+        && pr !== (draft.party.raw || "")) {
+      try { await patch({party_raw: pr}); } catch (err) {}
+    }
     const s = await api(`/api/drafts/${draft.draft_id}/stamp`, {});
+    LASTSTAMP = s;
     $("invnum").textContent = s.number;
     $("khatatext").textContent = s.khata ? s.khata.text : "";
-    $("pdflink").href = s.pdf_url;
+    $("pdflink").href = pdfHref(s.pdf_url);
+    $("pdflink").classList.toggle("hidden", !s.pdf_url);
+    $("washare").classList.toggle("hidden", !s.pdf_url);
     $("draft").classList.add("hidden");
     $("done").classList.remove("hidden");
+    markChecklistDone();
     refreshToday();
+    try { catalog = await api("/api/skus"); } catch (err) {}
   } catch (e) { alert(e.message); }
+});
+
+/* bill ka last mile: asli PDF seedha WhatsApp me. Token kabhi bahar
+   nahi jaata — file attach hoti hai, link nahi. */
+$("washare").onclick = async () => {
+  if (!LASTSTAMP) return;
+  const shopName = ME && ME.shop ? ME.shop.legal_name : "Barkat";
+  const text = `${shopName}\nBill ${LASTSTAMP.number}\nKul: ${fmt(LASTSTAMP.grand_total_paise)}`;
+  try {
+    const r = await fetch(LASTSTAMP.pdf_url,
+      {headers: {Authorization: "Bearer " + TOKEN}});
+    if (r.ok) {
+      const file = new File([await r.blob()], LASTSTAMP.number + ".pdf",
+                            {type: "application/pdf"});
+      if (navigator.canShare && navigator.canShare({files: [file]})) {
+        await navigator.share({files: [file], title: LASTSTAMP.number});
+        return;
+      }
+    }
+    if (navigator.share) {
+      await navigator.share({title: "Bill " + LASTSTAMP.number, text});
+      return;
+    }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
 };
 
-$("voidbtn").onclick = async () => {
+arm($("voidbtn"), async () => {
   if (!draft || !confirm("Ye sauda void karna hai?")) return;
   try { await api(`/api/drafts/${draft.draft_id}/void`, {}); } catch (e) {}
   draft = null; $("draft").classList.add("hidden"); $("text").value = "";
-};
+});
 
 $("nextbill").onclick = () => {
   draft = null;
@@ -569,61 +2042,309 @@ $("nextbill").onclick = () => {
 /* ---------- ear ---------- */
 $("typeform").onsubmit = async e => {
   e.preventDefault();
-  const text = $("text").value.trim();
+  const bar = $("barin").value.trim();
+  const text = $("text").value.trim() || bar;
   if (!text) return;
-  try { renderDraft(await api("/api/hear", {text})); }
+  try {
+    renderDraft(await api("/api/hear", {text}));
+    if (bar) $("barin").value = "";
+    $("livesuggest").classList.add("hidden");
+    const btn = $("typeform").querySelector('button[type="submit"]');
+    if (btn) { btn.textContent = "suno ➜ draft"; btn.classList.remove("pulse"); }
+    const coach = $("padcoach");
+    if (coach) {
+      coach.textContent = "type ya bolo · draft dekho · HAAN = bill chapega.";
+      coach.style.color = "";
+    }
+  }
   catch (err) { alert(err.message); }
 };
+$("text").addEventListener("input", liveSuggest);
+$("barin").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); $("typeform").requestSubmit(); }
+});
 
 let rec = null, mediaStream = null, recorder = null, chunks = [];
+let listening = false, toggleListen = false, holdArmed = false, holdFrom = 0;
+let heard = "";
+let liveRec = null;          // Sarvam/local pe live preview (browser SR)
+let liveFinal = "", liveInterim = "";
+let recTimer = null, recSecs = 0;
+
+function browserEar() {
+  return window.SpeechRecognition || window.webkitSpeechRecognition;
+}
+function micSecure() {
+  return window.isSecureContext
+    || ["localhost", "127.0.0.1"].includes(location.hostname);
+}
+function useWavEar() {
+  return sttMode === "sarvam" || sttMode === "local";
+}
+function earIdleHint() {
+  if (sttMode === "sarvam") return "Saaras · Hindi / Hinglish";
+  if (sttMode === "local") return "Bol-kaan · phone par";
+  return "tap ya dabae rakhein";
+}
+function holdCaption(on) {
+  const sm = $("hold").querySelector("small");
+  if (sm) sm.textContent = on
+    ? (recSecs > 0 ? "sun raha · " + recSecs + "s" : "sun raha hoon…")
+    : earIdleHint();
+  $("hold").setAttribute("aria-pressed", on ? "true" : "false");
+}
+function setRecUi(on) {
+  const wrap = $("holdwrap");
+  if (wrap) wrap.classList.toggle("rec", !!on);
+  $("hold").classList.toggle("rec", !!on);
+  const lh = $("livehear");
+  if (lh) lh.classList.toggle("listening", !!on);
+  $("text").classList.toggle("live-typing", !!on);
+  holdCaption(on);
+  if (on) {
+    recSecs = 0;
+    if (recTimer) clearInterval(recTimer);
+    recTimer = setInterval(() => {
+      recSecs += 1;
+      holdCaption(true);
+    }, 1000);
+  } else {
+    if (recTimer) { clearInterval(recTimer); recTimer = null; }
+    recSecs = 0;
+    if (wrap) wrap.style.setProperty("--lvl", "0.4");
+  }
+}
+function paintLive(finalPart, interimPart) {
+  const h = $("hearing");
+  if (!h) return;
+  const f = (finalPart || "").trim();
+  const im = (interimPart || "").trim();
+  if (!f && !im) {
+    h.innerHTML = listening
+      ? `<span class="interim">bolte raho — yahan likha aayega…</span>`
+      : "";
+    return;
+  }
+  h.innerHTML =
+    (f ? `<span class="final">${esc(f)}</span>` : "") +
+    (im ? ` <span class="interim">${esc(im)}</span>` : "");
+  const shown = (f + (im ? " " + im : "")).trim();
+  if (shown) {
+    $("text").value = shown;
+    heard = shown;
+  }
+}
+function setMicLevel(rms) {
+  const wrap = $("holdwrap");
+  if (!wrap) return;
+  const lvl = Math.max(0.2, Math.min(1, rms * 4));
+  wrap.style.setProperty("--lvl", String(lvl));
+}
+
 function holdStart() {
-  if (!rec && sttMode === "browser") return;
-  $("hold").classList.add("rec");
-  if (sttMode === "sarvam") startWav(); else startBrowser();
+  if (listening && toggleListen) {         // dusri tap = band
+    holdArmed = false;
+    toggleListen = false;
+    stopEar();
+    return;
+  }
+  if (!micSecure()) {
+    paintStatus("mic ke liye HTTPS chahiye — https link se kholo, ya abhi type karo");
+    return;
+  }
+  if (!useWavEar() && !browserEar()) {
+    paintStatus("is browser me live mic nahi — Chrome kholo, audio ↥ do, ya type karo");
+    return;
+  }
+  holdArmed = true;
+  holdFrom = Date.now();
+  heard = "";
+  liveFinal = "";
+  liveInterim = "";
+  startEar();
 }
 function holdEnd() {
-  $("hold").classList.remove("rec");
-  if (sttMode === "sarvam") stopWav(); else if (rec) rec.stop();
+  if (!holdArmed) return;
+  holdArmed = false;
+  if (listening && (Date.now() - holdFrom) < 350) {
+    toggleListen = true;                   // tap: sunte raho
+    if (!heard)
+      paintLive("", "sun raha hoon — phir dabao to band");
+    return;
+  }
+  stopEar();
 }
 $("hold").addEventListener("pointerdown", e => { e.preventDefault(); holdStart(); });
-["pointerup","pointerleave","pointercancel"].forEach(ev =>
+["pointerup", "pointercancel"].forEach(ev =>
   $("hold").addEventListener(ev, holdEnd));
 
-function startBrowser() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { $("hearing").textContent = "is browser me mic nahi hai — type karo"; return; }
-  rec = new SR(); rec.lang = $("lang").value; rec.interimResults = true;
-  rec.onresult = ev => {
-    let s = ""; for (const res of ev.results) s += res[0].transcript;
-    $("hearing").textContent = s;
-  };
-  rec.onerror = () => { $("hearing").textContent = "mic sharma gaya — type kar lo"; };
-  rec.onend = async () => {
-    const said = $("hearing").textContent.trim(); rec = null;
-    if (said) { $("text").value = said; $("typeform").requestSubmit(); }
-  };
-  rec.start();
+function paintStatus(msg) {
+  const h = $("hearing");
+  if (h) h.textContent = msg || "";
+  const lh = $("livehear");
+  if (lh && msg) lh.classList.add("listening");
 }
 
-/* optional Sarvam path: hold records 16k mono WAV, server forwards */
+function startEar() {
+  listening = true;
+  setRecUi(true);
+  paintLive("", "bolte raho — yahan likha aayega…");
+  if (useWavEar() || !browserEar()) startWav();
+  else startBrowser();
+}
+function stopEar() {
+  listening = false;
+  toggleListen = false;
+  setRecUi(false);
+  stopLivePreview();
+  if (useWavEar() || (mediaStream && !rec)) stopWav();
+  else if (rec) { try { rec.stop(); } catch (e) { rec = null; finishHeard(); } }
+}
+
+function finishHeard() {
+  const said = (heard || "").trim();
+  heard = "";
+  liveFinal = "";
+  liveInterim = "";
+  // STT pe auto-parse mat — pehle text check/edit, phir "suno ➜ draft"
+  if (said) readyTranscript(said);
+  else paintStatus("");
+}
+
+function readyTranscript(said) {
+  $("text").value = said;
+  paintLive(said, "");
+  paintStatus("suna — text theek karo, phir suno ➜ draft");
+  const coach = $("padcoach");
+  if (coach) {
+    coach.textContent = "suna likh diya · galat ho to edit · phir suno ➜ draft";
+    coach.style.color = "var(--ink, #1a1a1a)";
+  }
+  const btn = $("typeform") && $("typeform").querySelector('button[type="submit"]');
+  if (btn) {
+    btn.textContent = "check ➜ draft";
+    btn.classList.add("pulse");
+  }
+  try { $("text").focus(); $("text").setSelectionRange(said.length, said.length); }
+  catch (e) {}
+}
+
+function wireSpeechResult(ev, {previewOnly} = {}) {
+  let allFinal = "", allIm = "";
+  for (let i = 0; i < ev.results.length; i++) {
+    const t = ev.results[i][0].transcript;
+    if (ev.results[i].isFinal) allFinal += t;
+    else allIm += t;
+  }
+  if (previewOnly) {
+    liveFinal = allFinal;
+    liveInterim = allIm;
+    paintLive(allFinal, allIm);
+    return;
+  }
+  heard = (allFinal + allIm).trim();
+  paintLive(allFinal, allIm);
+}
+
+function startBrowser() {
+  const SR = browserEar();
+  if (!SR) { startWav(); return; }
+  rec = new SR();
+  rec.lang = currentLang().startsWith("en") ? "en-IN" : "hi-IN";
+  rec.interimResults = true;
+  rec.continuous = true;
+  rec.maxAlternatives = 1;
+  rec.onresult = ev => wireSpeechResult(ev, {previewOnly: false});
+  rec.onerror = e => {
+    paintStatus(
+      e.error === "not-allowed"
+        ? "mic ki permission nahi mili — browser me Allow dabao (System Settings → Microphone bhi)"
+        : e.error === "network"
+          ? "browser ka mic Google se baat nahi kar paya — net check karo, ya type karo"
+          : e.error === "no-speech"
+            ? "kuch suna nahi — Boliye dabao, bolo, phir dabao"
+            : "mic sharma gaya — type kar lo");
+  };
+  rec.onend = () => {
+    rec = null;
+    if (listening && toggleListen) { startBrowser(); return; }
+    listening = false;
+    setRecUi(false);
+    finishHeard();
+  };
+  try { rec.start(); }
+  catch (e) { rec = null; listening = false; setRecUi(false);
+    paintStatus("mic shuru nahi hua — dobara dabao ya type karo"); }
+}
+
+function startLivePreview() {
+  stopLivePreview();
+  const SR = browserEar();
+  if (!SR) return;
+  try {
+    liveRec = new SR();
+    liveRec.lang = currentLang().startsWith("en") ? "en-IN" : "hi-IN";
+    liveRec.interimResults = true;
+    liveRec.continuous = true;
+    liveRec.onresult = ev => wireSpeechResult(ev, {previewOnly: true});
+    liveRec.onerror = () => {};
+    liveRec.onend = () => {
+      if (listening && toggleListen && useWavEar()) {
+        try { liveRec.start(); } catch (e) {}
+      }
+    };
+    liveRec.start();
+  } catch (e) { liveRec = null; }
+}
+function stopLivePreview() {
+  if (!liveRec) return;
+  try { liveRec.onend = null; liveRec.abort(); } catch (e) {}
+  liveRec = null;
+}
+
+/* Sarvam / Bol-kaan: hold records 16k mono WAV, server transcribe.
+   Parallel browser SR = haath-o-haath likhai (preview); final Saaras/local se. */
 let ac = null, node = null, buf = [];
 function startWav() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    paintStatus("mic nahi mila — type karo");
+    listening = false; setRecUi(false);
+    return;
+  }
+  startLivePreview();
   navigator.mediaDevices.getUserMedia({audio:{channelCount:1}}).then(stream => {
     mediaStream = stream; buf = [];
     ac = new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
     node = ac.createScriptProcessor(4096, 1, 1);
-    node.onaudioprocess = e => buf.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+    node.onaudioprocess = e => {
+      const ch = e.inputBuffer.getChannelData(0);
+      buf.push(new Float32Array(ch));
+      let sum = 0;
+      for (let i = 0; i < ch.length; i += 8) sum += ch[i] * ch[i];
+      setMicLevel(Math.sqrt(sum / (ch.length / 8)));
+    };
     ac.createGain().connect(ac.destination);
     node.connect(ac.destination); ac.createMediaStreamSource(stream).connect(node);
-  }).catch(() => { $("hearing").textContent = "mic nahi mila"; });
+  }).catch(() => {
+    paintStatus("mic ki permission nahi mili — Allow dabao, ya System Settings → Microphone");
+    listening = false; setRecUi(false); stopLivePreview();
+  });
 }
 async function stopWav() {
   try {
-    if (node) node.disconnect(); if (mediaStream) mediaStream.getTracks().forEach(t=>t.stop());
+    stopLivePreview();
+    if (node) node.disconnect();
+    if (mediaStream) mediaStream.getTracks().forEach(t=>t.stop());
+    mediaStream = null; node = null;
     const len = buf.reduce((a,b)=>a+b.length,0), pcm = new Int16Array(len);
     let o = 0; buf.forEach(b => { for (let i=0;i<b.length;i++){ const v=Math.max(-1,Math.min(1,b[i])); pcm[o++]=v<0?v*0x8000:v*0x7fff; }});
     buf = [];
-    if (!len) return;
+    if (!len) {
+      paintStatus("awaaz nahi mili — phir se bolo");
+      return;
+    }
+    paintStatus(sttMode === "sarvam"
+      ? "Saaras sun raha hai…" : "Bol-kaan soch raha hai…");
     const wav = new ArrayBuffer(44 + pcm.length*2), dv = new DataView(wav);
     const ws = (o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
     ws(0,"RIFF"); dv.setUint32(4,36+pcm.length*2,true); ws(8,"WAVEfmt ");
@@ -631,13 +2352,36 @@ async function stopWav() {
     dv.setUint32(24,16000,true); dv.setUint32(28,32000,true); dv.setUint16(32,2,true);
     dv.setUint16(34,16,true); ws(36,"data"); dv.setUint32(40,pcm.length*2,true);
     new Int16Array(wav,44).set(pcm);
-    const r = await fetch("/api/transcribe",{method:"POST",
-      headers:{"Content-Type":"audio/wav"}, body:new Blob([wav],{type:"audio/wav"})});
-    const j = await r.json();
-    if (j.text) { $("text").value = j.text; $("typeform").requestSubmit(); }
-    else $("hearing").textContent = j.detail || "sunai nahi diya";
-  } catch (e) { $("hearing").textContent = "sunai nahi diya"; }
+    await sendAudio(new Blob([wav], {type:"audio/wav"}), "boliye.wav");
+  } catch (e) { paintStatus("sunai nahi diya"); }
 }
+
+async function sendAudio(blob, filename) {
+  paintStatus("audio padh raha hoon…");
+  const r = await fetch("/api/transcribe", {
+    method: "POST",
+    headers: {
+      "Content-Type": blob.type || "application/octet-stream",
+      ...(TOKEN ? {Authorization: "Bearer " + TOKEN} : {}),
+    },
+    body: blob,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (r.ok && j.text) {
+    readyTranscript(j.text);
+    return;
+  }
+  paintStatus((j.detail || "audio nahi pada")
+    + " — Chrome me Boliye dabao, ya type karo");
+}
+
+$("audiofile").onchange = async () => {
+  const f = $("audiofile").files && $("audiofile").files[0];
+  $("audiofile").value = "";
+  if (!f) return;
+  try { await sendAudio(f, f.name); }
+  catch (e) { paintStatus("audio nahi pada — type karo"); }
+};
 
 /* ---------- today strip ---------- */
 async function refreshToday() {
@@ -650,11 +2394,15 @@ async function refreshToday() {
     $("tbills").innerHTML = t.bills.map(b =>
       `<tr><td>${b.number}</td><td>${esc(b.party)}${b.kind==="return"?" (wapas)":""}</td>` +
       `<td>${b.pay_mode}</td><td class="num">${fmt(b.grand_total_paise)}</td></tr>`).join("");
+    const m = await api("/api/month");
+    $("monthpulse").textContent =
+      `is mahine becha ${fmt(m.becha_paise)} · khareeda ${fmt(m.khareeda_paise)} · lena ${fmt(m.lena_paise)}`;
   } catch (e) {}
 }
 
 /* ---------- rooms ---------- */
-const ROOMS = ["pad", "khata", "bills", "dibiya", "kitab", "shop", "gst"];
+const ROOMS = ["pad", "stock", "khata", "bills", "dibiya", "kitab", "shop", "gst",
+               "books", "eway", "einvoice", "gsp", "munim"];
 function showRoom(name) {
   if (!ROOMS.includes(name)) name = "pad";
   ROOMS.forEach(r => {
@@ -662,15 +2410,19 @@ function showRoom(name) {
     document.querySelectorAll(`#nav button[data-room="${r}"]`)
       .forEach(b => b.classList.toggle("on", r === name));
   });
+  if (name === "stock") refreshStock();
   if (name === "khata") refreshKhata();
   if (name === "bills") refreshBills();
   if (name === "dibiya") refreshDibiya();
   if (name === "kitab") refreshKitab();
   if (name === "shop") loadShop();
   if (name === "gst") refreshGst();
+  if (name === "books") refreshBooks();
+  if (name === "gsp") refreshGsp();
 }
-document.querySelectorAll("#nav button").forEach(b =>
+document.querySelectorAll("#nav button[data-room]").forEach(b =>
   b.onclick = () => { location.hash = b.dataset.room; });
+$("navmore").onclick = () => $("nav").classList.toggle("open");
 window.addEventListener("hashchange", () => showRoom(location.hash.slice(1)));
 
 async function refreshKhata() {
@@ -687,8 +2439,10 @@ async function refreshKhata() {
       tr.onclick = () => openParty(tr.dataset.id));
   } catch (e) { $("khataerr").textContent = "server se baat nahi hui — type path chalta hai"; }
 }
+let lastPartyId = "";
 async function openParty(id) {
   try {
+    lastPartyId = id;
     const led = await api(`/api/khata/${id}`);
     $("partydetail").classList.remove("hidden");
     $("pdname").textContent = led.name + (led.place ? " · " + led.place : "");
@@ -706,6 +2460,13 @@ async function openParty(id) {
   } catch (e) { $("khataerr").textContent = e.message; }
 }
 $("pdclose").onclick = () => $("partydetail").classList.add("hidden");
+$("wahisaab").onclick = async () => {
+  if (!lastPartyId) return;
+  try {
+    const h = await api(`/api/khata/${encodeURIComponent(lastPartyId)}/hisaab`);
+    window.open(h.wa_url, "_blank");
+  } catch (e) { $("khataerr").textContent = e.message; }
+};
 
 async function refreshBills() {
   try {
@@ -719,7 +2480,7 @@ async function refreshBills() {
       `<tr><td class="num">${b.number}</td><td>${KIND_LABEL[b.kind] || b.kind}</td>` +
       `<td>${esc(b.party)}</td><td>${b.pay_mode}</td>` +
       `<td class="num">${fmt(b.grand_total_paise)}</td>` +
-      `<td>${b.pdf_url ? `<a href="${b.pdf_url}" target="_blank">PDF ↗</a>` : ""}</td></tr>`).join("");
+      `<td>${b.pdf_url ? `<a href="${pdfHref(b.pdf_url)}" target="_blank">PDF ↗</a>` : ""}</td></tr>`).join("");
   } catch (e) { $("billserr").textContent = "server se baat nahi hui"; }
 }
 $("billgo").onclick = refreshBills;
@@ -760,22 +2521,29 @@ async function refreshKitab() {
     $("kitaberr").textContent = "";
     $("kitabparties").innerHTML = ps.map(p =>
       `<tr><td>${esc(p.name)}</td><td>${esc(p.place)}</td>` +
+      `<td class="num">${p.opening_paise ? fmt(p.opening_paise) : ""}</td>` +
       `<td class="num">${p.balance_paise ? fmt(p.balance_paise) : ""}</td></tr>`).join("");
     const ss = await api("/api/skus");
+    catalog = ss;
     $("kitabskus").innerHTML = ss.map(s =>
-      `<tr><td>${esc(s.name)}</td><td>${esc(s.unit)}</td>` +
+      `<tr><td>${esc(s.name)}</td><td>${esc(s.brand || "")}</td>` +
+      `<td>${esc(s.model || "")}</td><td>${esc(s.track || "qty")}</td>` +
+      `<td>${esc(s.hsn || "—")}</td>` +
+      `<td>${esc(s.barcode || "—")}</td><td>${esc(s.unit)}</td>` +
       `<td class="num">${s.gst_rate}%</td>` +
       `<td class="num">${s.last_rate != null ? "₹" + s.last_rate : "?"}</td>` +
-      `<td class="num">${s.qty}</td><td>${esc((s.aliases || []).join(", "))}</td></tr>`).join("");
+      `<td class="num">${s.qty}</td><td class="num">${s.reorder_qty || "—"}</td>` +
+      `<td>${esc((s.aliases || []).join(", "))}</td></tr>`).join("");
   } catch (e) { $("kitaberr").textContent = "server se baat nahi hui"; }
 }
 $("newpartybtn").onclick = async () => {
   const name = $("newpname").value.trim();
   if (!name) return alert("Naam likho pehle.");
   try {
-    const r = await api("/api/parties", {name, place: $("newpplace").value});
+    const r = await api("/api/parties", {name, place: $("newpplace").value,
+      opening: parseFloat($("newpopen").value) || 0});
     $("newpmsg").textContent = r.created ? "ban gaya ✓" : "pehle se hai: " + r.name;
-    $("newpname").value = ""; $("newpplace").value = "";
+    $("newpname").value = ""; $("newpplace").value = ""; $("newpopen").value = "";
     refreshKitab();
     parties = await api("/api/parties");
   } catch (e) { $("newpmsg").textContent = e.message; }
@@ -786,9 +2554,17 @@ $("newskubtn").onclick = async () => {
   const rate = parseFloat($("newsrate").value);
   try {
     const r = await api("/api/skus", {name, unit: $("newsunit").value.trim() || "pcs",
+      hsn: $("newshsn").value.trim(),
+      barcode: $("newsbar").value.trim(),
+      brand: $("newsbrand").value.trim(),
+      model: $("newsmodel").value.trim(),
+      track: $("newstrack").value || "qty",
+      reorder_qty: parseFloat($("newsreorder").value) || 0,
       last_rate: isNaN(rate) ? null : rate});
     $("newsmsg").textContent = r.created ? "ban gaya ✓" : "pehle se hai: " + r.name;
     $("newsname").value = ""; $("newsunit").value = ""; $("newsrate").value = "";
+    $("newshsn").value = ""; $("newsbar").value = ""; $("newsreorder").value = "";
+    $("newsbrand").value = ""; $("newsmodel").value = ""; $("newstrack").value = "qty";
     refreshKitab();
   } catch (e) { $("newsmsg").textContent = e.message; }
 };
@@ -806,21 +2582,81 @@ const STATE_CODES = [
   ["34","Puducherry"],["35","Andaman"],["36","Telangana"],["37","AP"],
   ["38","Ladakh"],
 ];
+$("sstatewrap").innerHTML = '<select id="sstate"></select>';
 $("sstate").innerHTML = STATE_CODES.map(([c, n]) =>
   `<option value="${c}">${c} · ${n}</option>`).join("");
+document.querySelectorAll("#staxchips .chip").forEach(ch =>
+  ch.onclick = () => {
+    $("staxchips").dataset.inc = ch.dataset.inc;
+    document.querySelectorAll("#staxchips .chip")
+      .forEach(x => x.classList.toggle("on", x === ch));
+  });
+const _suState = document.getElementById("su_state");
+if (_suState) {
+  _suState.innerHTML = STATE_CODES.map(([c, n]) =>
+    `<option value="${c}">${c} · ${n}</option>`).join("");
+  _suState.value = "07";                    // dukaan Delhi-07 default
+}
 
 async function loadShop() {
   try {
     const s = await api("/api/shop");
     $("shoperr").textContent = "";
     $("slegal").value = s.legal_name || "";
+    $("strade").value = s.trade || "general";
+    $("sowner").value = s.owner_name || "";
+    $("stradename").value = s.trade_name || "";
+    $("saddr1").value = s.address1 || "";
+    $("saddr2").value = s.address2 || "";
+    $("scity").value = s.city || "";
+    $("spincode").value = s.pincode || "";
+    $("semail").value = s.email || "";
+    $("span").value = s.pan || "";
     $("scity").value = s.city || "";
     $("sstate").value = s.state_code || "07";
     $("sgstin").value = s.gstin || "";
     $("sphone").value = s.phone || "";
-    $("sprefix").value = s.invoice_prefix || "JUNIA";
+    $("supi").value = s.upi_id || "";
+    $("sprefix").value = s.invoice_prefix || "BOL";
+    $("spaper").value = s.invoice_paper || "a4_classic";
+    $("sbank").value = s.bank_name || "";
+    $("sbankacname").value = s.bank_account_name || "";
+    $("sbankac").value = s.bank_account_no || "";
+    $("sbankifsc").value = s.bank_ifsc || "";
+    $("sterms").value = s.invoice_terms || "";
+    $("slogomsg").textContent = s.logo_path ? "logo laga hai ✓" : "png/jpg · 2MB tak";
+    $("sqrmsg").textContent = s.upi_qr_path ? "business QR lagi hai ✓"
+      : "account pe VPA na ho to yahi";
+    const inc = s.tax_inclusive === 0 || s.tax_inclusive === false ? false : true;
+    document.querySelectorAll("#staxchips .chip").forEach(ch =>
+      ch.classList.toggle("on", (+ch.dataset.inc === 1) === inc));
+    $("staxchips").dataset.inc = inc ? "1" : "0";
+    try {
+      const u = await api("/api/users");
+      $("splan").textContent = "plan: " + ((u.plan && u.plan.plan) || "shop")
+        + " · " + ((u.plan && (u.plan.features || []).join(", ")) || "");
+      $("ulist").innerHTML = (u.users || []).map(x =>
+        `<tr><td>${esc(x.phone)}</td><td>${esc(x.role)}</td></tr>`).join("");
+    } catch (e) { $("splan").textContent = ""; }
   } catch (e) { $("shoperr").textContent = "server se baat nahi hui"; }
 }
+$("slogo").onchange = async () => {
+  const file = $("slogo").files[0];
+  if (!file) return;
+  try {
+    await uploadShopFile("/api/shop/logo", file);
+    $("slogomsg").textContent = "logo lag gaya ✓";
+  } catch (e) { $("slogomsg").textContent = e.message; }
+};
+$("supiqr").onchange = async () => {
+  const file = $("supiqr").files[0];
+  if (!file) return;
+  try {
+    await uploadShopFile("/api/shop/upi-qr", file);
+    $("sqrmsg").textContent = "business QR lag gayi ✓";
+  } catch (e) { $("sqrmsg").textContent = e.message; }
+};
+
 $("ssave").onclick = async () => {
   const legal = $("slegal").value.trim();
   if (!legal) return alert("Dukaan ka naam likho.");
@@ -828,9 +2664,23 @@ $("ssave").onclick = async () => {
     await api("/api/shop", {
       legal_name: legal, city: $("scity").value, state_code: $("sstate").value,
       gstin: $("sgstin").value, phone: $("sphone").value,
-      invoice_prefix: $("sprefix").value.trim().toUpperCase() || "JUNIA",
+      upi_id: $("supi").value.trim(), trade: $("strade").value,
+      owner_name: $("sowner").value, trade_name: $("stradename").value,
+      address1: $("saddr1").value, address2: $("saddr2").value,
+      pincode: $("spincode").value, email: $("semail").value,
+      pan: $("span").value.toUpperCase(),
+      tax_inclusive: ($("staxchips").dataset.inc || "1") === "1",
+      default_gst: 18,
+      invoice_prefix: $("sprefix").value.trim().toUpperCase() || "BOL",
+      invoice_paper: $("spaper").value || "a4_classic",
+      bank_name: $("sbank").value.trim(),
+      bank_account_name: $("sbankacname").value.trim(),
+      bank_account_no: $("sbankac").value.trim(),
+      bank_ifsc: $("sbankifsc").value.trim().toUpperCase(),
+      invoice_terms: $("sterms").value,
     }, "PUT");
-    $("smsg").textContent = "save ho gaya ✓ — agla bill isi prefix se";
+    $("smsg").textContent = "save ho gaya ✓ — PDF paper: " + ($("spaper").value || "a4");
+    if (ME && ME.shop) applyBrand($("slegal").value.trim(), $("scity").value);
     loadShop();
   } catch (e) { $("shoperr").textContent = e.message; }
 };
@@ -838,7 +2688,7 @@ $("ssave").onclick = async () => {
 /* ---------- GST / CA room ---------- */
 async function refreshGst() {
   if (!$("gstmonth").value)
-    $("gstmonth").value = new Date().toISOString().slice(0, 7);
+    $("gstmonth").value = localISO(new Date()).slice(0, 7);
   try {
     const g = await api(`/api/gst-register?month=${$("gstmonth").value}`);
     $("gsterr").textContent = "";
@@ -859,34 +2709,521 @@ async function refreshGst() {
       `<td class="num">${fmt(t.sgst_paise)}</td>` +
       `<td class="num">${fmt(t.igst_paise)}</td>` +
       `<td class="num">${fmt(t.grand_total_paise)}</td>`;
-    $("gstcsv").href = `/api/gst-register.csv?month=${$("gstmonth").value}`;
+    $("gstcsv").href = `/api/gst-register.csv?month=${$("gstmonth").value}`
+      + `&token=${encodeURIComponent(TOKEN)}`;
+    const caQ = `?month=${$("gstmonth").value}&token=${encodeURIComponent(TOKEN)}`;
+    $("caxml").href = `/api/ca/tally.xml${caQ}`;
+    $("capur").href = `/api/ca/purchase.csv${caQ}`;
+    $("cahsn").href = `/api/ca/hsn.csv${caQ}`;
   } catch (e) { $("gsterr").textContent = "server se baat nahi hui"; }
 }
 $("gstgo").onclick = refreshGst;
 
-/* ---------- ear honesty line ---------- */
-async function refreshEar() {
+async function refreshBooks() {
   try {
-    const e = await api("/api/ear");
-    const munim = e.extractor === "none" ? "rules" : `rules+${e.extractor}`;
-    $("earline").textContent =
-      `kaan: ${e.stt} · munim: ${munim} · gold: ${e.gold_pairs} pairs`;
-  } catch (err) {}
+    renderAdSlot();
+    const b = await api("/api/books");
+    $("bookspulse").innerHTML =
+      `<span>becha <b>${fmt(b.becha_paise)}</b></span>` +
+      `<span>khareeda <b>${fmt(b.khareeda_paise)}</b></span>` +
+      `<span>aaya <b>${fmt(b.aaya_paise)}</b></span>` +
+      `<span>diya <b>${fmt(b.diya_paise)}</b></span>` +
+      `<span>lena <b>${fmt(b.lena_paise)}</b></span>`;
+    $("booksoverdue").innerHTML = (b.overdue || []).map(p =>
+      `<tr><td>${esc(p.name)}</td><td class="num">${fmt(p.outstanding_paise)}</td>` +
+      `<td>${esc(Object.entries(p.aging || {}).filter(([,v]) => v)
+        .map(([k,v]) => k + " " + fmt(v)).join(" · ") || "—")}</td></tr>`).join("")
+      || "<tr><td colspan='3'>koi udhaar nahi</td></tr>";
+    $("bookslow").innerHTML = (b.low_stock || []).map(s =>
+      `<tr><td>${esc(s.name)}</td><td class="num">${s.qty}</td>` +
+      `<td class="num">${s.reorder_qty}</td></tr>`).join("")
+      || "<tr><td colspan='3'>min qty Kitab me set karo</td></tr>";
+  } catch (e) {}
+  await refreshAttention($("attfeed"));
 }
 
+function openPurchaseFromAttention(payload) {
+  const index = payload.index;
+  const skuId = payload.sku_id || "";
+  return api("/api/attention/purchase", {
+    index: (index === undefined || index === null) ? null : index,
+    sku_id: skuId || null,
+  }).then(r => {
+    if (r.draft && r.draft.draft_id) {
+      renderDraft(r.draft);
+      showRoom("pad");
+      location.hash = "pad";
+    }
+    return r;
+  });
+}
+
+function purchaseBtnHtml(index, skuId) {
+  return `<button type="button" class="stampbtn attbuy" ` +
+    `data-i="${index}" data-sku="${esc(skuId || "")}" ` +
+    `style="margin-top:8px;width:100%">✔ Purchase draft banao</button>` +
+    `<div class="hint">draft banega — HAAN alag (stock/khata tab)</div>`;
+}
+
+function bindPurchaseButtons(root) {
+  if (!root) return;
+  root.querySelectorAll(".attbuy").forEach(btn => {
+    btn.onclick = async () => {
+      try {
+        const r = await openPurchaseFromAttention({
+          index: parseInt(btn.dataset.i, 10),
+          sku_id: btn.dataset.sku || "",
+        });
+        if (root.id === "munimlog" || root.closest("#room-munim")) {
+          $("munimlog").innerHTML +=
+            `<div class="hint" style="white-space:pre-wrap">${esc(r.answer || "")}</div>`;
+        }
+        if (!r.draft) {
+          alert(r.answer || "draft nahi bana");
+        }
+      } catch (e) {
+        alert(e.message || String(e));
+      }
+    };
+  });
+}
+
+function renderAttentionItems(box, r) {
+  if (!box) return;
+  const items = r.items || [];
+  if (!items.length) {
+    box.innerHTML = `<div class="hint">${esc(r.answer || "sab theek")}</div>`;
+    return;
+  }
+  const mark = {HIGH: "🔴", MEDIUM: "🟠", LOW: "🟡"};
+  box.innerHTML = items.map((it, i) =>
+    `<button type="button" class="ghost attitem" data-i="${i}" ` +
+    `style="display:block;width:100%;text-align:left;margin:4px 0;padding:10px">` +
+    `${mark[it.severity] || "·"} <b>${esc(it.title || "")}</b><br>` +
+    `<span class="hint">${esc(it.reason || "")}</span></button>`
+  ).join("") +
+    `<div class="hint">tap = kyun? · LOW_STOCK pe purchase draft</div>`;
+  box.querySelectorAll(".attitem").forEach(btn => {
+    btn.onclick = async () => {
+      const i = parseInt(btn.dataset.i, 10);
+      try {
+        const d = await api("/api/attention/item/" + i);
+        const ev = (d.item && d.item.evidence || []).map(e =>
+          `<li>${esc(e.text || "")}</li>`).join("");
+        const buy = (d.item && d.item.type === "LOW_STOCK")
+          ? purchaseBtnHtml(d.feed_index != null ? d.feed_index : i,
+                            (d.item && d.item.entity_id) || "")
+          : "";
+        box.insertAdjacentHTML("beforeend",
+          `<div class="paper" style="margin-top:8px"><b>kyun?</b><br>` +
+          `<pre style="white-space:pre-wrap;font:inherit;margin:6px 0">${esc(d.answer || "")}</pre>` +
+          (ev ? `<ul class="questions">${ev}</ul>` : "") +
+          buy +
+          `</div>`);
+        bindPurchaseButtons(box);
+      } catch (e) { box.insertAdjacentHTML("beforeend",
+        `<div class="errline">${esc(e.message)}</div>`); }
+    };
+  });
+}
+
+async function refreshAttention(box) {
+  try {
+    const r = await api("/api/attention?limit=8");
+    renderAttentionItems(box, r);
+  } catch (e) {
+    if (box) box.innerHTML = `<div class="errline">${esc(e.message)}</div>`;
+  }
+}
+
+function showMunimAttention(r) {
+  let facts = "";
+  if (r.kind === "purchase_draft" && r.draft) {
+    $("munimlog").innerHTML += `<div class="hint" style="white-space:pre-wrap">${esc(r.answer || "")} ` +
+      `<small>(${esc(r.source || "")})</small></div>` +
+      `<button type="button" class="stampbtn" id="attopendraft" style="width:100%;margin-top:8px">` +
+      `Pad pe draft #${esc(String(r.draft_id || r.draft.draft_id))} kholo</button>`;
+    const b = $("attopendraft");
+    if (b) b.onclick = () => {
+      renderDraft(r.draft);
+      showRoom("pad");
+      location.hash = "pad";
+    };
+    renderDraft(r.draft);
+    showRoom("pad");
+    location.hash = "pad";
+    return;
+  }
+  if (Array.isArray(r.items) && r.items.length) {
+    const mark = {HIGH: "🔴", MEDIUM: "🟠", LOW: "🟡"};
+    facts = r.items.map((it, i) =>
+      `<button type="button" class="ghost attitem" data-i="${i}" ` +
+      `style="display:block;width:100%;text-align:left;margin:4px 0">` +
+      `${mark[it.severity] || "·"} ${esc(it.title || "")}<br>` +
+      `<span class="hint">${esc(it.reason || "")}</span></button>`
+    ).join("");
+  } else if (Array.isArray(r.facts) && r.facts.length) {
+    facts = `<ul class="questions">${r.facts.slice(-12).map(f =>
+      `<li>${esc((f && f.text) || "")}</li>`).join("")}</ul>`;
+  } else if (r.item && Array.isArray(r.item.evidence)) {
+    facts = `<ul class="questions">${r.item.evidence.map(e =>
+      `<li>${esc(e.text || "")}</li>`).join("")}</ul>`;
+    if (r.item.type === "LOW_STOCK") {
+      facts += purchaseBtnHtml(
+        r.feed_index != null ? r.feed_index : 0,
+        r.item.entity_id || "");
+    }
+  }
+  $("munimlog").innerHTML += `<div class="hint" style="white-space:pre-wrap">${esc(r.answer || "")} ` +
+    `<small>(${esc(r.source || "")})</small></div>` + facts;
+  $("munimlog").querySelectorAll(".attitem").forEach(btn => {
+    btn.onclick = async () => {
+      $("munimin").value = "kyun " + (parseInt(btn.dataset.i, 10) + 1);
+      $("munimgo").click();
+    };
+  });
+  bindPurchaseButtons($("munimlog"));
+}
+
+$("munimatt").onclick = async () => {
+  try {
+    const r = await api("/api/munim", {text: "aaj kya dhyan?"});
+    $("munimlog").innerHTML += `<div><b>tum:</b> aaj kya dhyan?</div>`;
+    showMunimAttention(r);
+  } catch (e) { $("munimlog").textContent = e.message; }
+};
+
+$("ewgo").onclick = async () => {
+  try {
+    const r = await api("/api/eway", {
+      number: $("ew_num").value.trim(), vehicle: $("ew_veh").value.trim(),
+      transporter: $("ew_tr").value.trim(), from_place: $("ew_from").value.trim(),
+      to_place: $("ew_to").value.trim(),
+      distance_km: parseFloat($("ew_km").value) || 0});
+    $("ewmsg").innerHTML = `slip ban gaya — <a href="${pdfHref(r.pdf_url)}" target="_blank">PDF</a>`;
+  } catch (e) { $("ewmsg").textContent = e.message; }
+};
+
+$("eigo").onclick = async () => {
+  try {
+    const num = $("ei_num").value.trim();
+    const j = await api("/api/einvoice/" + encodeURIComponent(num));
+    $("eijson").textContent = JSON.stringify(j, null, 2);
+    const blob = new Blob([JSON.stringify(j, null, 2)], {type: "application/json"});
+    $("eidl").href = URL.createObjectURL(blob);
+    $("eidl").download = num + "-einvoice.json";
+    $("eidl").classList.remove("hidden");
+  } catch (e) { $("eijson").textContent = e.message; }
+};
+$("eiimp").onclick = async () => {
+  try {
+    const num = $("ei_num").value.trim();
+    const r = await api("/api/einvoice/" + encodeURIComponent(num) + "/import", {
+      irn: $("ei_irn").value.trim(), ack_no: $("ei_ack").value.trim(),
+      ack_date: $("ei_ackd").value.trim()});
+    $("eijson").textContent = "chipak gaya (user_import) — " + r.status
+      + "\nIRN: " + r.irn;
+  } catch (e) { $("eijson").textContent = e.message; }
+};
+
+async function refreshGsp() {
+  try {
+    const s = await api("/api/compliance/status");
+    const kinds = Object.keys(s.secrets || {});
+    $("gspstatus").textContent =
+      "state: " + s.state
+      + (s.gstin ? " · GSTIN " + s.gstin : "")
+      + " · ready: " + (s.ready ? "haan" : "nahi")
+      + " · provider: " + ((s.provider && s.provider.detail) || "")
+      + (s.last_error ? " · " + s.last_error : "")
+      + (kinds.length ? " · secrets set: " + kinds.join(", ") : " · secrets: koi nahi");
+    const j = await api("/api/compliance/jobs");
+    $("gspjobs").innerHTML = (j.jobs || []).map(row =>
+      `<tr><td>${esc(row.number)}</td><td>${esc(row.job_type)}</td>`
+      + `<td>${esc(row.status)}</td><td>${esc(row.error_message)}</td></tr>`
+    ).join("") || "<tr><td colspan='4'>abhi koi job nahi</td></tr>";
+  } catch (e) { $("gspstatus").textContent = e.message; }
+}
+$("gspgstin").onclick = async () => {
+  try {
+    const r = await api("/api/compliance/gstin", {gstin: $("gsp_gstin").value.trim()});
+    $("gspmsg").textContent = r.state + (r.last_error ? " — " + r.last_error : "");
+    refreshGsp();
+  } catch (e) { $("gspmsg").textContent = e.message; }
+};
+$("gspsecret").onclick = async () => {
+  try {
+    const val = $("gsp_secret").value;
+    const r = await api("/api/compliance/secret", {
+      kind: $("gsp_kind").value, value: val});
+    $("gsp_secret").value = "";
+    const leaked = JSON.stringify(r).includes(val) && val.length > 3;
+    $("gspmsg").textContent = leaked
+      ? "galti: secret response me aa gaya"
+      : (r.state + " — secret pad par nahi dikhega");
+    refreshGsp();
+  } catch (e) { $("gspmsg").textContent = e.message; $("gsp_secret").value = ""; }
+};
+$("gspotp").onclick = async () => {
+  try {
+    const r = await api("/api/compliance/otp/send", {});
+    $("gspmsg").textContent = r.state + " — " + (r.last_error || "");
+    refreshGsp();
+  } catch (e) { $("gspmsg").textContent = e.message; }
+};
+$("gspotpver").onclick = async () => {
+  try {
+    const otp = $("gsp_otp").value;
+    const r = await api("/api/compliance/otp/verify", {otp});
+    $("gsp_otp").value = "";
+    $("gspmsg").textContent = r.state + " — " + (r.last_error || "");
+    refreshGsp();
+  } catch (e) { $("gspmsg").textContent = e.message; $("gsp_otp").value = ""; }
+};
+$("gspjob").onclick = async () => {
+  try {
+    const r = await api("/api/compliance/jobs", {
+      job_type: "EINVOICE_GENERATE", number: $("gsp_num").value.trim()});
+    $("gspmsg").textContent = r.status + (r.error_message ? " — " + r.error_message : "");
+    refreshGsp();
+  } catch (e) { $("gspmsg").textContent = e.message; }
+};
+$("gspauth").onclick = async () => {
+  try {
+    const r = await api("/api/compliance/auth", {});
+    $("gspmsg").textContent = r.state + " — " + (r.last_error || "READY tab IRP ne token diya");
+    refreshGsp();
+  } catch (e) { $("gspmsg").textContent = e.message; }
+};
+$("gsprecon").onclick = async () => {
+  try {
+    const jobs = await api("/api/compliance/jobs");
+    const unk = (jobs.jobs || []).find(j => j.status === "UNKNOWN");
+    if (!unk) { $("gspmsg").textContent = "UNKNOWN job nahi"; return; }
+    const r = await api("/api/compliance/jobs/" + unk.id + "/reconcile", {});
+    $("gspmsg").textContent = r.status + " — " + (r.error_message || "");
+    refreshGsp();
+  } catch (e) { $("gspmsg").textContent = e.message; }
+};
+$("uinvite").onclick = async () => {
+  try {
+    await api("/api/users", {
+      phone: $("u_phone").value.trim(), pin: $("u_pin").value.trim(),
+      role: $("u_role").value});
+    $("u_phone").value = ""; $("u_pin").value = "";
+    loadShop();
+  } catch (e) { $("shoperr").textContent = e.message; }
+};
+
+$("ewimp").onclick = async () => {
+  try {
+    const num = $("ew_num").value.trim();
+    const r = await api("/api/eway/" + encodeURIComponent(num) + "/import", {
+      ewb_number: $("ew_imp").value.trim(), ewb_date: $("ew_impd").value.trim()});
+    $("ewmsg").textContent = "EWB chipak gaya (portal se) — " + r.ewb_number;
+  } catch (e) { $("ewmsg").textContent = e.message; }
+};
+
+$("munimgo").onclick = async () => {
+  const text = $("munimin").value.trim();
+  if (!text) return;
+  try {
+    const r = await api("/api/munim", {text});
+    $("munimlog").innerHTML += `<div><b>tum:</b> ${esc(text)}</div>`;
+    if (r.source === "attention" || r.kind === "attention"
+        || r.kind === "attention_detail" || r.kind === "purchase_draft"
+        || r.kind === "purchase_need"
+        || (r.items && r.items.length)) {
+      showMunimAttention(r);
+    } else {
+      let facts = "";
+      if (Array.isArray(r.facts) && r.facts.length) {
+        const rows = r.facts.slice(-12).map(f =>
+          `<li>${esc((f && f.text) || "")}</li>`).join("");
+        facts = `<ul class="questions" style="margin:6px 0">${rows}</ul>`;
+      }
+      $("munimlog").innerHTML +=
+        `<div class="hint">${esc(r.answer || "")} <small>(${esc(r.source || "")})</small></div>` +
+        facts;
+    }
+    $("munimin").value = "";
+  } catch (e) { $("munimlog").textContent = e.message; }
+};
+$("munimin").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); $("munimgo").click(); }
+});
+
+/* ---------- stock room ---------- */
+async function refreshStock() {
+  try {
+    const list = await api("/api/stock");
+    $("stockerr").textContent = "";
+    const alerts = await api("/api/stock/alerts").catch(() => ({low_stock: []}));
+    $("lowstock").textContent = (alerts.low_stock || []).length
+      ? "kam stock: " + alerts.low_stock.map(x => x.name + " " + x.qty).join(", ")
+      : "";
+    $("stocklist").innerHTML = list.map(s =>
+      `<tr class="srow" data-id="${esc(s.id)}" style="cursor:pointer">` +
+      `<td>${esc(s.name)}${s.schedule ? " · " + esc(s.schedule) : ""}</td>` +
+      `<td>${esc(s.brand || "")}</td><td>${esc(s.track)}</td>` +
+      `<td class="num" ${s.qty <= 0 ? 'style="color:var(--red)"' : ""}>${s.qty}</td></tr>`
+    ).join("");
+    document.querySelectorAll("#stocklist .srow").forEach(tr =>
+      tr.onclick = () => openStock(tr.dataset.id));
+  } catch (e) { $("stockerr").textContent = e.message; }
+}
+async function openStock(id) {
+  try {
+    const d = await api("/api/stock/" + id);
+    $("stockerr").textContent = "";
+    $("sdname").textContent = d.name + (d.brand ? " · " + d.brand : "");
+    $("sdlots").innerHTML = (d.lots || []).map(l =>
+      `<span>${esc(l.batch_code)} · ${l.qty} · exp ${esc(l.expiry || "—")}</span>`).join("")
+      || "<span>koi lot nahi</span>";
+    $("sdserials").innerHTML = (d.serials_in || []).map(s =>
+      `<span>${esc(s)}</span>`).join("") || "<span>koi serial nahi</span>";
+    $("sdmoves").innerHTML = (d.moves || []).map(m =>
+      `<tr><td>${m.ts}</td><td class="num">${m.qty}</td>` +
+      `<td>${esc(m.reason)}</td><td>${esc(m.batch_code || m.serial_code)}</td></tr>`).join("");
+    $("stockdetail").classList.remove("hidden");
+  } catch (e) { $("stockerr").textContent = e.message; }
+}
+$("sdclose").onclick = () => $("stockdetail").classList.add("hidden");
+
+$("pastego").onclick = async () => {
+  const text = $("pastetext").value.trim();
+  if (!text) return alert("pehle paste karo");
+  try {
+    renderDraft(await api("/api/stock/parse", {text}));
+    $("stockerr").textContent = "";
+    showRoom("pad");
+  } catch (e) { $("stockerr").textContent = e.message; }
+};
+async function ocrToDraft(file) {
+  const r = await fetch("/api/ocr", {method: "POST",
+    headers: {"Content-Type": file.type || "image/png",
+              Authorization: "Bearer " + TOKEN}, body: file});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.detail || "OCR fail");
+  renderDraft(j);
+  showRoom("pad");
+  return j;
+}
+$("ocrfile").onchange = async () => {
+  const file = $("ocrfile").files[0];
+  $("ocrfile").value = "";
+  if (!file) return;
+  $("hearing").textContent = "(OCR padh raha hai…)";
+  try {
+    await ocrToDraft(file);
+    $("stockerr").textContent = "";
+    $("hearing").textContent = "bill padha — check karke HAAN.";
+  } catch (e) {
+    $("hearing").textContent = "";
+    $("stockerr").textContent = e.message;
+    alert(e.message);
+  }
+};
+$("billfile").onchange = async () => {
+  const file = $("billfile").files[0];
+  $("billfile").value = "";
+  if (!file) return;
+  $("hearing").textContent = "(bill padh raha hai…)";
+  try {
+    await ocrToDraft(file);
+    $("hearing").textContent = "bill padha — naam/qty check karke HAAN. stock tab hilta hai.";
+  } catch (e) {
+    $("hearing").textContent = "";
+    alert(e.message);
+  }
+};
+
+/* ---------- ear honesty (pad pe nahi — dukaan ko plug detail nahi chahiye) ---------- */
+async function refreshEar() { /* no-op: kaan/munim/gold line hata di */ }
+
+/* ---------- first-run checklist + ads slot ---------- */
+function checklistKey() {
+  const slug = (ME && ME.shop && ME.shop.slug) ? ME.shop.slug : "shop";
+  return "bol_checklist_done_" + slug;
+}
+function markChecklistDone() {
+  try { localStorage.setItem(checklistKey(), "1"); } catch (e) {}
+  const el = $("firstrun");
+  if (el) el.classList.add("hidden");
+}
+async function maybeShowFirstRun() {
+  const el = $("firstrun");
+  if (!el) return;
+  try {
+    if (localStorage.getItem(checklistKey())) { el.classList.add("hidden"); return; }
+  } catch (e) {}
+  if (ME && ME.has_stamped) { markChecklistDone(); return; }
+  el.classList.remove("hidden");
+}
+function renderAdSlot() {
+  const slot = $("adslot");
+  if (!slot) return;
+  if (ME && ME.ads_enabled) {
+    slot.classList.add("on");
+    slot.setAttribute("aria-hidden", "false");
+    slot.textContent = "Bol partner — dukaan ke liye offer (stub)";
+  } else {
+    slot.classList.remove("on");
+    slot.setAttribute("aria-hidden", "true");
+    slot.textContent = "";
+  }
+}
+$("firstrundismiss").onclick = () => markChecklistDone();
+$("fr_shop").onclick = () => { location.hash = "shop"; showRoom("shop"); };
+$("fr_kitab").onclick = () => { location.hash = "kitab"; showRoom("kitab"); };
+$("fr_bill").onclick = () => {
+  location.hash = "pad"; showRoom("pad");
+  try { $("text").focus(); } catch (e) {}
+};
+
 /* ---------- boot ---------- */
+function applyBrand(shopName, city) {
+  const line = "· " + shopName + (city ? " · " + city : "");
+  $("shopline").textContent = line;
+  document.title = "Barkat · " + shopName;
+}
+
 (async function init() {
   $("datebox").textContent = new Date().toLocaleDateString("en-IN",
     {day:"2-digit",month:"short",year:"numeric"});
-  $("billdate").value = new Date().toISOString().slice(0, 10);
+  let savedLang = "hn";
+  try { savedLang = localStorage.getItem("bol_lang") || "hn"; } catch (e) {}
+  if (!["hn", "hi", "en"].includes(savedLang)) savedLang = "hn";
+  document.querySelectorAll("#langchips .langchip")
+    .forEach(b => b.classList.toggle("on", b.dataset.lang === savedLang));
+  applyLang(savedLang);
+  $("billdate").value = localISO(new Date());   // IST raat: UTC nahi
+  if (!TOKEN) { showAuth(); return; }
   try {
+    ME = await api("/api/me");
+    if (!ME || !ME.shop || !ME.shop.legal_name) { showAuth(); return; }
+    applyBrand(ME.shop.legal_name, ME.shop.city);
     [sttMode] = [(await api("/api/stt-mode")).mode];
+    holdCaption(false);
     parties = await api("/api/parties");
-    if (sttMode === "sarvam") $("hearing").textContent = "(Sarvam kaan lagayega)";
-  } catch (e) {}
+    catalog = await api("/api/skus");
+    try {
+      const hr = await api("/api/hsn");
+      HSN_OPTS = (hr.options && hr.options.length) ? hr.options : HSN_FALLBACK.slice();
+    } catch (err) { HSN_OPTS = HSN_FALLBACK.slice(); }
+    if (!window.isSecureContext &&
+        !["localhost", "127.0.0.1"].includes(location.hostname))
+      $("hearing").textContent =
+        "(mic ke liye HTTPS chahiye — https link se kholo, ya type karo)";
+    else if (sttMode === "sarvam")
+      $("hearing").textContent = "(Sarvam kaan lagayega)";
+  } catch (e) { return; }                 // 401 already opened the gate
+  hideAuth();
   showRoom(location.hash.slice(1) || "pad");
   refreshToday();
   refreshEar();
+  maybeShowFirstRun();
+  renderAdSlot();
   $("text").focus();
 })();
 </script>

@@ -16,17 +16,34 @@ def test_first_boot_seeds_junia_row():
 
 def test_prefix_change_flows_into_next_stamp():
     shop.update("Sharma Traders", city="Ludhiana", state_code="03",
-                invoice_prefix="sharma")
+                invoice_prefix="sharma", upi_id="sharma@upi")
     d = extract.hear("Gupta ji 2 box 1500 cash")
     s = stamping.stamp(d.draft_id)
     import datetime
     fy = datetime.date.today().year
-    assert s.number == f"SHARMA-{fy}-00001"
+    assert s.number == f"A1-{fy}"
 
-    # GST now follows the shop's own state code (03 vs Delhi party -> IGST)
-    assert d.totals.igst_paise > 0 and d.totals.cgst_paise == 0
+    # B2C walk-in (Gupta ji, no GSTIN) follows the shop's own state —
+    # Punjab shop → intra-state CGST+SGST, not a silent Delhi IGST.
+    assert d.totals.cgst_paise > 0 and d.totals.igst_paise == 0
     row = shop.current()
     assert row["legal_name"] == "Sharma Traders"
+
+
+def test_shop_get_route_needs_no_body():
+    """GET /api/shop must not share the PUT handler (body-required 422).
+    The route sits behind the doorkeeper, so bring a token."""
+    from app import accounts
+    from conftest import make_client
+
+    tok = accounts.signup(
+        "9876543210", "1234", "Junia Trading Corporation",
+        profile={"upi_id": "junia@upi"})["token"]
+    r = make_client(tok).get("/api/shop")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["legal_name"]
+    assert body["invoice_prefix"]
 
 
 def test_shop_update_logs_event_and_keeps_one_row():

@@ -1,0 +1,17 @@
+ADD to the inventory job. Do not restart from zero. Do not write a new plan.
+
+Bol is not an electronics app. Four trades, one engine. shop.trade is data:
+
+  kirana | electronics | medical | plywood
+
+Signup + दुकान room: owner picks the trade (Hindi+English). Parser, OCR labels, and sku.track defaults follow that trade, but a SKU can override (chemist can stock a serial-tracked machine).
+
+Must work, with tests, not comments:
+- Kirana: batch + qty. "Fortune tel 10 tin batch 2408 stock me"
+- Electronics: unique serial. "Haier ki LED serial SN111 stock me"
+- Medical: batch + expiry required. Missing expiry → ASK, no HAAN stamp. Schedule H/H1 is a flag only. No e-prescription, no narcotics register.
+- Plywood: thickness_mm + length_ft + width_ft on SKU. "Century 18mm 8 by 4, 20 sheet" ≠ 12mm SKU. Unit = sheets v1.
+
+No hardcoded Haier/Crocin/Century in Python. Names live in kitab. RESEARCH.md: SAP-style batch vs serial vs (plywood) dimensioned item; Indian chemist batch/exp labelling; plywood 8x4 trade.
+
+pytest -q green. SHIP_NOTE lists all four utterances. Continue PASTE_INVENTORY_OCR.txt with this addendum.

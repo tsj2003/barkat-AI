@@ -1,0 +1,3445 @@
+{
+  "count": 341,
+  "by_module": {
+    "assets": [
+      "Asset",
+      "Asset Activity",
+      "Asset Capitalization",
+      "Asset Capitalization Asset Item",
+      "Asset Capitalization Service Item",
+      "Asset Capitalization Stock Item",
+      "Asset Category",
+      "Asset Category Account",
+      "Asset Depreciation Schedule",
+      "Asset Finance Book",
+      "Asset Maintenance",
+      "Asset Maintenance Log",
+      "Asset Maintenance Task",
+      "Asset Maintenance Team",
+      "Asset Movement",
+      "Asset Movement Item",
+      "Asset Repair",
+      "Asset Repair Consumed Item",
+      "Asset Repair Purchase Invoice",
+      "Asset Shift Allocation",
+      "Asset Shift Factor",
+      "Asset Value Adjustment",
+      "Depreciation Schedule",
+      "Linked Location",
+      "Location",
+      "Maintenance Team Member"
+    ],
+    "buying": [
+      "Buying Settings",
+      "Customer Number At Supplier",
+      "Purchase Order",
+      "Purchase Order Item",
+      "Purchase Receipt Item Supplied",
+      "Request for Quotation",
+      "Request for Quotation Item",
+      "Request for Quotation Supplier",
+      "Supplier",
+      "Supplier Quotation",
+      "Supplier Quotation Item",
+      "Supplier Scorecard",
+      "Supplier Scorecard Criteria",
+      "Supplier Scorecard Period",
+      "Supplier Scorecard Scoring Criteria",
+      "Supplier Scorecard Scoring Standing",
+      "Supplier Scorecard Scoring Variable",
+      "Supplier Scorecard Standing",
+      "Supplier Scorecard Variable"
+    ],
+    "crm": [
+      "Appointment",
+      "Appointment Booking Settings",
+      "Appointment Booking Slots",
+      "Availability Of Slots",
+      "CRM Note",
+      "CRM Settings",
+      "Campaign",
+      "Campaign Email Schedule",
+      "Competitor",
+      "Competitor Detail",
+      "Contract",
+      "Contract Fulfilment Checklist",
+      "Contract Template",
+      "Contract Template Fulfilment Terms",
+      "Email Campaign",
+      "Frappe CRM Allowed User",
+      "Lead",
+      "Lost Reason Detail",
+      "Market Segment",
+      "Opportunity",
+      "Opportunity Item",
+      "Opportunity Lost Reason",
+      "Opportunity Lost Reason Detail",
+      "Opportunity Type",
+      "Prospect",
+      "Prospect Lead",
+      "Prospect Opportunity",
+      "Sales Stage"
+    ],
+    "maintenance": [
+      "Maintenance Schedule",
+      "Maintenance Schedule Detail",
+      "Maintenance Schedule Item",
+      "Maintenance Visit",
+      "Maintenance Visit Purpose"
+    ],
+    "manufacturing": [
+      "BOM",
+      "BOM Creator",
+      "BOM Creator Item",
+      "BOM Explosion Item",
+      "BOM Item",
+      "BOM Operation",
+      "BOM Secondary Item",
+      "BOM Update Batch",
+      "BOM Update Log",
+      "BOM Update Tool",
+      "BOM Website Item",
+      "BOM Website Operation",
+      "Blanket Order",
+      "Blanket Order Item",
+      "Downtime Entry",
+      "Job Card",
+      "Job Card Item",
+      "Job Card Operation",
+      "Job Card Scheduled Time",
+      "Job Card Secondary Item",
+      "Job Card Time Log",
+      "Manufacturing Settings",
+      "Master Production Schedule",
+      "Master Production Schedule Item",
+      "Material Request Plan Item",
+      "Operation",
+      "Plant Floor",
+      "Production Plan",
+      "Production Plan Item",
+      "Production Plan Item Reference",
+      "Production Plan Material Request",
+      "Production Plan Material Request Warehouse",
+      "Production Plan Sales Order",
+      "Production Plan Schedule",
+      "Production Plan Sub Assembly Item",
+      "Routing",
+      "Sales Forecast",
+      "Sales Forecast Item",
+      "Sub Operation",
+      "Work Order",
+      "Work Order Additional Item",
+      "Work Order Item",
+      "Work Order Operation",
+      "Workstation",
+      "Workstation Cost",
+      "Workstation Operating Component",
+      "Workstation Operating Component Account",
+      "Workstation Type",
+      "Workstation Working Hour"
+    ],
+    "pos": [
+      "POS Closing Entry",
+      "POS Closing Entry Detail",
+      "POS Closing Entry Taxes",
+      "POS Customer Group",
+      "POS Field",
+      "POS Invoice",
+      "POS Invoice Item",
+      "POS Invoice Merge Log",
+      "POS Invoice Reference",
+      "POS Item Group",
+      "POS Opening Entry",
+      "POS Opening Entry Detail",
+      "POS Payment Method",
+      "POS Profile",
+      "POS Profile User",
+      "POS Search Fields",
+      "POS Settings"
+    ],
+    "projects": [
+      "Activity Cost",
+      "Activity Type",
+      "Dependent Task",
+      "Project",
+      "Project Template",
+      "Project Template Task",
+      "Project Type",
+      "Project Update",
+      "Project User",
+      "Projects Settings",
+      "Task",
+      "Task Depends On",
+      "Task Type",
+      "Timesheet",
+      "Timesheet Detail"
+    ],
+    "quality_management": [
+      "Non Conformance",
+      "Quality Action",
+      "Quality Action Resolution",
+      "Quality Feedback",
+      "Quality Feedback Parameter",
+      "Quality Feedback Template",
+      "Quality Feedback Template Parameter",
+      "Quality Goal",
+      "Quality Goal Objective",
+      "Quality Meeting",
+      "Quality Meeting Agenda",
+      "Quality Meeting Minutes",
+      "Quality Procedure",
+      "Quality Procedure Process",
+      "Quality Review",
+      "Quality Review Objective"
+    ],
+    "selling": [
+      "Customer",
+      "Customer Credit Limit",
+      "Delivery Schedule Item",
+      "Industry Type",
+      "Installation Note",
+      "Installation Note Item",
+      "Party Specific Item",
+      "Product Bundle",
+      "Product Bundle Item",
+      "Proforma Invoice",
+      "Proforma Invoice Item",
+      "Quotation",
+      "Quotation Item",
+      "SMS Center",
+      "Sales Order",
+      "Sales Order Item",
+      "Sales Partner Type",
+      "Sales Team",
+      "Selling Settings",
+      "Supplier Number At Customer"
+    ],
+    "setup": [
+      "Authorization Control",
+      "Authorization Rule",
+      "Branch",
+      "Brand",
+      "Company",
+      "Currency Exchange",
+      "Customer Group",
+      "Department",
+      "Designation",
+      "Driver",
+      "Driving License Category",
+      "Email Digest",
+      "Email Digest Recipient",
+      "Employee",
+      "Employee Education",
+      "Employee External Work History",
+      "Employee Group",
+      "Employee Group Table",
+      "Employee Internal Work History",
+      "Global Defaults",
+      "Holiday",
+      "Holiday List",
+      "Incoterm",
+      "Item Group",
+      "Party Type",
+      "Quotation Lost Reason",
+      "Quotation Lost Reason Detail",
+      "Sales Partner",
+      "Sales Person",
+      "Supplier Group",
+      "Target Detail",
+      "Terms and Conditions",
+      "Territory",
+      "Transaction Deletion Record",
+      "Transaction Deletion Record Item",
+      "Transaction Deletion Record To Delete",
+      "UOM",
+      "UOM Conversion Factor",
+      "Vehicle",
+      "Website Item Group"
+    ],
+    "stock": [
+      "Batch",
+      "Bin",
+      "Company Restriction",
+      "Customs Tariff Number",
+      "Delivery Note",
+      "Delivery Note Item",
+      "Delivery Settings",
+      "Delivery Stop",
+      "Delivery Trip",
+      "Inventory Dimension",
+      "Item",
+      "Item Alternative",
+      "Item Attribute",
+      "Item Attribute Value",
+      "Item Barcode",
+      "Item Customer Detail",
+      "Item Default",
+      "Item Lead Time",
+      "Item Lead Time Supplier",
+      "Item Manufacturer",
+      "Item Price",
+      "Item Quality Inspection Parameter",
+      "Item Reorder",
+      "Item Standard Cost",
+      "Item Supplier",
+      "Item Tax",
+      "Item Variant",
+      "Item Variant Attribute",
+      "Item Variant Settings",
+      "Item Website Specification",
+      "Landed Cost Item",
+      "Landed Cost Purchase Receipt",
+      "Landed Cost Taxes and Charges",
+      "Landed Cost Vendor Invoice",
+      "Landed Cost Voucher",
+      "Manufacturer",
+      "Material Request",
+      "Material Request Item",
+      "Packed Item",
+      "Packing Slip",
+      "Packing Slip Item",
+      "Pick List",
+      "Pick List Item",
+      "Price List",
+      "Price List Country",
+      "Purchase Receipt",
+      "Purchase Receipt Item",
+      "Putaway Rule",
+      "Quality Inspection",
+      "Quality Inspection Parameter",
+      "Quality Inspection Parameter Group",
+      "Quality Inspection Reading",
+      "Quality Inspection Template",
+      "Quick Stock Balance",
+      "Repost Item Valuation",
+      "Serial No",
+      "Serial and Batch Bundle",
+      "Serial and Batch Entry",
+      "Shipment",
+      "Shipment Delivery Note",
+      "Shipment Parcel",
+      "Shipment Parcel Template",
+      "Stock Closing Balance",
+      "Stock Closing Entry",
+      "Stock Entry",
+      "Stock Entry Detail",
+      "Stock Entry Type",
+      "Stock Ledger Entry",
+      "Stock Reconciliation",
+      "Stock Reconciliation Item",
+      "Stock Reposting Settings",
+      "Stock Reservation Entry",
+      "Stock Settings",
+      "UOM Category",
+      "UOM Conversion Detail",
+      "Variant Field",
+      "Warehouse",
+      "Warehouse Type"
+    ],
+    "subcontracting": [
+      "Subcontracting BOM",
+      "Subcontracting Inward Order",
+      "Subcontracting Inward Order Item",
+      "Subcontracting Inward Order Received Item",
+      "Subcontracting Inward Order Secondary Item",
+      "Subcontracting Inward Order Service Item",
+      "Subcontracting Order",
+      "Subcontracting Order Item",
+      "Subcontracting Order Service Item",
+      "Subcontracting Order Supplied Item",
+      "Subcontracting Receipt",
+      "Subcontracting Receipt Item",
+      "Subcontracting Receipt Supplied Item"
+    ],
+    "support": [
+      "Issue",
+      "Issue Priority",
+      "Issue Type",
+      "Pause SLA On Status",
+      "SLA Fulfilled On Status",
+      "Service Day",
+      "Service Level Agreement",
+      "Service Level Priority",
+      "Support Search Source",
+      "Support Settings",
+      "Warranty Claim"
+    ],
+    "utilities": [
+      "Portal User",
+      "Rename Tool",
+      "Video",
+      "Video Settings"
+    ]
+  },
+  "doctypes": [
+    {
+      "name": "Asset",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 76
+    },
+    {
+      "name": "Asset Activity",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Asset Capitalization",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 39
+    },
+    {
+      "name": "Asset Capitalization Asset Item",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 15
+    },
+    {
+      "name": "Asset Capitalization Service Item",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 13
+    },
+    {
+      "name": "Asset Capitalization Stock Item",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 25
+    },
+    {
+      "name": "Asset Category",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 9
+    },
+    {
+      "name": "Asset Category Account",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Asset Depreciation Schedule",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 25
+    },
+    {
+      "name": "Asset Finance Book",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 16
+    },
+    {
+      "name": "Asset Maintenance",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 13
+    },
+    {
+      "name": "Asset Maintenance Log",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 23
+    },
+    {
+      "name": "Asset Maintenance Task",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 20
+    },
+    {
+      "name": "Asset Maintenance Team",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Asset Movement",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 11
+    },
+    {
+      "name": "Asset Movement Item",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 8
+    },
+    {
+      "name": "Asset Repair",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 37
+    },
+    {
+      "name": "Asset Repair Consumed Item",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 11
+    },
+    {
+      "name": "Asset Repair Purchase Invoice",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Asset Shift Allocation",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 9
+    },
+    {
+      "name": "Asset Shift Factor",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Asset Value Adjustment",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 17
+    },
+    {
+      "name": "Depreciation Schedule",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Linked Location",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Location",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 17
+    },
+    {
+      "name": "Maintenance Team Member",
+      "module": "Assets",
+      "source_module": "assets",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Buying Settings",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 47
+    },
+    {
+      "name": "Customer Number At Supplier",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Purchase Order",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 154
+    },
+    {
+      "name": "Purchase Order Item",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 107
+    },
+    {
+      "name": "Purchase Receipt Item Supplied",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 23
+    },
+    {
+      "name": "Request for Quotation",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 42
+    },
+    {
+      "name": "Request for Quotation Item",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 30
+    },
+    {
+      "name": "Request for Quotation Supplier",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 8
+    },
+    {
+      "name": "Supplier",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 75
+    },
+    {
+      "name": "Supplier Quotation",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 111
+    },
+    {
+      "name": "Supplier Quotation Item",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 72
+    },
+    {
+      "name": "Supplier Scorecard",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 21
+    },
+    {
+      "name": "Supplier Scorecard Criteria",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "Supplier Scorecard Period",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 12
+    },
+    {
+      "name": "Supplier Scorecard Scoring Criteria",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Supplier Scorecard Scoring Standing",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 15
+    },
+    {
+      "name": "Supplier Scorecard Scoring Variable",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Supplier Scorecard Standing",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 12
+    },
+    {
+      "name": "Supplier Scorecard Variable",
+      "module": "Buying",
+      "source_module": "buying",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Appointment",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 18
+    },
+    {
+      "name": "Appointment Booking Settings",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 20
+    },
+    {
+      "name": "Appointment Booking Slots",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Availability Of Slots",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Campaign",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Campaign Email Schedule",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Competitor",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Competitor Detail",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Contract",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 32
+    },
+    {
+      "name": "Contract Fulfilment Checklist",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 6
+    },
+    {
+      "name": "Contract Template",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Contract Template Fulfilment Terms",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "CRM Note",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "CRM Settings",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 19
+    },
+    {
+      "name": "Email Campaign",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 8
+    },
+    {
+      "name": "Frappe CRM Allowed User",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Lead",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 71
+    },
+    {
+      "name": "Lost Reason Detail",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Market Segment",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Opportunity",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 83
+    },
+    {
+      "name": "Opportunity Item",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 18
+    },
+    {
+      "name": "Opportunity Lost Reason",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Opportunity Lost Reason Detail",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Opportunity Type",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Prospect",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 31
+    },
+    {
+      "name": "Prospect Lead",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Prospect Opportunity",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 9
+    },
+    {
+      "name": "Sales Stage",
+      "module": "CRM",
+      "source_module": "crm",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Maintenance Schedule",
+      "module": "Maintenance",
+      "source_module": "maintenance",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 24
+    },
+    {
+      "name": "Maintenance Schedule Detail",
+      "module": "Maintenance",
+      "source_module": "maintenance",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 12
+    },
+    {
+      "name": "Maintenance Schedule Item",
+      "module": "Maintenance",
+      "source_module": "maintenance",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 16
+    },
+    {
+      "name": "Maintenance Visit",
+      "module": "Maintenance",
+      "source_module": "maintenance",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 32
+    },
+    {
+      "name": "Maintenance Visit Purpose",
+      "module": "Maintenance",
+      "source_module": "maintenance",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 12
+    },
+    {
+      "name": "Blanket Order",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 26
+    },
+    {
+      "name": "Blanket Order Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 12
+    },
+    {
+      "name": "BOM",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 95
+    },
+    {
+      "name": "BOM Creator",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 40
+    },
+    {
+      "name": "BOM Creator Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 34
+    },
+    {
+      "name": "BOM Explosion Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 20
+    },
+    {
+      "name": "BOM Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 40
+    },
+    {
+      "name": "BOM Operation",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 39
+    },
+    {
+      "name": "BOM Secondary Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 23
+    },
+    {
+      "name": "BOM Update Batch",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "BOM Update Log",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 11
+    },
+    {
+      "name": "BOM Update Tool",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "BOM Website Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "BOM Website Operation",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Downtime Entry",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 11
+    },
+    {
+      "name": "Job Card",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 97
+    },
+    {
+      "name": "Job Card Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 14
+    },
+    {
+      "name": "Job Card Operation",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "Job Card Scheduled Time",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Job Card Secondary Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 10
+    },
+    {
+      "name": "Job Card Time Log",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Manufacturing Settings",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 35
+    },
+    {
+      "name": "Master Production Schedule",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 27
+    },
+    {
+      "name": "Master Production Schedule Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 9
+    },
+    {
+      "name": "Material Request Plan Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 33
+    },
+    {
+      "name": "Operation",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 14
+    },
+    {
+      "name": "Plant Floor",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 9
+    },
+    {
+      "name": "Production Plan",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 60
+    },
+    {
+      "name": "Production Plan Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 24
+    },
+    {
+      "name": "Production Plan Item Reference",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "Production Plan Material Request",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Production Plan Material Request Warehouse",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Production Plan Sales Order",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Production Plan Schedule",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 19
+    },
+    {
+      "name": "Production Plan Sub Assembly Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 35
+    },
+    {
+      "name": "Routing",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Sales Forecast",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 20
+    },
+    {
+      "name": "Sales Forecast Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Sub Operation",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "Work Order",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 86
+    },
+    {
+      "name": "Work Order Additional Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Work Order Item",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 28
+    },
+    {
+      "name": "Work Order Operation",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 40
+    },
+    {
+      "name": "Workstation",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 27
+    },
+    {
+      "name": "Workstation Cost",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Workstation Operating Component",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Workstation Operating Component Account",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Workstation Type",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Workstation Working Hour",
+      "module": "Manufacturing",
+      "source_module": "manufacturing",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "POS Closing Entry",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 31
+    },
+    {
+      "name": "POS Closing Entry Detail",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "POS Closing Entry Taxes",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "POS Customer Group",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "POS Field",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 8
+    },
+    {
+      "name": "POS Invoice",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 185
+    },
+    {
+      "name": "POS Invoice Item",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 102
+    },
+    {
+      "name": "POS Invoice Merge Log",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 15
+    },
+    {
+      "name": "POS Invoice Reference",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "POS Item Group",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "POS Opening Entry",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 16
+    },
+    {
+      "name": "POS Opening Entry Detail",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "POS Payment Method",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "POS Profile",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 78
+    },
+    {
+      "name": "POS Profile User",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "POS Search Fields",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "POS Settings",
+      "module": "Accounts",
+      "source_module": "pos",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Activity Cost",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 10
+    },
+    {
+      "name": "Activity Type",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Dependent Task",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Project",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 59
+    },
+    {
+      "name": "Project Template",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Project Template Task",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Project Type",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Project Update",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 9
+    },
+    {
+      "name": "Project User",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 10
+    },
+    {
+      "name": "Projects Settings",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Task",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 51
+    },
+    {
+      "name": "Task Depends On",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "Task Type",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Timesheet",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 37
+    },
+    {
+      "name": "Timesheet Detail",
+      "module": "Projects",
+      "source_module": "projects",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 28
+    },
+    {
+      "name": "Non Conformance",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 10
+    },
+    {
+      "name": "Quality Action",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 10
+    },
+    {
+      "name": "Quality Action Resolution",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Quality Feedback",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Quality Feedback Parameter",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Quality Feedback Template",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Quality Feedback Template Parameter",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Quality Goal",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 8
+    },
+    {
+      "name": "Quality Goal Objective",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "Quality Meeting",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Quality Meeting Agenda",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Quality Meeting Minutes",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Quality Procedure",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 11
+    },
+    {
+      "name": "Quality Procedure Process",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Quality Review",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 9
+    },
+    {
+      "name": "Quality Review Objective",
+      "module": "Quality Management",
+      "source_module": "quality_management",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Customer",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 91
+    },
+    {
+      "name": "Customer Credit Limit",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Delivery Schedule Item",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 13
+    },
+    {
+      "name": "Industry Type",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Installation Note",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 23
+    },
+    {
+      "name": "Installation Note Item",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 8
+    },
+    {
+      "name": "Party Specific Item",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Product Bundle",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 11
+    },
+    {
+      "name": "Product Bundle Item",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Proforma Invoice",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 29
+    },
+    {
+      "name": "Proforma Invoice Item",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 8
+    },
+    {
+      "name": "Quotation",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 132
+    },
+    {
+      "name": "Quotation Item",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 79
+    },
+    {
+      "name": "Sales Order",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 176
+    },
+    {
+      "name": "Sales Order Item",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 115
+    },
+    {
+      "name": "Sales Partner Type",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Sales Team",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Selling Settings",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 60
+    },
+    {
+      "name": "SMS Center",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 13
+    },
+    {
+      "name": "Supplier Number At Customer",
+      "module": "Selling",
+      "source_module": "selling",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Authorization Control",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 0
+    },
+    {
+      "name": "Authorization Rule",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 18
+    },
+    {
+      "name": "Branch",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Brand",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Company",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 145
+    },
+    {
+      "name": "Currency Exchange",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Customer Group",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 13
+    },
+    {
+      "name": "Department",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 9
+    },
+    {
+      "name": "Designation",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Driver",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 17
+    },
+    {
+      "name": "Driving License Category",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "Email Digest",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 43
+    },
+    {
+      "name": "Email Digest Recipient",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Employee",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 109
+    },
+    {
+      "name": "Employee Education",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Employee External Work History",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Employee Group",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Employee Group Table",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Employee Internal Work History",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Global Defaults",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 13
+    },
+    {
+      "name": "Holiday",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Holiday List",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 19
+    },
+    {
+      "name": "Incoterm",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Item Group",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 13
+    },
+    {
+      "name": "Party Type",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Quotation Lost Reason",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Quotation Lost Reason Detail",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Sales Partner",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 25
+    },
+    {
+      "name": "Sales Person",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 14
+    },
+    {
+      "name": "Supplier Group",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 10
+    },
+    {
+      "name": "Target Detail",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Terms and Conditions",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 10
+    },
+    {
+      "name": "Territory",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 10
+    },
+    {
+      "name": "Transaction Deletion Record",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 19
+    },
+    {
+      "name": "Transaction Deletion Record Item",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Transaction Deletion Record To Delete",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "UOM",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 8
+    },
+    {
+      "name": "UOM Conversion Factor",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Vehicle",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 28
+    },
+    {
+      "name": "Website Item Group",
+      "module": "Setup",
+      "source_module": "setup",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Batch",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 26
+    },
+    {
+      "name": "Bin",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 26
+    },
+    {
+      "name": "Company Restriction",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Customs Tariff Number",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Delivery Note",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 169
+    },
+    {
+      "name": "Delivery Note Item",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 112
+    },
+    {
+      "name": "Delivery Settings",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Delivery Stop",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 24
+    },
+    {
+      "name": "Delivery Trip",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 23
+    },
+    {
+      "name": "Inventory Dimension",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 24
+    },
+    {
+      "name": "Item",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 135
+    },
+    {
+      "name": "Item Alternative",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Item Attribute",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 11
+    },
+    {
+      "name": "Item Attribute Value",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Item Barcode",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Item Customer Detail",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Item Default",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 54
+    },
+    {
+      "name": "Item Lead Time",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 27
+    },
+    {
+      "name": "Item Lead Time Supplier",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "Item Manufacturer",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "Item Price",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 27
+    },
+    {
+      "name": "Item Quality Inspection Parameter",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 9
+    },
+    {
+      "name": "Item Reorder",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Item Standard Cost",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 9
+    },
+    {
+      "name": "Item Supplier",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Item Tax",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Item Variant",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Item Variant Attribute",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 11
+    },
+    {
+      "name": "Item Variant Settings",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Item Website Specification",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Landed Cost Item",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 15
+    },
+    {
+      "name": "Landed Cost Purchase Receipt",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 6
+    },
+    {
+      "name": "Landed Cost Taxes and Charges",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 16
+    },
+    {
+      "name": "Landed Cost Vendor Invoice",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Landed Cost Voucher",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 20
+    },
+    {
+      "name": "Manufacturer",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 11
+    },
+    {
+      "name": "Material Request",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 40
+    },
+    {
+      "name": "Material Request Item",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 61
+    },
+    {
+      "name": "Packed Item",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 40
+    },
+    {
+      "name": "Packing Slip",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 22
+    },
+    {
+      "name": "Packing Slip Item",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 15
+    },
+    {
+      "name": "Pick List",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 35
+    },
+    {
+      "name": "Pick List Item",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 39
+    },
+    {
+      "name": "Price List",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 9
+    },
+    {
+      "name": "Price List Country",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Purchase Receipt",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 147
+    },
+    {
+      "name": "Purchase Receipt Item",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 128
+    },
+    {
+      "name": "Putaway Rule",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 12
+    },
+    {
+      "name": "Quality Inspection",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 30
+    },
+    {
+      "name": "Quality Inspection Parameter",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Quality Inspection Parameter Group",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Quality Inspection Reading",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 26
+    },
+    {
+      "name": "Quality Inspection Template",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Quick Stock Balance",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 12
+    },
+    {
+      "name": "Repost Item Valuation",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 31
+    },
+    {
+      "name": "Serial and Batch Bundle",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 30
+    },
+    {
+      "name": "Serial and Batch Entry",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 23
+    },
+    {
+      "name": "Serial No",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 36
+    },
+    {
+      "name": "Shipment",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 56
+    },
+    {
+      "name": "Shipment Delivery Note",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 2
+    },
+    {
+      "name": "Shipment Parcel",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Shipment Parcel Template",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Stock Closing Balance",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 25
+    },
+    {
+      "name": "Stock Closing Entry",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 7
+    },
+    {
+      "name": "Stock Entry",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 90
+    },
+    {
+      "name": "Stock Entry Detail",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 80
+    },
+    {
+      "name": "Stock Entry Type",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 4
+    },
+    {
+      "name": "Stock Ledger Entry",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 36
+    },
+    {
+      "name": "Stock Reconciliation",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 24
+    },
+    {
+      "name": "Stock Reconciliation Item",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 35
+    },
+    {
+      "name": "Stock Reposting Settings",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 17
+    },
+    {
+      "name": "Stock Reservation Entry",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 34
+    },
+    {
+      "name": "Stock Settings",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 80
+    },
+    {
+      "name": "UOM Category",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "UOM Conversion Detail",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Variant Field",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Warehouse",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 35
+    },
+    {
+      "name": "Warehouse Type",
+      "module": "Stock",
+      "source_module": "stock",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Subcontracting BOM",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 13
+    },
+    {
+      "name": "Subcontracting Inward Order",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 31
+    },
+    {
+      "name": "Subcontracting Inward Order Item",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 17
+    },
+    {
+      "name": "Subcontracting Inward Order Received Item",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 20
+    },
+    {
+      "name": "Subcontracting Inward Order Secondary Item",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 13
+    },
+    {
+      "name": "Subcontracting Inward Order Service Item",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 14
+    },
+    {
+      "name": "Subcontracting Order",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 57
+    },
+    {
+      "name": "Subcontracting Order Item",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 50
+    },
+    {
+      "name": "Subcontracting Order Service Item",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 18
+    },
+    {
+      "name": "Subcontracting Order Supplied Item",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 21
+    },
+    {
+      "name": "Subcontracting Receipt",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 1,
+      "field_count": 80
+    },
+    {
+      "name": "Subcontracting Receipt Item",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 76
+    },
+    {
+      "name": "Subcontracting Receipt Supplied Item",
+      "module": "Subcontracting",
+      "source_module": "subcontracting",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 35
+    },
+    {
+      "name": "Issue",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 46
+    },
+    {
+      "name": "Issue Priority",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Issue Type",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Pause SLA On Status",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Service Day",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 5
+    },
+    {
+      "name": "Service Level Agreement",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 25
+    },
+    {
+      "name": "Service Level Priority",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 7
+    },
+    {
+      "name": "SLA Fulfilled On Status",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Support Search Source",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 20
+    },
+    {
+      "name": "Support Settings",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 23
+    },
+    {
+      "name": "Warranty Claim",
+      "module": "Support",
+      "source_module": "support",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 38
+    },
+    {
+      "name": "Portal User",
+      "module": "Utilities",
+      "source_module": "utilities",
+      "istable": 1,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 1
+    },
+    {
+      "name": "Rename Tool",
+      "module": "Utilities",
+      "source_module": "utilities",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 3
+    },
+    {
+      "name": "Video",
+      "module": "Utilities",
+      "source_module": "utilities",
+      "istable": 0,
+      "issingle": 0,
+      "is_submittable": 0,
+      "field_count": 16
+    },
+    {
+      "name": "Video Settings",
+      "module": "Utilities",
+      "source_module": "utilities",
+      "istable": 0,
+      "issingle": 1,
+      "is_submittable": 0,
+      "field_count": 3
+    }
+  ]
+}

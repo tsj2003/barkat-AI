@@ -16,7 +16,7 @@ def _stamp(text: str, **edits):
     return stamping.stamp(d.draft_id), d
 
 
-def test_purchase_creates_dena_and_stock_and_updates_last_rate():
+def test_purchase_creates_dena_and_stock_not_sale_rate():
     s, d = _stamp("mill se 100 bag 350 pe udhaar",
                   party_raw="Mill Co", create_party=True)
     assert s.kind == "purchase"
@@ -28,7 +28,7 @@ def test_purchase_creates_dena_and_stock_and_updates_last_rate():
     qty = c.execute("SELECT qty FROM skus WHERE id='sku-bag'").fetchone()[0]
     assert qty == 100.0
     last = c.execute("SELECT last_rate FROM skus WHERE id='sku-bag'").fetchone()[0]
-    assert last == 350.0
+    assert last == 380.0                           # seed sale bhav; kharid nahi
 
     bal = c.execute(
         "SELECT khata_balance FROM parties WHERE id='mill-co'").fetchone()[0]
@@ -46,6 +46,13 @@ def test_purchase_return_sends_stock_and_dena_back():
     bal = c.execute(
         "SELECT khata_balance FROM parties WHERE id='mill-co'").fetchone()[0]
     assert bal == -(p.grand_total_paise - pr.grand_total_paise)  # dena shrinks
+
+
+def test_purchase_does_not_poison_next_sale_rate():
+    _stamp("mill se 100 bag 350 pe udhaar",
+           party_raw="Mill Co", create_party=True)
+    d = extract.hear("Ramesh ko 2 bag udhaar")
+    assert d.lines[0].rate == 380.0
 
 
 def test_sale_drains_stock_the_same_way():

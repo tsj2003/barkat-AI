@@ -18,6 +18,26 @@ def count() -> int:
     return db.get_conn().execute("SELECT COUNT(*) FROM gold_pairs").fetchone()[0]
 
 
+def _jsonl_lines(path: Path) -> int:
+    """Line count of one training file; missing/empty = 0 (koi jhooth nahi)."""
+    try:
+        return sum(1 for l in path.read_text(encoding="utf-8").splitlines()
+                   if l.strip())
+    except OSError:
+        return 0
+
+
+def gym_counts() -> dict[str, int]:
+    """The gym, honestly: HAAN gold (db), teacher silver, generator synth.
+    Files live in data/train/ — gitignored dumps, counted live."""
+    train = ROOT / "data" / "train"
+    return {
+        "gold_pairs": count(),
+        "silver_pairs": _jsonl_lines(train / "sauda_silver.jsonl"),
+        "synth_pairs": _jsonl_lines(train / "sauda_synth.jsonl"),
+    }
+
+
 def export_jsonl(path: Path | None = None) -> tuple[Path, int]:
     """Write every gold pair as JSONL: raw_text + the confirmed sauda.
     Returns (path, rows)."""

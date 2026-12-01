@@ -1,0 +1,19 @@
+Paste this into the AI agent in your billing app after you copy the `inventory_erp_system` folder into that project:
+
+---
+
+Read `inventory_erp_system/README.md` and `inventory_erp_system/AGENT_INTEGRATION.md` first.
+
+I added a full inventory + ERP package next to my existing billing software. Do not replace invoicing, payments, or my current billing code.
+
+Integrate inventory into this app:
+
+1. Detect my stack.
+2. Create Item, Warehouse, Bin, and Stock Ledger from `inventory_erp_system/schemas/` and logic in `inventory_erp_system/source/stock/`.
+3. On Sales Invoice submit/cancel, move stock as described in `inventory_erp_system/BILLING_CONTRACT.md`.
+4. Same for Purchase Invoice when goods are received with the bill.
+5. Follow AGENT_INTEGRATION.md phases. Finish Phase 1–3 (masters + stock engine + invoice hook) before Selling/Buying/POS/Manufacturing.
+
+Use the real source in `inventory_erp_system/source/`. Do not invent a new stock design.
+
+---
